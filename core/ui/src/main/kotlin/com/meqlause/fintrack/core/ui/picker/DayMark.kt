@@ -6,4 +6,5 @@ data class DayMark(
     val isPicked: Boolean = false,
     val isRanged: Boolean = false,
     val isDisabled: Boolean = false,
+    val isSunday: Boolean = false,
 )

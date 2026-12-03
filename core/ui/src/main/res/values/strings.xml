@@ -19,7 +19,7 @@
     <string name="picker_no_date">Tidak ada</string>
     <string name="picker_no_date_summary">Tanpa tanggal</string>
     <string name="picker_date_empty">Belum dipilih</string>
-    <string name="picker_day_summary">Setiap tanggal %1$d</string>
+    <string name="picker_day_summary">Setiap tanggal %1$d · bulan ini %2$s</string>
     <string name="picker_day_empty">Belum dipilih</string>
     <string name="picker_save">Simpan</string>
     <string name="picker_sample_title_date">Pilih tanggal</string>

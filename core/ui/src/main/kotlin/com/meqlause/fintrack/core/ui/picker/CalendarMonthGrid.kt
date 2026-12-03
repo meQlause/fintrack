@@ -26,13 +26,11 @@ fun CalendarMonthGrid(
     cell: @Composable (date: LocalDate, modifier: Modifier) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val leading = month.atDay(1).dayOfWeek.value - 1
-    val slots: List<LocalDate?> = List(leading) { null } + (1..month.lengthOfMonth()).map { month.atDay(it) }
     Column(modifier = modifier) {
-        WeekdayHeader()
         ScreenCard {
             Column(modifier = Modifier.padding(FintrackTheme.spacing.small)) {
-                slots.chunked(DAYS_PER_WEEK).forEach { week ->
+                WeekdayHeader()
+                monthSlots(month).chunked(DAYS_PER_WEEK).forEach { week ->
                     Row(modifier = Modifier.fillMaxWidth()) {
                         repeat(DAYS_PER_WEEK) { slot ->
                             val slotModifier = Modifier.weight(1f).aspectRatio(FintrackCalendarSizes.tileAspect)
@@ -48,12 +46,13 @@ fun CalendarMonthGrid(
 
 @Composable
 private fun WeekdayHeader() {
+    val colors = FintrackTheme.colors
     Row(modifier = Modifier.fillMaxWidth()) {
-        stringArrayResource(R.array.picker_weekday_names).forEach { name ->
+        stringArrayResource(R.array.picker_weekday_names).forEachIndexed { index, name ->
             Text(
                 text = name,
                 style = FintrackScreenText.label(),
-                color = FintrackTheme.colors.texts.faint,
+                color = if (index == DAYS_PER_WEEK - 1) colors.semantics.expense else colors.texts.faint,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f).padding(bottom = FintrackTheme.spacing.small),
             )

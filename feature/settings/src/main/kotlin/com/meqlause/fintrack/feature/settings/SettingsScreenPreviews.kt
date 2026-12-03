@@ -3,8 +3,14 @@ package com.meqlause.fintrack.feature.settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
+import java.time.LocalDate
 
-private val previewState = SettingsUiState(pinEnabled = true, biometric = BiometricState(supported = true))
+private val previewState =
+    SettingsUiState(
+        period = PeriodPick(today = LocalDate.parse("2026-12-03")),
+        pinEnabled = true,
+        biometric = BiometricState(supported = true),
+    )
 
 @Preview(name = "Settings light", showBackground = true, widthDp = 390, heightDp = 1200)
 @Composable

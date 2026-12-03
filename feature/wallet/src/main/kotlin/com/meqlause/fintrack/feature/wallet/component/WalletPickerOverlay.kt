@@ -6,6 +6,7 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.model.InvestKind
 import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.core.ui.picker.DayGridDrawer
+import com.meqlause.fintrack.core.ui.picker.DayGridSpec
 import com.meqlause.fintrack.core.ui.picker.OptionChoices
 import com.meqlause.fintrack.core.ui.picker.OptionsDrawer
 import com.meqlause.fintrack.core.ui.picker.PickerActions
@@ -16,11 +17,13 @@ import com.meqlause.fintrack.feature.wallet.WalletCallbacks
 import com.meqlause.fintrack.feature.wallet.WalletEditor
 import com.meqlause.fintrack.feature.wallet.WalletLabels
 import com.meqlause.fintrack.feature.wallet.WalletPicker
+import java.time.LocalDate
 
 @Composable
 internal fun WalletPickerOverlay(
     picker: WalletPicker,
     draft: WalletEditor,
+    today: LocalDate,
     callbacks: WalletCallbacks,
 ) {
     when (picker) {
@@ -34,16 +37,15 @@ internal fun WalletPickerOverlay(
 
         WalletPicker.STATEMENT_DAY -> {
             DayGridDrawer(
-                title = stringResource(R.string.wallet_picker_statement_title),
-                selectedDay = draft.statementDay,
+                spec =
+                    DayGridSpec(stringResource(R.string.wallet_picker_statement_title), draft.statementDay, today),
                 actions = PickerActions(onPick = callbacks.onPickDay, onClose = callbacks.onDismissPicker),
             )
         }
 
         WalletPicker.DUE_DAY -> {
             DayGridDrawer(
-                title = stringResource(R.string.wallet_picker_due_title),
-                selectedDay = draft.dueDay,
+                spec = DayGridSpec(stringResource(R.string.wallet_picker_due_title), draft.dueDay, today),
                 actions = PickerActions(onPick = callbacks.onPickDay, onClose = callbacks.onDismissPicker),
             )
         }

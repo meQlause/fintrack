@@ -1,8 +1,5 @@
 package com.meqlause.fintrack.core.ui.picker
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,30 +13,35 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.component.PickerDrawer
-import com.meqlause.fintrack.core.designsystem.component.ScreenCard
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.UiPreviewCanvas
+import java.time.LocalDate
+import java.time.YearMonth
 
-private const val DAYS_IN_GRID = 28
-private const val DAYS_PER_ROW = 7
-private val DAY_WEEKS: List<List<Int>> = (1..DAYS_IN_GRID).chunked(DAYS_PER_ROW)
+private const val LAST_PICKABLE_DAY = 28
 
 @Composable
 fun DayGridDrawer(
-    title: String,
-    selectedDay: Int?,
+    spec: DayGridSpec,
     actions: PickerActions<Int>,
     modifier: Modifier = Modifier,
 ) {
-    var picked by remember(selectedDay) { mutableStateOf(selectedDay) }
+    var picked by remember(spec.selectedDay) { mutableStateOf(spec.selectedDay) }
+    val month = YearMonth.from(spec.today)
     val summary =
-        picked?.let { stringResource(R.string.picker_day_summary, it) }
+        picked?.let { stringResource(R.string.picker_day_summary, it, weekdayName(month, it)) }
             ?: stringResource(R.string.picker_day_empty)
-    PickerDrawer(title = title, onClose = actions.onClose, modifier = modifier) {
+    PickerDrawer(title = spec.title, onClose = actions.onClose, modifier = modifier) {
         PickerSummary(text = summary, modifier = Modifier.padding(bottom = FintrackTheme.spacing.medium))
-        DayGridCard(picked = picked, onPick = { picked = it })
+        Text(
+            text = monthTitle(month),
+            style = FintrackScreenText.style(size = 14f, weight = 600),
+            color = FintrackTheme.colors.texts.onSurface,
+            modifier = Modifier.padding(bottom = FintrackTheme.spacing.small),
+        )
+        DayGridCard(month = month, today = spec.today, picked = picked, onPick = { picked = it })
         Text(
             text = stringResource(R.string.picker_day_note),
             style = FintrackScreenText.label(),
@@ -52,32 +54,41 @@ fun DayGridDrawer(
 
 @Composable
 private fun DayGridCard(
+    month: YearMonth,
+    today: LocalDate,
     picked: Int?,
     onPick: (Int) -> Unit,
 ) {
-    ScreenCard {
-        Column(modifier = Modifier.padding(FintrackTheme.spacing.small)) {
-            DAY_WEEKS.forEach { week ->
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    week.forEach { dayNumber ->
-                        val description = stringResource(R.string.picker_day_description, dayNumber)
-                        CalendarDayCell(
-                            mark = DayMark(label = dayNumber.toString(), isPicked = dayNumber == picked),
-                            onClick = { onPick(dayNumber) },
-                            modifier = Modifier.weight(1f).semantics { contentDescription = description },
-                        )
-                    }
-                }
-            }
-        }
-    }
+    CalendarMonthGrid(
+        month = month,
+        cell = { date, slot ->
+            val number = date.dayOfMonth
+            val description = stringResource(R.string.picker_day_description, number)
+            CalendarDayCell(
+                mark =
+                    DayMark(
+                        label = number.toString(),
+                        isToday = date == today,
+                        isPicked = number == picked,
+                        isDisabled = number > LAST_PICKABLE_DAY,
+                        isSunday = date.isSunday(),
+                    ),
+                onClick = { onPick(number) },
+                modifier = slot.semantics { contentDescription = description },
+            )
+        },
+    )
 }
 
 @Composable
 internal fun DayGridDrawerSample() {
     DayGridDrawer(
-        title = stringResource(R.string.picker_sample_title_day),
-        selectedDay = 10,
+        spec =
+            DayGridSpec(
+                title = stringResource(R.string.picker_sample_title_day),
+                selectedDay = 10,
+                today = LocalDate.parse("2026-12-03"),
+            ),
         actions = PickerActions(onPick = {}, onClose = {}),
     )
 }

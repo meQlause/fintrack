@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Clock
+import java.time.LocalDate
 import javax.inject.Inject
 
 // FR-010..016, S-09: drives the Dompet tab; the repository is the only source of wallets and balances
@@ -122,7 +123,9 @@ internal class WalletViewModel
             worth: NetWorth,
             sheet: SheetView,
         ): WalletUiState {
-            if (allWallets.isEmpty()) return WalletUiState.Empty(editor = sheet.draft, picker = sheet.open)
+            if (allWallets.isEmpty()) {
+                return WalletUiState.Empty(sheet = sheetOf(sheet))
+            }
             val items =
                 allWallets.map { WalletItem(wallet = it, balance = balances[it.walletId] ?: it.terms.initialBalance) }
             val active = items.filterNot { it.wallet.status.isArchived }
@@ -131,10 +134,11 @@ internal class WalletViewModel
                 sections = WalletSection.group(active),
                 archived = items.filter { it.wallet.status.isArchived },
                 archivedExpanded = sheet.expanded,
-                editor = sheet.draft,
-                picker = sheet.open,
+                sheet = sheetOf(sheet),
             )
         }
+
+        private fun sheetOf(view: SheetView) = WalletSheet(view.draft, view.open, LocalDate.now(clock))
 
         private data class SheetView(
             val draft: WalletEditor?,

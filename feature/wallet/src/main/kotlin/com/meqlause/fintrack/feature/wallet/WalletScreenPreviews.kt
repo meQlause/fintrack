@@ -15,6 +15,11 @@ import com.meqlause.fintrack.core.model.WalletStatus
 import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
+import java.time.LocalDate
+
+private val PREVIEW_TODAY = LocalDate.parse("2026-12-03")
+
+private fun emptyState() = WalletUiState.Empty(WalletSheet(editor = null, picker = null, today = PREVIEW_TODAY))
 
 private val previewAudit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
 
@@ -132,8 +137,7 @@ private fun successState(
                 ),
             ),
         archivedExpanded = false,
-        editor = editor,
-        picker = picker,
+        sheet = WalletSheet(editor = editor, picker = picker, today = PREVIEW_TODAY),
     )
 }
 
@@ -157,13 +161,13 @@ internal fun WalletSuccessDarkPreview() {
 @Preview(name = "Dompet empty light", showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 internal fun WalletEmptyLightPreview() {
-    FintrackTheme(darkTheme = false) { ScreenSample(WalletUiState.Empty(editor = null, picker = null)) }
+    FintrackTheme(darkTheme = false) { ScreenSample(emptyState()) }
 }
 
 @Preview(name = "Dompet empty dark", showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 internal fun WalletEmptyDarkPreview() {
-    FintrackTheme(darkTheme = true) { ScreenSample(WalletUiState.Empty(editor = null, picker = null)) }
+    FintrackTheme(darkTheme = true) { ScreenSample(emptyState()) }
 }
 
 @Preview(name = "Dompet editor light", showBackground = true, widthDp = 390, heightDp = 844)

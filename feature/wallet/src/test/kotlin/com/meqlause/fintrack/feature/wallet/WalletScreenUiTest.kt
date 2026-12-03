@@ -12,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -25,7 +26,10 @@ class WalletScreenUiTest {
         var added = false
         composeRule.setContent {
             WalletScreen(
-                state = WalletUiState.Empty(editor = null, picker = null),
+                state =
+                    WalletUiState.Empty(
+                        WalletSheet(editor = null, picker = null, today = LocalDate.parse("2026-12-03")),
+                    ),
                 callbacks = WalletCallbacks(list = WalletCallbacks.ListLinks(onAdd = { added = true })),
             )
         }

@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.ui.picker.DayGridDrawer
+import com.meqlause.fintrack.core.ui.picker.DayGridSpec
 import com.meqlause.fintrack.core.ui.picker.OptionChoices
 import com.meqlause.fintrack.core.ui.picker.OptionsDrawer
 import com.meqlause.fintrack.core.ui.picker.PickerActions
@@ -34,8 +35,12 @@ internal fun HistorySheetHost(
 
         HistorySheet.DAY -> {
             DayGridDrawer(
-                title = stringResource(R.string.history_filter_day_title),
-                selectedDay = state.filter.dayOfMonth,
+                spec =
+                    DayGridSpec(
+                        stringResource(R.string.history_filter_day_title),
+                        state.filter.dayOfMonth,
+                        state.today ?: state.month.atDay(1),
+                    ),
                 actions = PickerActions(onPick = { day -> onEvent(HistoryEvent.DayPicked(day)) }, onClose = close),
             )
         }

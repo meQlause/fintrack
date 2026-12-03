@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.model.ThemeMode
 import com.meqlause.fintrack.core.ui.picker.DayGridDrawer
+import com.meqlause.fintrack.core.ui.picker.DayGridSpec
 import com.meqlause.fintrack.core.ui.picker.PickerActions
 
 @Composable
@@ -14,8 +15,12 @@ internal fun SettingsSheetHost(
     when (state.sheet) {
         SettingsSheet.PERIOD_DAY -> {
             DayGridDrawer(
-                title = stringResource(R.string.settings_period_sheet_title),
-                selectedDay = state.periodStartDay,
+                spec =
+                    DayGridSpec(
+                        stringResource(R.string.settings_period_sheet_title),
+                        state.periodStartDay,
+                        state.today,
+                    ),
                 actions =
                     PickerActions(
                         onPick = callbacks.preferences.onPickPeriodStartDay,

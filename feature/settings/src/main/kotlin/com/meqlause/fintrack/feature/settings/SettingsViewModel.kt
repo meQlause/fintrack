@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.time.Clock
+import java.time.LocalDate
 import javax.inject.Inject
 
 private const val STOP_TIMEOUT_MS = 5_000L
@@ -27,6 +29,7 @@ internal class SettingsViewModel
         private val settings: SettingsRepository,
         private val biometricAvailability: BiometricAvailability,
         private val setBiometric: SetBiometricUseCase,
+        private val clock: Clock,
     ) : ViewModel() {
         private val sheet = MutableStateFlow<SettingsSheet?>(null)
 
@@ -34,7 +37,7 @@ internal class SettingsViewModel
             combine(settings.observe(), sheet) { stored, open ->
                 SettingsUiState(
                     themeMode = stored.preferences.themeMode,
-                    periodStartDay = stored.preferences.periodStartDay,
+                    period = PeriodPick(stored.preferences.periodStartDay, LocalDate.now(clock)),
                     pinEnabled = stored.security.pinLock.pinHash != null,
                     biometric =
                         BiometricState(
@@ -44,7 +47,11 @@ internal class SettingsViewModel
                     hideFromRecents = stored.security.hideFromRecents,
                     sheet = open,
                 )
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState())
+            }.stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                SettingsUiState(PeriodPick(today = LocalDate.now(clock))),
+            )
 
         fun openSheet(target: SettingsSheet) {
             sheet.value = target

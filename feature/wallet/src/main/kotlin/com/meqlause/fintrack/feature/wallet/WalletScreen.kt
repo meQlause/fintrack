@@ -54,12 +54,14 @@ internal fun WalletScreen(
             leading = { IconTile(iconRes = DesignR.drawable.ic_wallet) },
         )
         WalletBody(state = state, callbacks = callbacks, modifier = Modifier.weight(1f))
-        state.editorOrNull()?.let { draft ->
-            val open = state.pickerOrNull()
+        state.sheetOrNull()?.let { sheet ->
+            val draft = sheet.editor
+            val open = sheet.picker
+            if (draft == null) return@let
             if (open == null) {
                 WalletEditorSheet(draft = draft, callbacks = callbacks)
             } else {
-                WalletPickerOverlay(picker = open, draft = draft, callbacks = callbacks)
+                WalletPickerOverlay(picker = open, draft = draft, today = sheet.today, callbacks = callbacks)
             }
         }
     }
@@ -202,16 +204,9 @@ private fun NetWorthHero(total: Money) {
     }
 }
 
-private fun WalletUiState.editorOrNull(): WalletEditor? =
+private fun WalletUiState.sheetOrNull(): WalletSheet? =
     when (this) {
         WalletUiState.Loading -> null
-        is WalletUiState.Empty -> editor
-        is WalletUiState.Success -> editor
-    }
-
-private fun WalletUiState.pickerOrNull(): WalletPicker? =
-    when (this) {
-        WalletUiState.Loading -> null
-        is WalletUiState.Empty -> picker
-        is WalletUiState.Success -> picker
+        is WalletUiState.Empty -> sheet
+        is WalletUiState.Success -> sheet
     }

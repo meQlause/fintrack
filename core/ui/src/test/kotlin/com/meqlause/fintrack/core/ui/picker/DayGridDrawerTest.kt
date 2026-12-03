@@ -14,6 +14,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
 class DayGridDrawerTest {
@@ -25,8 +26,7 @@ class DayGridDrawerTest {
         composeRule.setContent {
             FintrackTheme(darkTheme = false) {
                 DayGridDrawer(
-                    title = "Tanggal",
-                    selectedDay = selected,
+                    spec = DayGridSpec("Tanggal", selected, LocalDate.parse("2026-12-03")),
                     actions = PickerActions(onPick = { saved += it }, onClose = {}),
                 )
             }
@@ -37,7 +37,7 @@ class DayGridDrawerTest {
     fun `given a tapped day when Simpan is pressed then that day is saved (DOC-08)`() {
         show(selected = 10)
         composeRule.onNodeWithContentDescription("Tanggal 15").performClick()
-        composeRule.onNodeWithText("Setiap tanggal 15").assertExists()
+        composeRule.onNodeWithText("Setiap tanggal 15 \u00b7 bulan ini Selasa").assertExists()
         assertThat(saved).isEmpty()
         composeRule.onNodeWithText("Simpan").performScrollTo().performClick()
         assertThat(saved).containsExactly(15)
@@ -47,5 +47,18 @@ class DayGridDrawerTest {
     fun `given no selected day when rendered then Simpan is disabled (DOC-08)`() {
         show(selected = null)
         composeRule.onNodeWithText("Simpan").assertIsNotEnabled()
+    }
+
+    @Test
+    fun `given days after the 28th when rendered then they cannot be picked (DOC-08)`() {
+        show(selected = null)
+        composeRule.onNodeWithContentDescription("Tanggal 29").assertIsNotEnabled()
+    }
+
+    @Test
+    fun `given the calendar card when rendered then weekday names and the month title show (DOC-08)`() {
+        show(selected = null)
+        composeRule.onNodeWithText("Min").assertExists()
+        composeRule.onNodeWithText("Desember 2026").assertExists()
     }
 }

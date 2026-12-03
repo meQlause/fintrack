@@ -7,6 +7,7 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.picker.CalendarDayCell
 import com.meqlause.fintrack.core.ui.picker.CalendarMonthGrid
 import com.meqlause.fintrack.core.ui.picker.DayMark
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 @Composable
@@ -25,6 +26,7 @@ internal fun HistoryDayCalendar(
                         isToday = date == state.today,
                         isPicked = state.filter.dayOfMonth == date.dayOfMonth,
                         isDisabled = state.isAfterToday(date),
+                        isSunday = date.dayOfWeek == DayOfWeek.SUNDAY,
                     ),
                 onClick = { onEvent(HistoryEvent.DayPicked(date.dayOfMonth)) },
                 modifier = slot,

@@ -18,6 +18,7 @@ import com.meqlause.fintrack.core.designsystem.component.ScreenBackHeader
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.picker.DayGridDrawer
+import com.meqlause.fintrack.core.ui.picker.DayGridSpec
 import com.meqlause.fintrack.core.ui.picker.PickerActions
 import com.meqlause.fintrack.feature.credit.R
 import com.meqlause.fintrack.feature.credit.component.BillCard
@@ -85,8 +86,7 @@ private fun CreditDetailBody(
         CreditDetailCards(state = state, callbacks = callbacks)
         state.picker?.let { day ->
             DayGridDrawer(
-                title = stringResource(pickerTitle(day)),
-                selectedDay = dayOf(state, day),
+                spec = DayGridSpec(stringResource(pickerTitle(day)), dayOf(state, day), state.today),
                 actions = PickerActions(onPick = callbacks.onPickDay, onClose = callbacks.onDismissPicker),
             )
         }

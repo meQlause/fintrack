@@ -20,7 +20,6 @@ import java.util.Locale
 private val FULL_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMM yyyy", Locale.forLanguageTag("id"))
 private val DAY_MONTH: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.forLanguageTag("id"))
 private val DAY_MONTH_YEAR: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("id"))
-private val MONTH_TITLE: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.forLanguageTag("id"))
 
 @Composable
 fun DateCalendarDrawer(
@@ -58,13 +57,14 @@ private fun CalendarSpec.markOf(date: LocalDate): DayMark {
         isToday = date == today,
         isPicked = date == first || date == last,
         isRanged = between,
+        isSunday = date.isSunday(),
     )
 }
 
 @Composable
 private fun monthLabels(month: YearMonth) =
     StepLabels(
-        current = month.format(MONTH_TITLE).replaceFirstChar { it.uppercase() },
+        current = monthTitle(month),
         previous = stringResource(R.string.picker_month_previous),
         next = stringResource(R.string.picker_month_next),
     )

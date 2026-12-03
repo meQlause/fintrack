@@ -12,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -25,7 +26,7 @@ class SettingsScreenUiTest {
         var opened = false
         composeRule.setContent {
             SettingsScreen(
-                state = SettingsUiState(),
+                state = SettingsUiState(PeriodPick(today = LocalDate.parse("2026-12-03"))),
                 callbacks = SettingsCallbacks(links = SettingsLinks(onOpenCategories = { opened = true })),
             )
         }

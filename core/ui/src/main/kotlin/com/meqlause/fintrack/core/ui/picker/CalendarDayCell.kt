@@ -28,7 +28,6 @@ fun CalendarDayCell(
     modifier: Modifier = Modifier,
     extra: @Composable ColumnScope.() -> Unit = {},
 ) {
-    val colors = FintrackTheme.colors
     val shape = FintrackTheme.shapes.medium
     Column(
         modifier =
@@ -51,9 +50,19 @@ fun CalendarDayCell(
         Text(
             text = mark.label,
             style = FintrackScreenText.number(size = 14f, weight = 500),
-            color = if (mark.isPicked) colors.surfaces.background else colors.texts.onSurface,
+            color = numberColorOf(mark),
         )
         extra()
+    }
+}
+
+@Composable
+private fun numberColorOf(mark: DayMark): Color {
+    val colors = FintrackTheme.colors
+    return when {
+        mark.isPicked -> colors.surfaces.background
+        mark.isSunday -> colors.semantics.expense
+        else -> colors.texts.onSurface
     }
 }
 

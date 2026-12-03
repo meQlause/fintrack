@@ -10,6 +10,7 @@ import com.meqlause.fintrack.core.domain.usecase.SetBiometricUseCase
 import com.meqlause.fintrack.core.model.ThemeMode
 import com.meqlause.fintrack.core.testing.repository.FakeSettingsRepository
 import com.meqlause.fintrack.core.testing.security.FakeBiometricAvailability
+import com.meqlause.fintrack.core.testing.time.FakeClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -22,13 +23,15 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import java.time.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
     private val dispatcher = StandardTestDispatcher()
+    private val clock = FakeClock(Instant.parse("2026-12-03T00:00:00Z"))
 
     private fun viewModelWith(repository: SettingsRepository) =
-        SettingsViewModel(repository, FakeBiometricAvailability(), SetBiometricUseCase(repository))
+        SettingsViewModel(repository, FakeBiometricAvailability(), SetBiometricUseCase(repository), clock)
 
     @Before
     fun setMainDispatcher() {
