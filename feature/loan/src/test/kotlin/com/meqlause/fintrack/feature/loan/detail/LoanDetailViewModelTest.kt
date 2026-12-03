@@ -9,7 +9,6 @@ import assertk.assertions.isFalse
 import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
-import com.meqlause.fintrack.core.domain.loan.LoanDueOption
 import com.meqlause.fintrack.core.domain.loan.RepaymentError
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.testing.coroutine.MainDispatcherRule
@@ -21,6 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.time.LocalDate
 
 // FR-152, FR-155, FR-158, S-17: the loan detail ViewModel handles every event and reports every outcome
 @RunWith(RobolectricTestRunner::class)
@@ -155,7 +155,7 @@ class LoanDetailViewModelTest {
 
             model.onEvent(LoanDetailEvent.OpenDueDate)
             assertThat(model.state.value.overlay.sheet).isEqualTo(LoanDetailSheet.DUE_DATE)
-            model.onEvent(LoanDetailEvent.DuePicked(LoanDueOption.ONE_WEEK))
+            model.onEvent(LoanDetailEvent.DuePicked(LocalDate.parse("2026-12-10")))
 
             assertThat(harness.loanOf(loanKey)?.agreement?.dueDate).isNotNull()
             assertThat(model.state.value.overlay.sheet).isNull()

@@ -76,7 +76,7 @@ private fun EditTransactionSheetContent(
         }
 
         EditSheet.LOAN_DUE -> {
-            EditLoanDueDrawer(onEvent = onEvent)
+            EditLoanDueDrawer(state = state, onEvent = onEvent)
         }
     }
 }

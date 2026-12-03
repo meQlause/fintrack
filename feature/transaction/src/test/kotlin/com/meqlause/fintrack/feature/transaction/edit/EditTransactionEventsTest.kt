@@ -6,7 +6,6 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
-import com.meqlause.fintrack.core.domain.loan.LoanDueOption
 import com.meqlause.fintrack.core.domain.transaction.TransactionError
 import com.meqlause.fintrack.core.domain.usecase.CreateCategoryUseCase
 import com.meqlause.fintrack.core.domain.usecase.SaveInstalmentPurchaseUseCase
@@ -51,6 +50,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
 
 // FR-030..FR-039, FR-140, FR-150, S-04: every event of the add sheet through EditTransactionViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -83,7 +83,6 @@ class EditTransactionEventsTest {
             loans =
                 EditLoanController(
                     SaveLoanUseCase(FakeLoanRepository(), transactions, PassthroughAtomicRunner(), clock),
-                    clock,
                 ),
             shortcutDeps = EditShortcutDeps(quick, SaveQuickEntryUseCase(quick, categories, wallets)),
             createCategory = CreateCategoryUseCase(categories, clock),
@@ -197,7 +196,7 @@ class EditTransactionEventsTest {
                 EditTransactionEvent.LoanEdited(LoanChange.PersonChanged("Budi")),
             )
             model.send(
-                EditTransactionEvent.LoanEdited(LoanChange.DuePicked(LoanDueOption.ONE_MONTH)),
+                EditTransactionEvent.LoanEdited(LoanChange.DuePicked(LocalDate.parse("2026-12-30"))),
                 EditTransactionEvent.SaveRequested,
             )
             advanceUntilIdle()

@@ -225,7 +225,7 @@ shares one panel (full width, screen gutter on both sides, large top radius) and
 75% of the screen height, scrolling only beyond that. Sections in this order, each with an icon header:
 **Tunai** · **Debit (bank & e-wallet)** · **Kartu kredit** · **Paylater** (credit sections hidden where not allowed).
 Rows: icon, name, balance (or "Sisa limit" for credit), radio indicator. Picking closes the drawer.
-The same drawer has two other modes: a **1–28 day grid** (statement/due day, FR-138) and an **options list** (loan due date, FR-158).
+The same drawer has two other modes: a **1–28 day grid** (statement/due day, FR-138) and the **calendar** (loan due date, FR-158; CSV range, FR-113).
   - When the selected wallet is a credit wallet (Keluar): a **"Cicilan"** switch appears; on → tenor chips `3 · 6 · 12 · Lainnya`
     and an optional "Biaya admin" field; a preview line "Rp500.000 × 6 bulan · mulai tagihan Nov" (FR-140).
   - **Pinjaman** tab: segmented "Saya meminjamkan" / "Saya meminjam", person name field with suggestions (FR-157),

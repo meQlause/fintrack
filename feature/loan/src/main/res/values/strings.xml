@@ -41,9 +41,4 @@
     <string name="loan_delete_confirm">Hapus</string>
     <string name="loan_dialog_cancel">Batal</string>
     <string name="loan_due_drawer_title">Jatuh tempo pinjaman</string>
-    <string name="loan_due_one_week">1 minggu</string>
-    <string name="loan_due_two_weeks">2 minggu</string>
-    <string name="loan_due_one_month">1 bulan</string>
-    <string name="loan_due_two_months">2 bulan</string>
-    <string name="loan_due_three_months">3 bulan</string>
 </resources>

@@ -1,23 +1,17 @@
 package com.meqlause.fintrack.core.ui.picker
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.component.PickerDrawer
+import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.UiPreviewCanvas
@@ -26,7 +20,7 @@ private const val DAYS_IN_GRID = 28
 private const val DAYS_PER_ROW = 7
 private val DAY_WEEKS: List<List<Int>> = (1..DAYS_IN_GRID).chunked(DAYS_PER_ROW)
 
-// S-18: 1-28 day grid for the statement or due day (FR-138); picking closes the drawer via the caller
+// S-18, DOC-08: 1-28 day grid of the standard picker cells for a day of the month (FR-138); the caller closes it
 @Composable
 fun DayGridDrawer(
     title: String,
@@ -36,46 +30,22 @@ fun DayGridDrawer(
 ) {
     PickerDrawer(title = title, onClose = actions.onClose, modifier = modifier) {
         DAY_WEEKS.forEach { week ->
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small),
-            ) {
-                week.forEach { day ->
-                    DayCell(
-                        dayNumber = day,
-                        isSelected = day == selectedDay,
-                        onClick = { actions.onPick(day) },
-                        modifier = Modifier.weight(1f),
+            Row(modifier = Modifier.fillMaxWidth()) {
+                week.forEach { dayNumber ->
+                    val description = stringResource(R.string.picker_day_description, dayNumber)
+                    CalendarDayCell(
+                        mark = DayMark(label = dayNumber.toString(), isPicked = dayNumber == selectedDay),
+                        onClick = { actions.onPick(dayNumber) },
+                        modifier = Modifier.weight(1f).semantics { contentDescription = description },
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun DayCell(
-    dayNumber: Int,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = FintrackTheme.colors
-    val description = stringResource(R.string.picker_day_description, dayNumber)
-    Box(
-        modifier =
-            modifier
-                .heightIn(min = FintrackTheme.sizes.touchTarget)
-                .clip(FintrackTheme.shapes.medium)
-                .background(if (isSelected) colors.brands.primaryContainer else colors.surfaces.surfaceVariant)
-                .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
-                .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
         Text(
-            text = dayNumber.toString(),
-            style = FintrackTheme.typography.titleMedium,
-            color = if (isSelected) colors.brands.onPrimaryContainer else colors.texts.onSurface,
+            text = stringResource(R.string.picker_day_note),
+            style = FintrackScreenText.label(),
+            color = FintrackTheme.colors.texts.faint,
+            modifier = Modifier.padding(top = FintrackTheme.spacing.large),
         )
     }
 }

@@ -4,6 +4,7 @@ import com.meqlause.fintrack.core.domain.loan.LoanEntry
 import com.meqlause.fintrack.core.model.LoanDirection
 import com.meqlause.fintrack.core.model.LoanStatus
 import com.meqlause.fintrack.core.model.Wallet
+import java.time.LocalDate
 
 // S-17: everything the loan detail shows; the ViewModel owns it and the screen only reads it
 internal data class LoanDetailUiState(
@@ -27,4 +28,5 @@ internal data class LoanDetailUiState(
 internal data class LoanOverlay(
     val sheet: LoanDetailSheet? = null,
     val dialog: LoanDialog? = null,
+    val today: LocalDate = LocalDate.ofEpochDay(0L),
 )

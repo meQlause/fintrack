@@ -99,7 +99,6 @@ class EditTransactionViewModelTest {
             loans =
                 EditLoanController(
                     SaveLoanUseCase(FakeLoanRepository(), transactions, PassthroughAtomicRunner(), clock),
-                    clock,
                 ),
             shortcutDeps = EditShortcutDeps(quickEntries, SaveQuickEntryUseCase(quickEntries, categories, wallets)),
             createCategory = CreateCategoryUseCase(categories, clock),

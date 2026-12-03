@@ -83,15 +83,6 @@
     <string name="history_empty_title">Belum ada transaksi</string>
     <string name="history_empty_action">Catat</string>
     <string name="history_search_empty_title">Tidak ditemukan</string>
-    <array name="history_weekday_names">
-        <item>Sen</item>
-        <item>Sel</item>
-        <item>Rab</item>
-        <item>Kam</item>
-        <item>Jum</item>
-        <item>Sab</item>
-        <item>Min</item>
-    </array>
     <array name="history_month_names">
         <item>Jan</item>
         <item>Feb</item>
@@ -167,9 +158,4 @@
     <string name="loan_due_label">Jatuh tempo</string>
     <string name="loan_due_drawer_title">Jatuh tempo pinjaman</string>
     <string name="loan_due_none">Tidak ada</string>
-    <string name="loan_due_one_week">1 minggu</string>
-    <string name="loan_due_two_weeks">2 minggu</string>
-    <string name="loan_due_one_month">1 bulan</string>
-    <string name="loan_due_two_months">2 bulan</string>
-    <string name="loan_due_three_months">3 bulan</string>
 </resources>

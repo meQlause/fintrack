@@ -7,7 +7,6 @@ import assertk.assertions.isNotEqualTo
 import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
-import com.meqlause.fintrack.core.domain.loan.LoanDueOption
 import com.meqlause.fintrack.core.domain.usecase.SaveLoanUseCase
 import com.meqlause.fintrack.core.domain.usecase.SaveQuickEntryUseCase
 import com.meqlause.fintrack.core.model.Audit
@@ -44,7 +43,7 @@ class EditControllersTest {
     private val loans = FakeLoanRepository()
     private val transactions = FakeTransactionRepository()
     private val loanController =
-        EditLoanController(SaveLoanUseCase(loans, transactions, PassthroughAtomicRunner(), clock), clock)
+        EditLoanController(SaveLoanUseCase(loans, transactions, PassthroughAtomicRunner(), clock))
 
     /** FR-150: the Pinjaman tab opens a blank loan and closes any drawer. */
     @Test
@@ -68,14 +67,14 @@ class EditControllersTest {
         assertThat(blank.loan?.personName).isEqualTo("Sari")
     }
 
-    /** FR-158: a due option counts from today and none clears it; the drawer closes. */
+    /** FR-158: a picked day is the due date and null clears it; the drawer closes. */
     @Test
-    fun `given a loan when a due option is picked then the date counts from today (FR-158)`() {
+    fun `given a loan when a day is picked then it is the due date (FR-158)`() {
         val start = loanController.reduce(EditTransactionUiState().showing(EditSheet.LOAN_DUE), LoanChange.TabSelected)
-        val week = loanController.reduce(start, LoanChange.DuePicked(LoanDueOption.ONE_WEEK))
+        val week = loanController.reduce(start, LoanChange.DuePicked(LocalDate.parse("2026-11-30")))
         assertThat(week.loan?.dueDate).isEqualTo(LocalDate.parse("2026-11-30"))
         assertThat(week.openSheet).isNull()
-        assertThat(loanController.reduce(week, LoanChange.DuePicked(LoanDueOption.NONE)).loan?.dueDate).isNull()
+        assertThat(loanController.reduce(week, LoanChange.DuePicked(null)).loan?.dueDate).isNull()
     }
 
     /** FR-150: a complete loan is stored; the rules reject a draft without a person. */

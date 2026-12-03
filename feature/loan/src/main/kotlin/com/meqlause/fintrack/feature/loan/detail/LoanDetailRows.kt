@@ -81,10 +81,7 @@ private fun DueRow(
     canChange: Boolean,
     onEvent: (LoanDetailEvent) -> Unit,
 ) {
-    val dueOn =
-        entry.loan.agreement.dueDate
-            ?.atZone(ZoneId.systemDefault())
-            ?.toLocalDate()
+    val dueOn = entry.dueOn()
     val value = dueOn?.loanDateLabel() ?: stringResource(R.string.loan_due_none)
     if (canChange) {
         FormRow(

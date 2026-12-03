@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
-import com.meqlause.fintrack.core.domain.loan.LoanDueOption
 import com.meqlause.fintrack.core.domain.loan.RepaymentResult
 import com.meqlause.fintrack.core.domain.repository.WalletRepository
 import com.meqlause.fintrack.core.domain.usecase.ObserveLoansUseCase
@@ -45,6 +44,7 @@ internal class LoanDetailViewModel
                     entry = entries.firstOrNull { it.loan.loanId == loanId },
                     isLoaded = true,
                     wallets = all.filterNot { it.status.isArchived },
+                    overlay = current.overlay.copy(today = LocalDate.now(clock)),
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LoanDetailUiState())
 
@@ -55,7 +55,7 @@ internal class LoanDetailViewModel
                 LoanDetailEvent.DialogConfirmed -> confirmDialog()
                 LoanDetailEvent.DialogDismissed -> showDialog(null)
                 is LoanDetailEvent.DialogOpened -> showDialog(event.dialog)
-                is LoanDetailEvent.DuePicked -> pickDue(event.option)
+                is LoanDetailEvent.DuePicked -> pickDue(event.dueOn)
                 else -> onFormEvent(event)
             }
         }
@@ -127,10 +127,10 @@ internal class LoanDetailViewModel
             }
         }
 
-        // FR-158: the chosen option counts from today; "Tidak ada" clears the due date
-        private fun pickDue(option: LoanDueOption) {
+        // FR-158: the picked calendar day replaces the old one; "Tidak ada" clears the due date
+        private fun pickDue(dueOn: LocalDate?) {
             viewModelScope.launch {
-                commands.changeDueDate(loanId, option.dueFrom(LocalDate.now(clock)))
+                commands.changeDueDate(loanId, dueOn)
                 showSheet(null)
             }
         }

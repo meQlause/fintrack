@@ -43,7 +43,7 @@ internal fun BackupFlow(
         }
 
         is BackupStep.CsvRange -> {
-            BackupCsvDialog(range = step.range, onConfirm = callbacks.onCsvRangePicked, onDismiss = onDismissStep)
+            BackupCsvSheet(step = step, onConfirm = callbacks.onCsvRangePicked, onDismiss = onDismissStep)
         }
 
         else -> {

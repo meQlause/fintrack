@@ -9,8 +9,6 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.containsExactly
-import assertk.assertions.isEqualTo
-import com.meqlause.fintrack.core.domain.loan.LoanDueOption
 import com.meqlause.fintrack.core.domain.loan.RepaymentError
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.TransactionType
@@ -22,6 +20,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.LocalDate
+import com.meqlause.fintrack.core.ui.R as UiR
 
 // FR-152, FR-155, FR-158, S-17: the loan detail screen sheets and dialogs send the right events
 @RunWith(RobolectricTestRunner::class)
@@ -45,20 +45,20 @@ class LoanDetailSheetsUiTest {
     }
 
     @Test
-    fun givenTheDueSheetWhenAnOptionIsPickedThenItIsSent() {
+    fun givenTheDueSheetWhenADayIsTappedThenItIsSent() {
         val events = mutableListOf<LoanDetailEvent>()
         show(
             LoanDetailUiState(
                 entry = loanEntry(),
                 isLoaded = true,
-                overlay = LoanOverlay(sheet = LoanDetailSheet.DUE_DATE),
+                overlay = LoanOverlay(sheet = LoanDetailSheet.DUE_DATE, today = LocalDate.parse("2026-12-05")),
             ),
             events,
         )
 
-        composeRule.onNodeWithText(text(R.string.loan_due_one_week)).performClick()
+        composeRule.onNodeWithText("10").performClick()
 
-        assertThat(events).containsExactly(LoanDetailEvent.DuePicked(LoanDueOption.ONE_WEEK))
+        assertThat(events).containsExactly(LoanDetailEvent.DuePicked(LocalDate.parse("2026-12-10")))
     }
 
     @Test
@@ -141,9 +141,9 @@ class LoanDetailSheetsUiTest {
             events,
         )
 
-        composeRule.onNodeWithText(text(R.string.loan_due_none)).performClick()
+        composeRule.onNodeWithText(text(UiR.string.picker_no_date)).performClick()
 
-        assertThat(events).containsExactly(LoanDetailEvent.DuePicked(LoanDueOption.NONE))
+        assertThat(events).containsExactly(LoanDetailEvent.DuePicked(null))
     }
 
     @Test
@@ -159,29 +159,6 @@ class LoanDetailSheetsUiTest {
 
         RepaymentError.entries.forEach { error ->
             composeRule.onNodeWithText(text(error.messageRes())).assertExists()
-        }
-    }
-
-    @Test
-    fun givenTheDueSheetThenEachLongerChoiceSendsItsOption() {
-        val events = mutableListOf<LoanDetailEvent>()
-        show(
-            LoanDetailUiState(
-                entry = loanEntry(),
-                isLoaded = true,
-                overlay = LoanOverlay(sheet = LoanDetailSheet.DUE_DATE),
-            ),
-            events,
-        )
-
-        listOf(
-            R.string.loan_due_two_weeks to LoanDueOption.TWO_WEEKS,
-            R.string.loan_due_one_month to LoanDueOption.ONE_MONTH,
-            R.string.loan_due_two_months to LoanDueOption.TWO_MONTHS,
-            R.string.loan_due_three_months to LoanDueOption.THREE_MONTHS,
-        ).forEach { (label, option) ->
-            composeRule.onNodeWithText(text(label)).performClick()
-            assertThat(events.last()).isEqualTo(LoanDetailEvent.DuePicked(option))
         }
     }
 

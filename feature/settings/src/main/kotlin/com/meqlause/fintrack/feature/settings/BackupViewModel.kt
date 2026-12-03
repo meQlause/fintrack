@@ -103,8 +103,10 @@ internal class BackupViewModel
                         .observe()
                         .first()
                         .preferences.periodStartDay
-                val period = PeriodCalculator.periodContaining(LocalDate.now(), startDay)
-                mutable.update { it.copy(step = BackupStep.CsvRange(period.startDate..period.endDate), outcome = null) }
+                val today = LocalDate.now()
+                val period = PeriodCalculator.periodContaining(today, startDay)
+                val step = BackupStep.CsvRange(period.startDate..period.endDate, today)
+                mutable.update { it.copy(step = step, outcome = null) }
             }
         }
 

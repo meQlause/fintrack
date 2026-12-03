@@ -63,7 +63,7 @@ private fun LoanSheetHost(
             FintrackBottomSheet {
                 when (sheet) {
                     LoanDetailSheet.REPAYMENT -> LoanRepaymentSheet(state = state, onEvent = onEvent)
-                    LoanDetailSheet.DUE_DATE -> LoanDueSheet(onEvent = onEvent)
+                    LoanDetailSheet.DUE_DATE -> LoanDueSheet(state = state, onEvent = onEvent)
                 }
             }
         }

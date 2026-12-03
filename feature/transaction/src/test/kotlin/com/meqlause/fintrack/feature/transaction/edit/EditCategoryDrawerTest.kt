@@ -68,7 +68,6 @@ class EditCategoryDrawerTest {
             loans =
                 EditLoanController(
                     SaveLoanUseCase(FakeLoanRepository(), transactions, PassthroughAtomicRunner(), clock),
-                    clock,
                 ),
             shortcutDeps = EditShortcutDeps(quick, SaveQuickEntryUseCase(quick, categories, wallets)),
             createCategory = CreateCategoryUseCase(categories, clock),

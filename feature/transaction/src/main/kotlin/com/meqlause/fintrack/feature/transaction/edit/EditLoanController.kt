@@ -4,8 +4,6 @@ import com.meqlause.fintrack.core.domain.loan.LoanDraft
 import com.meqlause.fintrack.core.domain.loan.LoanSchedule
 import com.meqlause.fintrack.core.domain.transaction.SaveTransactionResult
 import com.meqlause.fintrack.core.domain.usecase.SaveLoanUseCase
-import java.time.Clock
-import java.time.LocalDate
 import javax.inject.Inject
 
 private const val MAX_PERSON_LENGTH = 40
@@ -15,7 +13,6 @@ internal class EditLoanController
     @Inject
     constructor(
         private val saveLoan: SaveLoanUseCase,
-        private val clock: Clock,
     ) {
         /** FR-150: the loan and its opening movement are stored together; rule errors come back as on other tabs. */
         suspend fun store(state: EditTransactionUiState): SaveTransactionResult {
@@ -61,14 +58,12 @@ internal class EditLoanController
                 }
             }
 
-        // FR-158: the option counts from today; "Tidak ada" clears the date
+        // FR-158: the picked calendar day replaces the old one; "Tidak ada" clears the date
         private fun dueChosen(
             state: EditTransactionUiState,
             change: LoanChange.DuePicked,
-        ): EditTransactionUiState {
-            val dueOn = change.option.dueFrom(LocalDate.now(clock))
-            return state.withLoan { it.copy(dueDate = dueOn) }.withStatus { copy(openSheet = null) }
-        }
+        ): EditTransactionUiState =
+            state.withLoan { it.copy(dueDate = change.dueOn) }.withStatus { copy(openSheet = null) }
 
         private fun EditTransactionUiState.withLoan(transform: (LoanForm) -> LoanForm): EditTransactionUiState =
             withExtras { copy(loan = transform(loan ?: LoanForm())) }.withStatus { copy(errors = emptySet()) }

@@ -90,6 +90,34 @@ class CreditAccountFactoryTest {
         assertThat(account.instalments).hasSize(0)
     }
 
+    /** BR-031: every movement type leaves a signed delta, a transfer out also costs its fee. */
+    @Test
+    fun givenEveryMovementTypeWhenBuiltThenEachDeltaHasItsSign() {
+        val cases =
+            mapOf(
+                TransactionType.LEND to -5_000L,
+                TransactionType.REPAY to -5_000L,
+                TransactionType.INCOME to 5_000L,
+                TransactionType.BORROW to 5_000L,
+                TransactionType.COLLECT to 5_000L,
+            )
+        val rows =
+            cases.keys.mapIndexed { index, type ->
+                rowOf(
+                    index + 10L,
+                    Movement(type, Money(5_000L)),
+                    Routing(card, null, null, null),
+                    "2026-03-05T10:00:00Z",
+                )
+            }
+        val feeMove = Movement(TransactionType.TRANSFER, Money(5_000L), feeAmount = Money(1_000L))
+        val outgoing = rowOf(99L, feeMove, Routing(card, bank, null, null), "2026-03-05T10:00:00Z")
+
+        val account = CreditAccountFactory.build(creditWallet(), rows + outgoing, emptyList(), ZoneOffset.UTC)
+
+        assertThat(account.entries.map { it.delta.rupiah }).isEqualTo(cases.values.toList() + -6_000L)
+    }
+
     private fun creditWallet(): Wallet =
         Wallet(
             walletId = card,

@@ -15,6 +15,20 @@
     <string name="picker_already_selected">Sudah dipilih</string>
     <string name="picker_limit_format">Sisa limit %1$s</string>
     <string name="picker_day_description">Tanggal %1$d</string>
+    <string name="picker_day_note">Hanya sampai tanggal 28 agar selalu ada di setiap bulan.</string>
+    <string name="picker_month_previous">Bulan sebelumnya</string>
+    <string name="picker_month_next">Bulan berikutnya</string>
+    <string name="picker_no_date">Tidak ada</string>
+    <string name="picker_sample_title_date">Pilih tanggal</string>
+    <array name="picker_weekday_names">
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+        <item>Min</item>
+    </array>
     <string name="picker_sample_title_pay">Bayar pakai</string>
     <string name="picker_sample_title_day">Tanggal tutup buku</string>
     <string name="picker_sample_title_due">Jatuh tempo</string>

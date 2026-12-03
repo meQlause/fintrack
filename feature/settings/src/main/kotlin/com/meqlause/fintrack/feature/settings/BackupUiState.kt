@@ -21,6 +21,7 @@ internal sealed interface BackupStep {
 
     data class CsvRange(
         val range: ClosedRange<LocalDate>,
+        val today: LocalDate,
     ) : BackupStep
 
     data object ReminderDays : BackupStep
