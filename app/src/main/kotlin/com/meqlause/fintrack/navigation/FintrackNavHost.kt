@@ -1,10 +1,14 @@
 package com.meqlause.fintrack.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.feature.budget.navigation.BudgetDestination
 import com.meqlause.fintrack.feature.budget.navigation.BudgetNavigation
@@ -59,14 +63,17 @@ internal fun FintrackNavHost(
     onboardingNeeded: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    if (onboardingNeeded) {
-        NavHost(navController = navController, startDestination = OnboardingDestination, modifier = modifier) {
-            fintrackGraph(navController)
-        }
-    } else {
-        NavHost(navController = navController, startDestination = HomeDestination, modifier = modifier) {
-            fintrackGraph(navController)
-        }
+    // DOC-08: a quick fade instead of Navigation's 700 ms default, so tabs and sheets do not linger or overlap
+    val quick = FintrackTheme.motion.quick
+    val fade = tween<Float>(durationMillis = quick.durationMillis, easing = quick.easing)
+    NavHost(
+        navController = navController,
+        startDestination = if (onboardingNeeded) OnboardingDestination else HomeDestination,
+        modifier = modifier,
+        enterTransition = { fadeIn(fade) },
+        exitTransition = { fadeOut(fade) },
+    ) {
+        fintrackGraph(navController)
     }
 }
 
