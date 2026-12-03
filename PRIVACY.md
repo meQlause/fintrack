@@ -2,7 +2,7 @@
 
 > **Hosting note (not part of the policy; delete this block when publishing elsewhere).**
 > The repository is public, so this file can serve as the Play Console privacy policy URL as-is, for example
-> `https://github.com/meQlause/fintrack/blob/main/docs/play-store/privacy-policy.md`
+> `https://github.com/meQlause/fintrack/blob/main/PRIVACY.md`
 > (or the `raw` / GitHub Pages equivalent). The URL must be publicly reachable, must not be a PDF, and must
 > not be editable by others. The app's About screen links to this URL.
 

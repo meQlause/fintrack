@@ -23,7 +23,7 @@ class PrivacyPolicyLinkTest {
         val started = shadowOf(application).nextStartedActivity
         assertThat(started.action).isEqualTo(Intent.ACTION_VIEW)
         assertThat(started.dataString).isEqualTo(
-            "https://github.com/meQlause/fintrack/blob/main/docs/play-store/privacy-policy.md",
+            "https://github.com/meQlause/fintrack/blob/main/PRIVACY.md",
         )
     }
 

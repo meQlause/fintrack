@@ -7,7 +7,7 @@ import android.net.Uri
 import android.widget.Toast
 
 private const val POLICY_HOST = "github.com"
-private const val POLICY_PATH = "/meQlause/fintrack/blob/main/docs/play-store/privacy-policy.md"
+private const val POLICY_PATH = "/meQlause/fintrack/blob/main/PRIVACY.md"
 
 internal fun openPrivacyPolicy(context: Context) {
     val policy =

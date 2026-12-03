@@ -2,7 +2,7 @@
 
 Fintrack is a fully offline, private personal finance tracker for Android. It is built with Kotlin and
 Jetpack Compose. The UI is in Indonesian. The app has no network permission and no network libraries:
-your data never leaves the phone. The specification lives in [docs/](docs/README.md).
+your data never leaves the phone.
 
 ## Screens
 
@@ -62,7 +62,7 @@ git config core.hooksPath .githooks
 ```
 
 - `pre-commit`: `./gradlew spotlessCheck detekt`
-- `commit-msg`: validates the commit header format and doc IDs, rejects AI attribution
+- `commit-msg`: validates the commit header format, rejects AI attribution
 - `pre-push`: `./gradlew check`
 
 ## Main commands
@@ -74,11 +74,7 @@ git config core.hooksPath .githooks
 | `./gradlew spotlessApply` | Format the code |
 | `./gradlew recordRoborazziDebug` | Update screenshot references (only for intended UI changes) |
 | `./gradlew installDebug` | Install the debug build on a connected device |
-| `sh design/screens/render.sh <name> "<taps>"` | Render a screen of the design mockup to `design/screens/` |
 
-## Documentation
+## Privacy
 
-- [docs/README.md](docs/README.md): index of the specification
-- [docs/12-git-workflow.md](docs/12-git-workflow.md): commit and hook rules
-- [docs/05-coding-standards.md](docs/05-coding-standards.md): limits and forbidden constructs enforced by `check`
-- [design/screens/](design/screens/): the mockup rendered per screen, the reference for the UI
+See [PRIVACY.md](PRIVACY.md).
