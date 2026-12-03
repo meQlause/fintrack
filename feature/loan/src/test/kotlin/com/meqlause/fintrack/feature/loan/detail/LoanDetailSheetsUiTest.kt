@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.containsExactly
@@ -56,6 +57,7 @@ class LoanDetailSheetsUiTest {
         )
 
         composeRule.onNodeWithText("10").performClick()
+        composeRule.onNodeWithText(text(UiR.string.picker_save)).performScrollTo().performClick()
 
         assertThat(events).containsExactly(LoanDetailEvent.DuePicked(LocalDate.parse("2026-12-10")))
     }
@@ -141,6 +143,7 @@ class LoanDetailSheetsUiTest {
         )
 
         composeRule.onNodeWithText(text(UiR.string.picker_no_date)).performClick()
+        composeRule.onNodeWithText(text(UiR.string.picker_save)).performScrollTo().performClick()
 
         assertThat(events).containsExactly(LoanDetailEvent.DuePicked(null))
     }

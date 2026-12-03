@@ -1,11 +1,13 @@
 package com.meqlause.fintrack.core.ui.picker
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,15 +30,15 @@ fun CalendarDayCell(
 ) {
     val colors = FintrackTheme.colors
     val shape = FintrackTheme.shapes.medium
-    val ring = Modifier.border(FintrackCalendarSizes.ringWidth, colors.brands.primary, shape)
     Column(
         modifier =
             modifier
-                .height(FintrackCalendarSizes.dayCell)
+                .aspectRatio(FintrackCalendarSizes.tileAspect)
+                .padding(FintrackCalendarSizes.tileGap)
                 .alpha(if (mark.isDisabled) FintrackCalendarSizes.disabledAlpha else 1f)
                 .clip(shape)
                 .background(fillOf(mark))
-                .then(if (mark.isToday) ring else Modifier)
+                .border(edgeOf(mark), shape)
                 .selectable(
                     selected = mark.isPicked,
                     enabled = !mark.isDisabled,
@@ -56,9 +58,19 @@ fun CalendarDayCell(
 }
 
 @Composable
+private fun edgeOf(mark: DayMark): BorderStroke {
+    val colors = FintrackTheme.colors
+    return when {
+        mark.isToday -> BorderStroke(FintrackCalendarSizes.ringWidth, colors.brands.primary)
+        mark.isPicked -> BorderStroke(FintrackTheme.sizes.hairline, colors.texts.onSurface)
+        else -> BorderStroke(FintrackTheme.sizes.hairline, colors.surfaces.outline)
+    }
+}
+
+@Composable
 private fun fillOf(mark: DayMark): Color =
     when {
         mark.isPicked -> FintrackTheme.colors.texts.onSurface
         mark.isRanged -> FintrackTheme.colors.surfaces.surfaceVariant
-        else -> FintrackTheme.colors.surfaces.background
+        else -> FintrackTheme.colors.surfaces.surface
     }

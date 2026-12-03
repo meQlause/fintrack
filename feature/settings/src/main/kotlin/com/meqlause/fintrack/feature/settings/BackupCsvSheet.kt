@@ -9,13 +9,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.meqlause.fintrack.core.designsystem.component.ScreenPrimaryButton
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
+import com.meqlause.fintrack.core.ui.picker.CalendarActions
 import com.meqlause.fintrack.core.ui.picker.CalendarSpec
 import com.meqlause.fintrack.core.ui.picker.DateCalendarDrawer
 import com.meqlause.fintrack.core.ui.picker.DateRangePick
-import com.meqlause.fintrack.core.ui.picker.PickerActions
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -29,44 +28,34 @@ internal fun BackupCsvSheet(
     onDismiss: () -> Unit,
 ) {
     var pick by remember { mutableStateOf(DateRangePick.from(step.range)) }
+    val chooseEnd = stringResource(R.string.backup_csv_choose_end, pick.start.format(RANGE_DATE))
     val spec =
         CalendarSpec(
             title = stringResource(R.string.backup_csv_title),
             today = step.today,
             first = pick.start,
             last = pick.finish ?: pick.start,
+            summary = if (pick.finish == null) chooseEnd else null,
+            canSave = pick.finish != null,
         )
     DateCalendarDrawer(
         spec = spec,
-        actions = PickerActions(onPick = { pick = pick.tapped(it) }, onClose = onDismiss),
-        footer = { CsvFooter(pick = pick, onConfirm = onConfirm) },
+        actions =
+            CalendarActions(
+                onTap = { pick = pick.tapped(it) },
+                onSave = { pick.toRange()?.let(onConfirm) },
+                onClose = onDismiss,
+            ),
+        footer = { CsvWarning() },
     )
 }
 
 @Composable
-private fun CsvFooter(
-    pick: DateRangePick,
-    onConfirm: (ClosedRange<LocalDate>) -> Unit,
-) {
-    val range = pick.toRange()
-    Text(
-        text = rangeSummary(pick),
-        style = FintrackScreenText.label(),
-        color = FintrackTheme.colors.texts.onSurfaceVariant,
-        modifier = Modifier.padding(top = FintrackTheme.spacing.large),
-    )
+private fun CsvWarning() {
     Text(
         text = stringResource(R.string.backup_csv_warning),
         style = FintrackScreenText.label(),
         color = FintrackTheme.colors.texts.faint,
-        modifier = Modifier.padding(vertical = FintrackTheme.spacing.small),
+        modifier = Modifier.padding(top = FintrackTheme.spacing.medium),
     )
-    if (range != null) {
-        ScreenPrimaryButton(text = stringResource(R.string.backup_csv_action), onClick = { onConfirm(range) })
-    }
 }
-
-@Composable
-private fun rangeSummary(pick: DateRangePick): String =
-    pick.finish?.let { stringResource(R.string.backup_csv_range, pick.start.format(RANGE_DATE), it.format(RANGE_DATE)) }
-        ?: stringResource(R.string.backup_csv_choose_end, pick.start.format(RANGE_DATE))

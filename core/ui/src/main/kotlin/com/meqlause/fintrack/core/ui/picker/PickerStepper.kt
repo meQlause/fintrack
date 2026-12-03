@@ -1,5 +1,6 @@
 package com.meqlause.fintrack.core.ui.picker
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,6 +59,7 @@ private fun StepChevron(
             Modifier
                 .size(FintrackCalendarSizes.chevronTarget)
                 .clip(FintrackTheme.shapes.full)
+                .background(FintrackTheme.colors.surfaces.surfaceVariant)
                 .alpha(if (enabled) 1f else FintrackCalendarSizes.disabledAlpha)
                 .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,

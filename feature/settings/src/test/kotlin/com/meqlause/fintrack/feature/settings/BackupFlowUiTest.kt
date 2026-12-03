@@ -98,10 +98,7 @@ class BackupFlowUiTest {
     fun `given the csv step when shown then the range dialog appears (FR-113)`() {
         val range = LocalDate.of(2026, 11, 1)..LocalDate.of(2026, 11, 30)
         show(BackupUiState(step = BackupStep.CsvRange(range, LocalDate.of(2026, 11, 22))))
-        composeRule
-            .onNodeWithText(
-                context.getString(R.string.backup_csv_range, "1 Nov 2026", "30 Nov 2026"),
-            ).assertExists()
+        composeRule.onNodeWithText("1 Nov – 30 Nov 2026").assertExists()
     }
 
     @Test

@@ -7,4 +7,6 @@ data class CalendarSpec(
     val today: LocalDate,
     val first: LocalDate?,
     val last: LocalDate? = first,
+    val summary: String? = null,
+    val canSave: Boolean = true,
 )

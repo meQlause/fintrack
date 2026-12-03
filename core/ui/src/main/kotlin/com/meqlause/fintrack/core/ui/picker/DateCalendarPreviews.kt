@@ -13,7 +13,7 @@ private val SAMPLE_TODAY: LocalDate = LocalDate.parse("2026-11-22")
 private fun DateCalendarSample(spec: CalendarSpec) {
     DateCalendarDrawer(
         spec = spec,
-        actions = PickerActions(onPick = {}, onClose = {}),
+        actions = CalendarActions(onTap = {}, onSave = {}, onClose = {}),
     )
 }
 
