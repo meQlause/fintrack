@@ -13,7 +13,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-040..043: one screen is recomposed as single fields change; unchanged items keep their instances and skip
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp")
@@ -22,7 +21,6 @@ class HomeScreenRecompositionUiTest : HomeComposeTestBase() {
     private val callbacks = HomeCallbacks()
     private var current: HomeUiState by mutableStateOf(base)
 
-    // S-03: each step changes one field of the same instance, then changes it back
     @Test
     fun givenSingleFieldChangesWhenRecomposedThenUnchangedBlocksKeepRendering() {
         setScreen()
@@ -34,7 +32,6 @@ class HomeScreenRecompositionUiTest : HomeComposeTestBase() {
         composeRule.onAllNodesWithText(label(R.string.home_balance_label)).onFirst().assertIsDisplayed()
     }
 
-    // S-03: fresh copies of every state, each one different from the last, so every block is rebuilt
     @Test
     fun givenFreshStatesWhenRecomposedThenEveryBlockFollowsTheState() {
         setScreen()

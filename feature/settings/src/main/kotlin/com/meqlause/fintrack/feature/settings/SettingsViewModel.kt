@@ -30,7 +30,6 @@ internal class SettingsViewModel
     ) : ViewModel() {
         private val sheet = MutableStateFlow<SettingsSheet?>(null)
 
-        // S-12: the stored preferences plus the open drawer, emitted again after every change
         val state: StateFlow<SettingsUiState> =
             combine(settings.observe(), sheet) { stored, open ->
                 SettingsUiState(
@@ -47,34 +46,28 @@ internal class SettingsViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState())
 
-        // S-12: a settings row opens its picker drawer
         fun openSheet(target: SettingsSheet) {
             sheet.value = target
         }
 
-        // S-12: closing a drawer without picking keeps the stored value
         fun dismissSheet() {
             sheet.value = null
         }
 
-        // FR-120: the theme is stored at once and the drawer closes
         fun pickThemeMode(mode: ThemeMode) {
             sheet.value = null
             updatePreferences { it.copy(themeMode = mode) }
         }
 
-        // FR-121: the period start day is stored at once and the drawer closes
         fun pickPeriodStartDay(dayOfMonth: Int) {
             sheet.value = null
             updatePreferences { it.copy(periodStartDay = dayOfMonth) }
         }
 
-        // FR-101: the switch stores biometric unlock; it is ignored while no PIN is set
         fun toggleBiometric(enabled: Boolean) {
             viewModelScope.launch { setBiometric(enabled) }
         }
 
-        // FR-104: the switch stores the recents option; the activity applies FLAG_SECURE from the stored value
         fun toggleHideFromRecents(hide: Boolean) {
             updateSecurity { it.copy(hideFromRecents = hide) }
         }

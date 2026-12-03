@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.ui.inbox.InboxSourceLabel
 
 private const val BADGE_LIMIT = 3
 
-// FR-084, S-03: the detected notices still waiting for review, with the source apps shown as overlapping badges
 internal data class HomeInbox(
     val count: Int = 0,
     val sources: List<String> = emptyList(),

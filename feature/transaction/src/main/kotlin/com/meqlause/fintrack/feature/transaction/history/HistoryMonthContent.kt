@@ -31,7 +31,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.core.ui.transaction.TransactionRowGroup
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-036, FR-037, S-05: the list of the picked month; a horizontal swipe changes the month
 @Composable
 internal fun ColumnScope.HistoryMonthContent(
     state: HistoryUiState,
@@ -57,7 +56,6 @@ internal fun ColumnScope.HistoryMonthContent(
     }
 }
 
-// S-05: the new month comes into focus by fading and growing from slightly smaller, with no sideways motion
 private fun focusPull(
     durationMillis: Int,
     easing: Easing,
@@ -73,7 +71,6 @@ private fun focusPull(
 
 private const val FOCUS_SCALE = 0.96f
 
-// NFR-005: lazy items of one kind share a content type so the list reuses their compositions while scrolling
 private const val DAY_HEADER_TYPE = "day-header"
 private const val TRANSACTION_ROW_TYPE = "transaction-row"
 
@@ -129,7 +126,6 @@ private fun DayHeader(group: HistoryDayGroup) {
     }
 }
 
-// S-05, DOC-08: the illustrated empty state; the title says "Tidak ditemukan" while a filter narrows the list
 @Composable
 private fun HistoryEmptyState(
     isFiltered: Boolean,

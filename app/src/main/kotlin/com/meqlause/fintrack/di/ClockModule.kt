@@ -9,7 +9,6 @@ import dagger.hilt.components.SingletonComponent
 import java.time.Clock
 import javax.inject.Singleton
 
-/** DOC-03: the device clock behind [ClockProvider]; use cases receive a Clock and never read the time themselves. */
 @Module
 @InstallIn(SingletonComponent::class)
 object ClockModule {

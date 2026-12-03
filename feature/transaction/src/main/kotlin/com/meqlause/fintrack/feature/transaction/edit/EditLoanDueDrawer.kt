@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.ui.picker.DueDateDrawer
 import com.meqlause.fintrack.core.ui.picker.PickerActions
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-158, S-04: the due-date drawer on the standard calendar; "Tidak ada" clears the date
 @Composable
 internal fun EditLoanDueDrawer(
     state: EditTransactionUiState,

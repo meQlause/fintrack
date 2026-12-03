@@ -13,7 +13,6 @@ import com.meqlause.fintrack.core.ui.picker.WalletPickerDrawer
 import com.meqlause.fintrack.core.ui.picker.WalletPickerRow
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-032, S-18: the wallet drawer; credit wallets are allowed except as a transfer source (BR-039)
 @Composable
 internal fun EditTransactionWalletPicker(
     state: EditTransactionUiState,
@@ -37,7 +36,6 @@ internal fun EditTransactionWalletPicker(
     )
 }
 
-// S-04: the drawer title and the row label share one wording per type and side
 internal fun pickerTitleRes(
     type: TransactionType,
     sheet: EditSheet,
@@ -49,7 +47,6 @@ internal fun pickerTitleRes(
         else -> R.string.transaction_pay_with
     }
 
-// S-18: every active wallet, with the other side of a transfer marked "Sudah dipilih"
 internal fun pickerRows(
     state: EditTransactionUiState,
     sheet: EditSheet,

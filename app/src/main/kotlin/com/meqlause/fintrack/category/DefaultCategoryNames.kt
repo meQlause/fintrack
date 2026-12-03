@@ -4,11 +4,9 @@ import android.content.Context
 import com.meqlause.fintrack.R
 import com.meqlause.fintrack.core.domain.category.DefaultCategory
 
-/** FR-004, DOC-02: the Indonesian display names of the default categories, read from string resources. */
 class DefaultCategoryNames(
     private val context: Context,
 ) {
-    /** FR-004: the name shown for [category] when it is seeded on first launch. */
     fun nameOf(category: DefaultCategory): String = context.getString(RESOURCE_IDS.getValue(category))
 
     private companion object {

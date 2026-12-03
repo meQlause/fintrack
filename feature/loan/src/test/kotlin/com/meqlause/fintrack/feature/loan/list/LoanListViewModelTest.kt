@@ -26,7 +26,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-153, FR-154, S-17: the loan list groups the open loans by person and shows the settled ones apart
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoanListViewModelTest {
     @get:Rule

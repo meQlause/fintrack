@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-09 S-02, S-12 and DOC-10: PIN lock and PIN setup copy, Indonesian; new copy is for owner review, see the commit body -->
 <resources>
     <string name="lock_app_name">Fintrack</string>
     <string name="lock_title">Masukkan PIN</string>

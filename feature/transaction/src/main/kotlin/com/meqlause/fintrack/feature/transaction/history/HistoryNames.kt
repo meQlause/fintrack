@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.Appearance
 import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-036: display names looked up while rows are built; a missing id reads as blank or null
 internal class HistoryNames(
     private val wallets: Map<WalletId, String>,
     private val categories: Map<CategoryId, String>,

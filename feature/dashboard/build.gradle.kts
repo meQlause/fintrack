@@ -1,4 +1,3 @@
-// DOC-03: feature:dashboard, S-03 Beranda (FR-040..043); depends on model, domain, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

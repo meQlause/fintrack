@@ -19,12 +19,10 @@ import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-040..043, BR-010: derives every Beranda block from one snapshot; pure, so the clock is the only input
 internal object HomeCalculator {
     private const val RECENT_COUNT = 5
     private const val PERCENT = 100L
 
-    // FR-040..043: the state for one snapshot; the view model applies the hide override and the open drawer
     fun success(
         snapshot: HomeSnapshot,
         card: BillsCard,
@@ -55,13 +53,11 @@ internal object HomeCalculator {
         )
     }
 
-    // FR-042: a share is a whole-number percent of the whole; zero when the whole is zero
     fun percentOf(
         part: Money,
         whole: Money,
     ): Int = if (whole.isZero) 0 else (part.rupiah * PERCENT / whole.rupiah).toInt()
 
-    // FR-040: the active wallets as chips, with the balance and the credit flag already computed
     private fun walletsOf(snapshot: HomeSnapshot): List<HomeWallet> =
         snapshot.wallets
             .filterNot { it.status.isArchived }
@@ -76,7 +72,6 @@ internal object HomeCalculator {
                 )
             }
 
-    // BR-043, BR-053: Saldo holds the non-credit, non-investment wallets counted in the total
     private fun countsInSaldo(wallet: Wallet): Boolean =
         !isCreditWallet(wallet) && wallet.kind.type != WalletType.INVESTMENT && wallet.status.isIncludedInTotal
 
@@ -107,7 +102,6 @@ internal object HomeCalculator {
             .filter { it.movement.type == type }
             .fold(Money(0L)) { running, row -> running + row.movement.amount }
 
-    // FR-042: expense groups by category, largest first; expenses without a category form their own group
     private fun categoryShares(
         rows: List<Transaction>,
         names: Map<CategoryId, String>,
@@ -125,7 +119,6 @@ internal object HomeCalculator {
                 )
             }.sortedByDescending { it.amount }
 
-    // FR-043: the five newest transactions, newest first
     private fun recentOf(
         snapshot: HomeSnapshot,
         names: Map<CategoryId, String>,
@@ -156,7 +149,6 @@ internal object HomeCalculator {
             }
     }
 
-    // FR-043: the category colour and icon of the row, or the plain type look when it has no category
     private fun appearanceOf(
         entry: Transaction,
         appearances: Map<CategoryId, Appearance>,

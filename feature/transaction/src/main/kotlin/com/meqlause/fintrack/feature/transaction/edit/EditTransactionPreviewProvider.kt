@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
 
-// FR-030..FR-033, S-04: previews of the sheet in light and dark themes, for an expense and a transfer
 internal class EditTransactionPreviewProvider : PreviewParameterProvider<EditTransactionUiState> {
     override val values: Sequence<EditTransactionUiState> = sequenceOf(expenseSample(), transferSample())
 }
@@ -48,7 +47,6 @@ internal fun EditTransactionDarkPreview(
     }
 }
 
-// S-04: the mockup's empty expense: Rp0 with Makan picked and BCA as the paying wallet
 internal fun expenseSample(): EditTransactionUiState =
     EditTransactionUiState(
         form =
@@ -61,7 +59,6 @@ internal fun expenseSample(): EditTransactionUiState =
         record = EditRecord(existing = null, occurredAt = Instant.EPOCH, dateLabel = "Hari ini, 14:05"),
     )
 
-// S-04: a transfer from BCA to GoPay
 internal fun transferSample(): EditTransactionUiState =
     EditTransactionUiState(
         form =
@@ -74,7 +71,6 @@ internal fun transferSample(): EditTransactionUiState =
         record = EditRecord(existing = null, occurredAt = Instant.EPOCH, dateLabel = "Hari ini, 14:05"),
     )
 
-// S-04: the Pinjaman tab with nobody named yet, lent from BCA
 internal fun loanSample(): EditTransactionUiState = expenseSample().withExtras { copy(loan = LoanForm()) }
 
 internal fun sampleCatalog(): EditCatalog =
@@ -92,7 +88,6 @@ internal fun sampleCatalog(): EditCatalog =
         categories = sampleCategories(),
     )
 
-// S-04: the sample categories, six of expense and one of income
 internal fun sampleCategories(): List<Category> =
     listOf(
         sampleCategory(categoryKey = 1L, name = "Makan", CategoryKind.EXPENSE, Appearance("food", "orange")),

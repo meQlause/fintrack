@@ -38,7 +38,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-002, FR-010..012, S-09: WalletViewModel against the fake repository
 @OptIn(ExperimentalCoroutinesApi::class)
 class WalletViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -69,7 +68,6 @@ class WalletViewModelTest {
 
     private val clock = FakeClock(Instant.parse("2026-01-01T00:00:00Z"))
 
-    // FR-010: with no wallet stored, the state is Empty
     @Test
     fun givenNoWalletsWhenScreenOpensThenStateIsEmpty() =
         runTest {
@@ -81,7 +79,6 @@ class WalletViewModelTest {
             collector.cancel()
         }
 
-    // FR-010: a saved new wallet is stored with its name trimmed and its opening balance
     @Test
     fun givenNewDraftWhenSavedThenWalletIsStoredWithTrimmedName() =
         runTest {
@@ -100,7 +97,6 @@ class WalletViewModelTest {
             collector.cancel()
         }
 
-    // FR-002, FR-010: a blank name is rejected; nothing is stored and the editor keeps the reason
     @Test
     fun givenBlankNameWhenSavedThenNothingIsStoredAndEditorShowsReason() =
         runTest {
@@ -118,7 +114,6 @@ class WalletViewModelTest {
             collector.cancel()
         }
 
-    // FR-012, FR-014: an archived wallet leaves the total and is listed under the archived heading
     @Test
     fun givenWalletWhenArchivedThenTotalExcludesItAndItIsListedAsArchived() =
         runTest {
@@ -143,7 +138,6 @@ class WalletViewModelTest {
             collector.cancel()
         }
 
-    // BR-053: Saldo leaves out investment wallets, so their balance never reaches the Dompet total
     @Test
     fun givenInvestmentWalletWhenStateBuiltThenSaldoCountsOnlyCash() =
         runTest {

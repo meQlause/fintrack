@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.feature.loan.R
 
-// FR-155, BR-046: the confirmation before a loan is written off or deleted; nothing changes until it is confirmed
 @Composable
 internal fun LoanConfirmDialog(
     dialog: LoanDialog,

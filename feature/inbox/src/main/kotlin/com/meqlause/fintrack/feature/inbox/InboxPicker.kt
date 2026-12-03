@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.ui.picker.OptionsDrawer
 import com.meqlause.fintrack.core.ui.picker.PickerActions
 import com.meqlause.fintrack.core.ui.picker.PickerOption
 
-// S-07: which chip is open; the id is the inbox item whose wallet or category changes
 internal data class InboxPicker(
     val itemId: Long,
     val kind: PickKind,
@@ -20,7 +19,6 @@ internal enum class PickKind {
     CATEGORY,
 }
 
-// S-07, FR-087: one drawer for the wallet or category chip; the choice is applied to the card or pair side
 @Composable
 internal fun InboxPickerDrawer(
     picker: InboxPicker,
@@ -58,7 +56,6 @@ internal fun optionsFor(
         PickKind.CATEGORY -> categoryOptions(picker.itemId, state)
     }
 
-// S-18: an income card lists the income categories, every other card the expense categories
 private fun categoryOptions(
     itemId: Long,
     state: InboxUiState,

@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.InvestKind
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.model.WalletType
 
-// FR-010..016: every user action of S-09, passed to the stateless screen as plain lambdas
 internal data class WalletCallbacks(
     val list: ListLinks = ListLinks(),
     val fields: Fields = Fields(),
@@ -29,7 +28,6 @@ internal data class WalletCallbacks(
     val onSave: () -> Unit get() = sheet.onSave
     val onDismissEditor: () -> Unit get() = sheet.onDismissEditor
 
-    // S-09: the list, its add button, the loans row and the archived section
     internal data class ListLinks(
         val onAdd: () -> Unit = {},
         val onOpenDetail: (WalletId, WalletType) -> Unit = { _, _ -> },
@@ -38,7 +36,6 @@ internal data class WalletCallbacks(
         val onToggleArchived: () -> Unit = {},
     )
 
-    // FR-010, FR-139: the text and switch fields of the editor
     internal data class Fields(
         val onNameChange: (String) -> Unit = {},
         val onInitialBalanceChange: (String) -> Unit = {},
@@ -46,7 +43,6 @@ internal data class WalletCallbacks(
         val onIncludeInTotalChange: (Boolean) -> Unit = {},
     )
 
-    // FR-010, FR-139, FR-170: the drawers the editor opens and what they pick
     internal data class Picks(
         val onOpenPicker: (WalletPicker) -> Unit = {},
         val onDismissPicker: () -> Unit = {},
@@ -55,7 +51,6 @@ internal data class WalletCallbacks(
         val onPickDay: (Int) -> Unit = {},
     )
 
-    // FR-010, FR-012: saving, archiving and closing the editor
     internal data class Sheet(
         val onSetArchivedEditing: (Boolean) -> Unit = {},
         val onSave: () -> Unit = {},

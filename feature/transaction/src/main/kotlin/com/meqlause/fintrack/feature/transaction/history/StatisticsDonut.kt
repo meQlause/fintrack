@@ -18,7 +18,6 @@ private const val TOP_OF_CIRCLE = -90f
 private const val ARC_GAP_DEGREES = 2f
 private const val MIN_SWEEP = 0.1f
 
-// FR-060, S-08, DOC-08: one rounded arc per category on a track ring; the first category starts at the top
 @Composable
 internal fun StatisticsDonut(
     statistics: PeriodStatistics,

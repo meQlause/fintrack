@@ -47,7 +47,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-030..FR-033, BR-001..BR-003, BR-039: the sheet's validation messages and the save path, driven through fakes
 @OptIn(ExperimentalCoroutinesApi::class)
 class EditTransactionViewModelTest {
     @get:Rule
@@ -71,7 +70,6 @@ class EditTransactionViewModelTest {
             clock = clock,
         )
 
-    /** FR-140, BR-035: Cicilan on an expense of a credit card stores the purchase and a 6-month plan. */
     @Test
     fun givenCicilanOnCreditCardWhenSavingThenPlanIsStored() =
         runTest {
@@ -105,7 +103,6 @@ class EditTransactionViewModelTest {
             clock = clock,
         )
 
-    /** FR-030, BR-002: an amount without a category shows "Pilih kategori" and stores nothing. */
     @Test
     fun givenAmountButNoCategoryWhenSavingThenCategoryRequiredIsShown() =
         runTest {
@@ -119,7 +116,6 @@ class EditTransactionViewModelTest {
             assertThat(viewModel.state.value.errors).isEqualTo(setOf(TransactionError.CATEGORY_REQUIRED))
         }
 
-    /** BR-001: a zero amount shows "Masukkan jumlah". */
     @Test
     fun givenZeroAmountWhenSavingThenAmountRequiredIsShown() =
         runTest {
@@ -132,7 +128,6 @@ class EditTransactionViewModelTest {
             assertThat(viewModel.state.value.errors).contains(TransactionError.AMOUNT_REQUIRED)
         }
 
-    /** BR-003: a transfer whose target is the source shows "Dompet asal dan tujuan harus berbeda". */
     @Test
     fun givenTransferToSameWalletWhenSavingThenSameWalletIsShown() =
         runTest {
@@ -149,7 +144,6 @@ class EditTransactionViewModelTest {
             assertThat(viewModel.state.value.errors).isEqualTo(setOf(TransactionError.SAME_WALLET))
         }
 
-    /** BR-039: a credit wallet preselected as the source of a transfer is rejected. */
     @Test
     fun givenCreditWalletAsTransferSourceWhenSavingThenItIsRejected() =
         runTest {
@@ -167,7 +161,6 @@ class EditTransactionViewModelTest {
             assertThat(viewModel.state.value.errors).isEqualTo(setOf(TransactionError.CREDIT_SOURCE_NOT_ALLOWED))
         }
 
-    /** FR-030, FR-033: amount and category are enough; the expense is stored and the sheet closes. */
     @Test
     fun givenAmountAndCategoryWhenSavingThenExpenseIsStoredAndSheetCloses() =
         runTest {

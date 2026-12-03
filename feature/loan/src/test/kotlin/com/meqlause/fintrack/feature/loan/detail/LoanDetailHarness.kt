@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.testing.time.FakeClock
 import kotlinx.coroutines.flow.first
 import java.time.Instant
 
-// FR-152, S-17: the fakes and the ViewModel factory that the loan detail ViewModel tests share
 internal class LoanDetailHarness {
     val fixedNow: Instant = Instant.parse("2026-11-23T07:05:00Z")
     val clock = FakeClock(fixedNow)

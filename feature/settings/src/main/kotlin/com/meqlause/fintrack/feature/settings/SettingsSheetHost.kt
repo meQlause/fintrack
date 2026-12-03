@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.ThemeMode
 import com.meqlause.fintrack.core.ui.picker.DayGridDrawer
 import com.meqlause.fintrack.core.ui.picker.PickerActions
 
-// FR-120, FR-121, S-18: shows the picker drawer that is open in SettingsUiState, if any
 @Composable
 internal fun SettingsSheetHost(
     state: SettingsUiState,
@@ -31,7 +30,6 @@ internal fun SettingsSheetHost(
     }
 }
 
-// FR-120: Indonesian label of a theme choice, shared by the theme chips
 @Composable
 internal fun themeLabel(mode: ThemeMode): String =
     when (mode) {

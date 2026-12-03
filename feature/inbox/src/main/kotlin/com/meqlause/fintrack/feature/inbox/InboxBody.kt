@@ -33,7 +33,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-07: the body under the header; the states are Loading (blank), AccessOff, Empty and Success
 @Composable
 internal fun InboxBody(
     state: InboxUiState,
@@ -101,7 +100,6 @@ private fun InboxList(
     }
 }
 
-// S-07: pair cards, then single cards, newest first; a dismissed card fades out and the rest close up
 private fun LazyListScope.pendingItems(
     pending: InboxPending,
     actions: InboxItemActions,
@@ -115,7 +113,6 @@ private fun LazyListScope.pendingItems(
     }
 }
 
-// S-07 "Selesai": collapsed by default; lists the confirmed and dismissed items of the last seven days
 private fun LazyListScope.resolvedSection(
     resolved: List<InboxResolvedUi>,
     panels: InboxPanels,
@@ -157,7 +154,6 @@ private fun InfoCard(onDismiss: () -> Unit) {
     }
 }
 
-// S-07: one settled item, a muted line with its amount and a check or a cross at the right
 @Composable
 private fun ResolvedRow(
     resolvedRow: InboxResolvedUi,
@@ -185,7 +181,6 @@ private fun ResolvedRow(
     }
 }
 
-// S-07: the check for a confirmed item and the cross for a dismissed one
 @Composable
 private fun ResolvedIcon(isConfirmed: Boolean) {
     Icon(

@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.theme.LargeText
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// BR-053: one side of the card, Aset or Utang, with its total (17 px bold) and a dot row per part
 @Composable
 internal fun NetWorthColumn(
     side: NetWorthSide,
@@ -45,7 +44,6 @@ internal fun NetWorthColumn(
     }
 }
 
-// BR-053: coloured dot, muted label and the compact amount without the Rp prefix
 @Composable
 private fun NetWorthLegendRow(part: NetWorthPart) {
     Row(

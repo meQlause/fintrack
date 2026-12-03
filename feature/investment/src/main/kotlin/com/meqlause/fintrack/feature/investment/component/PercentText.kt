@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.domain.investment.InvestmentValuation
 import com.meqlause.fintrack.feature.investment.InvestmentLabels
 
-// FR-173: "+4,0%" in 11.5 px bold, green for a gain and red for a loss, under an account value
 @Composable
 internal fun PercentText(
     valuation: InvestmentValuation,

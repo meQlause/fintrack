@@ -17,7 +17,6 @@ import com.meqlause.fintrack.feature.transaction.edit.pickerTitleRes
 
 private val FALLBACK_APPEARANCE = Appearance(iconKey = "other", colorKey = "gray")
 
-// FR-039, BR-006: the Kategori and Dompet cards; each opens its drawer
 @Composable
 internal fun ShortcutPickRows(
     state: ShortcutFormUiState,

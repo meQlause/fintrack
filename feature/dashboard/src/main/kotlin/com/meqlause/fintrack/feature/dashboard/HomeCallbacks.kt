@@ -32,7 +32,6 @@ internal data class HomeCallbacks(
     val onDeleteShortcut: (QuickEntryId) -> Unit get() = shortcuts.onDeleteShortcut
     val onRestoreShortcut: () -> Unit get() = shortcuts.onRestoreShortcut
 
-    // actions that stay on Beranda: theme, privacy toggle and the drawers
     internal data class Screen(
         val onToggleTheme: (Boolean) -> Unit = {},
         val onToggleHidden: () -> Unit = {},
@@ -42,7 +41,6 @@ internal data class HomeCallbacks(
         val onOpenShortcuts: () -> Unit = {},
     )
 
-    // the shortcut manager: delete now, and the undo that puts the last one back
     internal data class Shortcuts(
         val onDeleteShortcut: (QuickEntryId) -> Unit = {},
         val onRestoreShortcut: () -> Unit = {},

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08, FR-030..FR-034: Indonesian copy of S-04 Catat / Ubah Transaksi -->
 <resources>
     <string name="transaction_title_add">Baru</string>
     <string name="transaction_shortcut_chip">Pintasan</string>
@@ -43,7 +42,6 @@
     <string name="transaction_error_same_wallet">Dompet asal dan tujuan harus berbeda</string>
     <string name="transaction_error_credit_source">Kartu kredit tidak bisa jadi sumber transfer</string>
     <string name="transaction_error_date_too_far">Tanggal terlalu jauh di masa depan</string>
-    <!-- DOC-08, FR-036, FR-037: Indonesian copy of S-05 Riwayat -->
     <string name="history_title">Riwayat</string>
     <string name="history_calendar_description">Pilih bulan dan tanggal</string>
     <string name="history_search_description">Cari</string>
@@ -113,11 +111,9 @@
     <string name="transaction_detail_duplicate">Ulangi</string>
     <string name="transaction_detail_delete">Hapus</string>
     <string name="transaction_detail_deleted">Transaksi dihapus</string>
-    <!-- FR-039: shortcut copy that belongs to the add sheet -->
     <string name="shortcut_keep_label">Simpan sebagai pintasan</string>
     <string name="shortcut_name_hint">Nama pintasan</string>
     <string name="shortcut_name_invalid">Nama pintasan 1–24 karakter, jumlah 1 sampai 999 miliar</string>
-    <!-- FR-039: the "Pintasan baru" form (S-03) -->
     <string name="shortcut_form_title_new">Pintasan baru</string>
     <string name="shortcut_form_title_edit">Ubah pintasan</string>
     <string name="shortcut_form_name_label">Nama</string>

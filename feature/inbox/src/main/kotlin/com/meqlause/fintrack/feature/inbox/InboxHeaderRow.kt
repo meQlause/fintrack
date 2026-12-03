@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
 private const val LARGE_TEXT_LINES = 3
 
-// S-07: the top line of a card, the 36 px app badge, the merchant over "BCA · 09:42" and the amount at the right
 @Composable
 internal fun InboxHeaderRow(
     source: String,
@@ -45,7 +44,6 @@ internal fun InboxHeaderRow(
     }
 }
 
-// S-07: the badge and the two text lines, with the optional trailing content at the right
 @Composable
 private fun HeaderTitles(
     source: String,
@@ -79,7 +77,6 @@ private fun HeaderTitles(
     }
 }
 
-// S-07: the square app badge with the letter of the source app on its brand colour
 @Composable
 private fun InboxAppBadge(source: String) {
     Box(
@@ -98,7 +95,6 @@ private fun InboxAppBadge(source: String) {
     }
 }
 
-// S-07: the 15 px bold amount, red with a minus for spending, green with a plus for income, blue for transfers
 @Composable
 internal fun InboxAmount(
     money: Money,

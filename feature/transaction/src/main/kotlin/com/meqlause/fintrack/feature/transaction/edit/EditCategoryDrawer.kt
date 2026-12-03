@@ -24,12 +24,10 @@ import com.meqlause.fintrack.core.ui.picker.OptionChoices
 import com.meqlause.fintrack.core.ui.picker.OptionsCard
 import com.meqlause.fintrack.feature.transaction.R
 
-// S-04: seven cells of 38 dp fit the drawer width at the mockup size
 private const val GRID_COLUMNS = 7
 
 private val COLOR_KEYS: List<String> = DefaultCategory.entries.map { it.colorKey }.distinct()
 
-// FR-021, FR-030, FR-031, S-04: the category list of the open type, or the form that adds one to it
 @Composable
 internal fun EditCategoryDrawer(
     state: EditTransactionUiState,
@@ -44,7 +42,6 @@ internal fun EditCategoryDrawer(
     }
 }
 
-// S-04, DOC-08: the standard option card with the dashed "Tambah kategori" button under it
 @Composable
 private fun EditCategoryList(
     state: EditTransactionUiState,
@@ -72,7 +69,6 @@ private fun EditCategoryList(
     }
 }
 
-// FR-021, S-04: name, icon and colour of the new category, then Simpan
 @Composable
 private fun EditCategoryForm(
     form: CategoryForm,
@@ -95,7 +91,6 @@ private fun EditCategoryForm(
     }
 }
 
-// FR-021: the "Nama" input with the message of the first broken rule under it
 @Composable
 private fun CategoryNameField(
     form: CategoryForm,
@@ -117,7 +112,6 @@ private fun CategoryNameField(
     }
 }
 
-// FR-021: the icon grid and the colour swatches of the new category
 @Composable
 private fun CategoryLookChoices(
     form: CategoryForm,

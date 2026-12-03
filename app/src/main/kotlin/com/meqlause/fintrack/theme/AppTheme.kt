@@ -8,7 +8,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.ThemeMode
 
-// FR-120: the app theme follows the stored SYSTEM, LIGHT or DARK choice
 @Composable
 internal fun AppTheme(content: @Composable () -> Unit) {
     val viewModel: AppThemeViewModel = hiltViewModel()

@@ -16,7 +16,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.Rule
 import org.junit.Test
 
-// FR-087, FR-091, S-18: the pickers of the Kotak Masuk
 @OptIn(ExperimentalCoroutinesApi::class)
 class InboxPickerFlowsTest {
     @get:Rule
@@ -24,7 +23,6 @@ class InboxPickerFlowsTest {
 
     private val fixtures = InboxTestFixtures()
 
-    /** S-18: the picker offers income or expense categories by the card type and applies the choice. */
     @Test
     fun `given the pickers when options and selections are asked then they follow the card (S-18)`() =
         runBlocking {
@@ -56,7 +54,6 @@ class InboxPickerFlowsTest {
             assertThat(selectedKey(InboxPicker(999L, PickKind.TARGET_WALLET), state)).isNull()
         }
 
-    /** S-18: a picked option goes to the wallet or the category action of the item. */
     @Test
     fun `given a picked option when applied then the matching action receives it (S-18)`() =
         runBlocking {
@@ -73,7 +70,6 @@ class InboxPickerFlowsTest {
             assertThat(chosen).isEqualTo("c$debit:7 w$debit:8 w$debit:9 ")
         }
 
-    /** FR-091: edits on either side of a pair change the wallet it shows; the pair picker reads its sides. */
     @Test
     fun `given a pair when its sides are edited then the pair shows them and the picker reads them (FR-091)`() =
         runBlocking {
@@ -101,7 +97,6 @@ class InboxPickerFlowsTest {
             assertThat(selectedKey(InboxPicker(debit, PickKind.CATEGORY), state)).isNull()
         }
 
-    /** FR-087: a card without suggestions has no wallet or category selected in the pickers. */
     @Test
     fun `given a bare card when the pickers read it then nothing is selected (FR-087)`() =
         runBlocking {

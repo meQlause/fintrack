@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-03 Loading: one grey block standing in for a card; the shimmer is a later polish step
 @Composable
 internal fun HomeSkeletonBlock(modifier: Modifier = Modifier) {
     Box(

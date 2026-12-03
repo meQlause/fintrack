@@ -14,7 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-070..074, S-11: screenshot references of the Anggaran previews in light and dark themes
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp")
@@ -46,7 +45,6 @@ class BudgetScreenScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/BudgetEmpty_dark.png")
     }
 
-    // NFR-010: font scale 2.0 variant
     @Test
     fun `given font scale 2 when rendered then the budget screen matches the reference (NFR-010)`() {
         composeRule.setContent { WithFontScaleTwo { BudgetFontScalePreview() } }

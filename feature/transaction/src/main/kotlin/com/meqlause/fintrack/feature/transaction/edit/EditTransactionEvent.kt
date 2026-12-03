@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.QuickEntryId
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletId
 
-// S-04: everything the sheet can ask its ViewModel to do; the screen keeps no state of its own
 internal sealed interface EditTransactionEvent {
     data class DigitTyped(
         val digit: String,

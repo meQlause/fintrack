@@ -1,4 +1,3 @@
-// DOC-03: feature:credit, S-14 credit wallet detail and S-15 pay bill sheet (FR-130 to FR-139); no other feature
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

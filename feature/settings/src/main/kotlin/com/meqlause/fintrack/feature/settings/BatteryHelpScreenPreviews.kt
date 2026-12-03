@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-07, S-12: previews of the battery help page in light and dark themes
 @Preview(name = "Battery help light", showBackground = true)
 @Composable
 internal fun BatteryHelpLightPreview() {

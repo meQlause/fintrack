@@ -35,7 +35,6 @@ private val LAST_RECEIVED_FORMAT: DateTimeFormatter =
         Locale.forLanguageTag("id-ID"),
     )
 
-// FR-081, FR-082, FR-090, S-13: stateless Aplikasi dipantau screen; rows and drawer come from MonitoredAppsUiState
 @Composable
 internal fun MonitoredAppsScreen(
     state: MonitoredAppsUiState,
@@ -54,7 +53,6 @@ internal fun MonitoredAppsScreen(
     }
 }
 
-// FR-081, FR-090: the access row, the diagnostic counts and one row per supported app, in one scrolling column
 @Composable
 private fun MonitoredAppsContent(
     state: MonitoredAppsUiState,
@@ -85,7 +83,6 @@ private fun MonitoredAppsContent(
     }
 }
 
-// FR-090: how many notifications were ignored and how many were not recognised
 @Composable
 private fun DiagnosticCounts(state: MonitoredAppsUiState) {
     Text(
@@ -101,7 +98,6 @@ private fun DiagnosticCounts(state: MonitoredAppsUiState) {
     )
 }
 
-// FR-082: the wallet drawer of the app whose default wallet is being chosen, the current one marked
 @Composable
 private fun WalletDrawer(
     state: MonitoredAppsUiState,
@@ -123,7 +119,6 @@ private fun WalletDrawer(
     )
 }
 
-// FR-081, FR-082, FR-090: one supported app with its switch, default wallet and last received time
 @Composable
 private fun AppRow(
     monitoredApp: MonitoredAppRow,
@@ -155,12 +150,10 @@ private fun AppRow(
     }
 }
 
-// FR-090: the access state as Indonesian copy; the row opens the system settings
 @Composable
 private fun accessLabel(granted: Boolean): String =
     stringResource(if (granted) R.string.monitored_access_on else R.string.monitored_access_off)
 
-// FR-090: the last time a notification of this app was received, or the none copy
 @Composable
 private fun lastReceivedLabel(receivedAt: Instant?): String =
     if (receivedAt == null) {

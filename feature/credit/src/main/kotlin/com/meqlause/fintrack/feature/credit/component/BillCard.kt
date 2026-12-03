@@ -29,7 +29,6 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-// FR-131, FR-136, S-14: the current bill with its due countdown and status chip, and the Bayar tagihan button
 @Composable
 internal fun BillCard(
     state: CreditDetailUiState.Success,
@@ -64,7 +63,6 @@ internal fun BillCard(
     }
 }
 
-// FR-131: the month of the bill and its status chip
 @Composable
 private fun BillHeader(statement: StatementSummary) {
     Row(
@@ -81,7 +79,6 @@ private fun BillHeader(statement: StatementSummary) {
     }
 }
 
-// FR-131: the statement amount and what was paid since the cut-off
 @Composable
 private fun BillBreakdown(statement: StatementSummary) {
     Text(
@@ -97,7 +94,6 @@ private fun BillBreakdown(statement: StatementSummary) {
     )
 }
 
-// S-14: the status pill, amber while due, orange when late, teal once paid and grey before the statement
 @Composable
 private fun StatusChip(status: StatementStatus) {
     val colors = FintrackTheme.colors

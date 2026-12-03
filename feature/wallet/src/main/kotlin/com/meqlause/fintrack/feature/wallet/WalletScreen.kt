@@ -35,7 +35,6 @@ import com.meqlause.fintrack.feature.wallet.component.WalletPickerOverlay
 import com.meqlause.fintrack.feature.wallet.component.WalletRowActions
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// DOC-03, FR-010..016, S-09: stateless Dompet screen; list, editor and drawers all come from WalletUiState
 @Composable
 internal fun WalletScreen(
     state: WalletUiState,
@@ -66,7 +65,6 @@ internal fun WalletScreen(
     }
 }
 
-// S-09: the list area; Loading shows nothing, Empty shows the empty state, Success shows the wallets
 @Composable
 private fun WalletBody(
     state: WalletUiState,
@@ -99,7 +97,6 @@ private fun WalletBody(
     }
 }
 
-// S-09: Kekayaan bersih, its card, the groups with their balances, Pinjaman, the archive and the dashed add button
 @Composable
 private fun WalletList(
     state: WalletUiState.Success,
@@ -129,7 +126,6 @@ private fun WalletList(
     }
 }
 
-// FR-150, S-09: the Pinjaman card and the dashed add button close the list
 private fun LazyListScope.footerItems(
     state: WalletUiState.Success,
     callbacks: WalletCallbacks,
@@ -150,7 +146,6 @@ private fun LazyListScope.footerItems(
     }
 }
 
-// FR-012, S-09: archived wallets sit under a heading that opens and closes the section
 private fun LazyListScope.archivedItems(
     state: WalletUiState.Success,
     callbacks: WalletCallbacks,
@@ -173,7 +168,6 @@ private fun LazyListScope.archivedItems(
     }
 }
 
-// S-09: the rows of one group card; the divider is each row's top border except the first
 @Composable
 private fun WalletRows(
     items: List<WalletItem>,
@@ -191,7 +185,6 @@ private fun WalletRows(
     }
 }
 
-// S-09: "Kekayaan bersih" label over the 30 px total, 18 px under the header
 @Composable
 private fun NetWorthHero(total: Money) {
     Column(modifier = Modifier.padding(top = FintrackTheme.spacing.large + FintrackTheme.spacing.xxSmall)) {

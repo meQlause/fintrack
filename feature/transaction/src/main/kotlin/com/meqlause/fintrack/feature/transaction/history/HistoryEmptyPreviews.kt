@@ -5,7 +5,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import java.time.YearMonth
 
-// S-05, DOC-08: the Riwayat of a month without transactions, the receipt art and "+ Catat", no summary card
 @Preview(name = "History empty light", showBackground = true)
 @Composable
 internal fun HistoryEmptyLightPreview() {

@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.wallet.R
 import com.meqlause.fintrack.feature.wallet.WalletItem
 
-// FR-017, S-19: the 52 px tinted icon beside "Saldo" and the 32 px balance (BR-004)
 @Composable
 internal fun WalletDetailBalance(
     item: WalletItem,
@@ -49,7 +48,6 @@ internal fun WalletDetailBalance(
     }
 }
 
-// FR-017: the "Saldo" label over the 32 px balance
 @Composable
 private fun BalanceTexts(
     balance: Money,
@@ -69,7 +67,6 @@ private fun BalanceTexts(
     }
 }
 
-// FR-017, S-19: this month's Masuk, Keluar and number of transactions in one three-column card
 @Composable
 internal fun WalletDetailStatsCard(
     stats: WalletDetailStats,

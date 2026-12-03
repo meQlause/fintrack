@@ -2,7 +2,6 @@ package com.meqlause.fintrack.feature.investment
 
 import com.meqlause.fintrack.core.model.InvestKind
 
-// FR-170: the new investment account being typed; kind and amount are required before saving
 internal data class InvestmentDraft(
     val name: String = "",
     val kind: InvestKind? = null,

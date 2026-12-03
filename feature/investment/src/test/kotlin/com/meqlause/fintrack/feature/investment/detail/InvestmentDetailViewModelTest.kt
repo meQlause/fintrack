@@ -28,7 +28,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Instant
 
-// FR-172, FR-173, S-20: InvestmentDetailViewModel against the in-memory fakes
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class InvestmentDetailViewModelTest {
@@ -58,7 +57,6 @@ class InvestmentDetailViewModelTest {
         return model
     }
 
-    /** S-20: an unknown wallet id ends in a loaded state without detail. */
     @Test
     fun `given an unknown wallet when the screen opens then it is loaded without detail (S-20)`() =
         runTest {
@@ -68,7 +66,6 @@ class InvestmentDetailViewModelTest {
             assertThat(model.state.value.loaded).isEqualTo(true)
         }
 
-    /** FR-172: the valuation keypad starts from the current value, takes digits and saves a new value. */
     @Test
     fun `given an investment when the value is updated then it is stored and the sheet closes (FR-172)`() =
         runTest {
@@ -87,7 +84,6 @@ class InvestmentDetailViewModelTest {
             assertThat(model.state.value.valuation).isNull()
         }
 
-    /** FR-172: keys and save do nothing without an open keypad; dismiss closes it. */
     @Test
     fun `given no keypad when keys are pressed then nothing happens and dismiss closes the keypad (FR-172)`() =
         runTest {
@@ -103,7 +99,6 @@ class InvestmentDetailViewModelTest {
             assertThat(model.state.value.valuation).isNull()
         }
 
-    /** FR-172: the keypad of a missing wallet opens at zero and a rejected save keeps it open. */
     @Test
     fun `given a missing wallet when a value is saved then the keypad stays open (FR-172)`() =
         runTest {

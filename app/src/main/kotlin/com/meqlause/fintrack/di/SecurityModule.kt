@@ -13,7 +13,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-// DOC-10, FR-101: binds the PIN hasher and the biometric check of core:domain to their Android implementations
 @Module
 @InstallIn(SingletonComponent::class)
 object SecurityModule {

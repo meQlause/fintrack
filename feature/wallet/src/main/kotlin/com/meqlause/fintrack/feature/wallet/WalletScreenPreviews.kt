@@ -16,10 +16,8 @@ import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
 
-// S-09: previews of every state, light and dark
 private val previewAudit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
 
-// S-09: which sample wallet to build, its kind and its icon and colour
 private data class PreviewWallet(
     val itemId: Long,
     val name: String,
@@ -51,8 +49,6 @@ private fun previewItem(
     return WalletItem(wallet = wallet, balance = Money(balance))
 }
 
-// design/screens/wallets.png: the prototype seed on 2026-11-22
-// S-09: the prototype's wallets in display order, each with its balance
 private data class SampleWallet(
     val spec: PreviewWallet,
     val balance: Long,
@@ -112,7 +108,6 @@ private val SAMPLE_WALLETS =
         ),
     )
 
-// design/screens/wallets.png: the prototype seed on 2026-11-22
 private fun successState(
     editor: WalletEditor? = null,
     picker: WalletPicker? = null,
@@ -199,7 +194,6 @@ internal fun WalletTypePickerDarkPreview() {
     }
 }
 
-// NFR-010: font scale 2.0 variant for the screenshot tests
 @Preview(name = "Dompet font 200", showBackground = true, heightDp = 1200, fontScale = 2f)
 @Composable
 internal fun WalletFontScalePreview() {

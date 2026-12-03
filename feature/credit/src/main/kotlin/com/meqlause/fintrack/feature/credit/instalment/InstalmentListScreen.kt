@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.credit.R
 
-// FR-142, S-16: the instalment list with its Aktif and Selesai segments; stateless, previews drive it with plain values
 @Composable
 internal fun InstalmentListScreen(
     state: InstalmentListUiState,
@@ -45,7 +44,6 @@ internal fun InstalmentListScreen(
     }
 }
 
-// S-16: the segment chips, then the plans of the chosen segment, or an empty note
 @Composable
 private fun ColumnScope.InstalmentListBody(
     state: InstalmentListUiState.Success,

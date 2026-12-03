@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08: launcher foreground, the "F" mark and coin dot from design/assets/fintrack-logo.svg, scaled into the adaptive safe zone -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"

@@ -36,7 +36,6 @@ internal class InboxViewModel
     ) : ViewModel() {
         private val local = MutableStateFlow(InboxLocal())
 
-        // S-07: the list follows the stored items, the wallets and categories, and the card edits
         val state: StateFlow<InboxUiState> =
             combine(
                 inbox.observeAll(),
@@ -48,7 +47,6 @@ internal class InboxViewModel
                 buildInboxState(snapshot = snapshot, local = edits, clock = clock)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), InboxUiState())
 
-        // FR-087: Catat stores the card as it is shown; nothing is stored when the wallet or category is missing
         fun confirmCard(itemId: Long) {
             val card =
                 state.value.pending.cards
@@ -58,7 +56,6 @@ internal class InboxViewModel
             viewModelScope.launch { commands.confirm(InboxChoice(InboxItemId(itemId), walletId, categoryId)) }
         }
 
-        // FR-091: Catat sebagai Transfer stores one transfer for the debit and the credit
         fun confirmPair(fromItemId: Long) {
             val pair =
                 state.value.pending.pairs
@@ -74,7 +71,6 @@ internal class InboxViewModel
             viewModelScope.launch { commands.confirm(choice) }
         }
 
-        // FR-091: Catat terpisah keeps both items and shows them as two cards
         fun splitPair(fromItemId: Long) {
             val pair =
                 state.value.pending.pairs
@@ -82,7 +78,6 @@ internal class InboxViewModel
             local.value = local.value.copy(separated = local.value.separated + pair.fromItemId + pair.toItemId)
         }
 
-        // FR-087: swipe left and Abaikan; the item can be restored with the undo bar
         fun dismissCard(itemId: Long) {
             local.value = local.value.copy(undoItemId = itemId)
             viewModelScope.launch { commands.dismiss(InboxItemId(itemId)) }
@@ -98,18 +93,15 @@ internal class InboxViewModel
             local.value = local.value.copy(undoItemId = null)
         }
 
-        // S-07 overflow: "Abaikan semua"
         fun dismissEverything() {
             viewModelScope.launch { commands.dismissAll() }
         }
 
-        // FR-087: the category chip changes the suggestion of one card
         fun chooseCategory(
             itemId: Long,
             categoryId: Long,
         ) = editCard(itemId) { copy(categoryId = categoryId) }
 
-        // FR-087: the wallet chip changes the suggestion of one card
         fun chooseWallet(
             itemId: Long,
             walletId: Long,

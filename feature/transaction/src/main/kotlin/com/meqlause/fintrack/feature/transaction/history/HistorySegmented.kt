@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-05, S-08: a pill of equal segments; the picked segment is raised on the surface colour
 @Composable
 internal fun <T> HistorySegmented(
     options: List<HistorySegmentOption<T>>,

@@ -1,4 +1,3 @@
-// DOC-03: feature:loan, S-17 loans list and detail with repayments and write-off (FR-150 to FR-158); no other feature
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

@@ -21,7 +21,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentDates
 import com.meqlause.fintrack.feature.investment.InvestmentLabels
 import com.meqlause.fintrack.feature.investment.R
 
-// FR-174, S-08: one investment account row, name over "Reksa dana · update 20 Nov", value over the gain percent
 @Composable
 internal fun AccountRow(
     account: InvestmentAccount,
@@ -55,7 +54,6 @@ internal fun AccountRow(
     }
 }
 
-// FR-174: the kind of the account and the day of its last update, or "belum diperbarui" when never valued
 @Composable
 private fun accountSubtitle(account: InvestmentAccount): String {
     val kind = account.wallet.kind.investKind ?: InvestKind.OTHER

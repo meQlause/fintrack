@@ -28,7 +28,6 @@ internal class BudgetViewModel
     ) : ViewModel() {
         private val editor = MutableStateFlow<BudgetEditor?>(null)
 
-        // S-11: Loading until the first budget and category lists arrive; then the overall card and the rows
         val state: StateFlow<BudgetUiState> =
             combine(observeBudgets(), categories.observeAll(), editor) { statuses, all, draft ->
                 val names = all.associate { it.categoryId to it.profile.name }
@@ -46,12 +45,10 @@ internal class BudgetViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), BudgetUiState())
 
-        // FR-070: opens the target picker for a new limit
         fun startAdd() {
             editor.value = BudgetEditor.Pick
         }
 
-        // FR-070: opens the amount keypad for an existing budget, prefilled with its current limit
         fun startEdit(budgetRow: BudgetRow) {
             editor.value =
                 BudgetEditor.Amount(
@@ -61,12 +58,10 @@ internal class BudgetViewModel
                 )
         }
 
-        // FR-070: a target chosen in the picker moves on to the amount keypad
         fun pick(target: BudgetTarget) {
             editor.value = BudgetEditor.Amount(target, digits = "")
         }
 
-        // FR-070: appends one digit to the amount, up to the 12 digits of BR-001
         fun typeDigit(digit: String) {
             editor.update { current ->
                 if (current is BudgetEditor.Amount && current.digits.length < MAX_DIGITS) {
@@ -77,14 +72,12 @@ internal class BudgetViewModel
             }
         }
 
-        // FR-070: removes the last digit of the amount
         fun backspace() {
             editor.update { current ->
                 if (current is BudgetEditor.Amount) current.copy(digits = current.digits.dropLast(1)) else current
             }
         }
 
-        // FR-070, FR-074: stores the limit; a blank or zero amount keeps the keypad open
         fun save() {
             val draft = editor.value as? BudgetEditor.Amount ?: return
             val limit = Money(draft.digits.toLongOrNull() ?: 0L)

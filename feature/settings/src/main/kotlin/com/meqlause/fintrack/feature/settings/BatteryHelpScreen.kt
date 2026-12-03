@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.designsystem.component.ScreenBackHeader
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-07, S-12: stateless battery help page; the status and the OEM steps come from the route
 @Composable
 internal fun BatteryHelpScreen(
     optimisationIgnored: Boolean,
@@ -53,8 +52,6 @@ internal fun BatteryHelpScreen(
     }
 }
 
-// DOC-07: says whether the system may still stop Fintrack in the background
-// DOC-07: the back header with the battery page title
 @Composable
 private fun BatteryHeader(onBack: () -> Unit) {
     ScreenBackHeader(
@@ -78,7 +75,6 @@ internal fun BatteryStatusText(optimisationIgnored: Boolean) {
     )
 }
 
-// DOC-07: the maker's name above its numbered steps
 @Composable
 internal fun BatteryGuideSteps(guide: BatteryGuide) {
     Column(verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small)) {

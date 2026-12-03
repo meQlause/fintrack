@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// DOC-03, FR-034, FR-035, S-06: stateful entry of the detail; the only composable using TransactionDetailViewModel
 @Composable
 internal fun TransactionDetailRoute(
     transactionId: Long,

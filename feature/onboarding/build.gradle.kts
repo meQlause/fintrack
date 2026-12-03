@@ -1,4 +1,3 @@
-// DOC-03: feature:onboarding, FR-001..FR-004 and S-01 (see 03 module list)
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

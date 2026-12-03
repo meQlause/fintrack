@@ -19,7 +19,6 @@ import com.meqlause.fintrack.feature.transaction.edit.EditSheet
 import com.meqlause.fintrack.feature.transaction.edit.pickerTitleRes
 import com.meqlause.fintrack.feature.transaction.edit.toOption
 
-// BR-006, FR-039: the categories of the open type, one card of option rows; a pick closes the drawer
 @Composable
 internal fun ShortcutCategoryDrawer(
     state: ShortcutFormUiState,
@@ -43,7 +42,6 @@ internal fun ShortcutCategoryDrawer(
     }
 }
 
-// BR-039, FR-039: the wallets of the open type; an income shortcut is offered no credit wallet
 @Composable
 internal fun ShortcutWalletDrawer(
     state: ShortcutFormUiState,
@@ -64,7 +62,6 @@ internal fun ShortcutWalletDrawer(
     )
 }
 
-// S-18: every active wallet with its compact balance, the picked one marked
 private fun walletRows(state: ShortcutFormUiState): List<WalletPickerRow> =
     state.catalog.activeWallets().map { wallet ->
         WalletPickerRow(

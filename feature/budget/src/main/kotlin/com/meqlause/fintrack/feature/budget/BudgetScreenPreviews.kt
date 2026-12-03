@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.Money
 import java.time.Instant
 
-// S-11: previews of the list and empty states in light and dark themes
 private fun sampleRow(
     rowId: Long,
     name: String?,
@@ -71,7 +70,6 @@ internal fun BudgetEmptyDarkPreview() {
     }
 }
 
-// NFR-010: font scale 2.0 variant for the screenshot tests
 @Preview(name = "Anggaran font 200", showBackground = true, heightDp = 1200, fontScale = 2f)
 @Composable
 internal fun BudgetFontScalePreview() {

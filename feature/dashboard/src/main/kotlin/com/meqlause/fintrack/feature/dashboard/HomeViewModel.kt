@@ -53,11 +53,9 @@ internal class HomeViewModel
                 ::HomeSnapshot,
             )
 
-        // FR-137: the snapshot paired with the Tagihan card, so one emission carries every Beranda input
         private val snapshotWithBills: Flow<Triple<HomeSnapshot, BillsCard, NetWorth>> =
             combine(snapshot, bills(), netWorth()) { data, card, worth -> Triple(data, card, worth) }
 
-        // S-03: Loading until the first snapshot, then Success; toggle, drawer and undo are screen-local state
         val state: StateFlow<HomeUiState> =
             combine(
                 snapshotWithBills,
@@ -79,7 +77,6 @@ internal class HomeViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), HomeUiState.Loading)
 
-        // FR-039: the catat cepat tiles, named after their wallet and category
         private fun shortcutTiles(
             data: HomeSnapshot,
             entries: List<QuickEntry>,
@@ -90,13 +87,11 @@ internal class HomeViewModel
                 data.categories.associate { it.categoryId to it.profile.appearance },
             )
 
-        // FR-040: flips the privacy toggle for this session; the stored hide-by-default setting is not changed
         fun toggleHidden() {
             val hidden = (state.value as? HomeUiState.Success)?.hidden ?: false
             hideOverride.value = !hidden
         }
 
-        // FR-120: the moon or sun button flips between the light and the dark theme
         fun toggleTheme(isDark: Boolean) {
             val target = if (isDark) ThemeMode.LIGHT else ThemeMode.DARK
             viewModelScope.launch {
@@ -104,17 +99,14 @@ internal class HomeViewModel
             }
         }
 
-        // FR-040: the summary pill opens the Ringkasan drawer
         fun openSummary() {
             drawer.value = HomeDrawer.SUMMARY
         }
 
-        // FR-042: the category card opens the Kategori drawer
         fun openCategories() {
             drawer.value = HomeDrawer.CATEGORIES
         }
 
-        // FR-039: the "Atur" link opens the shortcut manager drawer
         fun openShortcuts() {
             drawer.value = HomeDrawer.SHORTCUTS
         }
@@ -123,7 +115,6 @@ internal class HomeViewModel
             drawer.value = null
         }
 
-        // FR-039: deletes at once; the removed shortcut can be put back for the undo window
         fun deleteShortcut(quickEntryId: QuickEntryId) {
             viewModelScope.launch {
                 val entry =
@@ -140,7 +131,6 @@ internal class HomeViewModel
             }
         }
 
-        // FR-039: Urungkan puts the last deleted shortcut back
         fun restoreShortcut() {
             val entry = removedShortcut.value ?: return
             undoJob?.cancel()

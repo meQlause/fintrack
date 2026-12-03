@@ -16,7 +16,6 @@ import org.robolectric.shadows.ShadowToast
 class PrivacyPolicyLinkTest {
     private val application = ApplicationProvider.getApplicationContext<Application>()
 
-    // DOC-10: the privacy-policy row hands the published policy URL to the browser as a VIEW intent
     @Test
     fun `given a browser when the policy opens then a VIEW intent for the policy url starts (DOC-10)`() {
         openPrivacyPolicy(application)
@@ -28,7 +27,6 @@ class PrivacyPolicyLinkTest {
         )
     }
 
-    // DOC-10: without a browser the app does not crash; a toast explains
     @Test
     fun `given no browser when the policy opens then a toast says so and nothing starts (DOC-10)`() {
         shadowOf(application).checkActivities(true)

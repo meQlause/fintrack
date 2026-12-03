@@ -44,7 +44,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Instant
 
-// FR-132, FR-133, FR-138, S-15: the pay sheet and day drawer paths of CreditDetailViewModel
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class CreditDetailPayFlowTest {
@@ -110,7 +109,6 @@ class CreditDetailPayFlowTest {
     private fun CreditDetailViewModel.success(): CreditDetailUiState.Success =
         state.value as CreditDetailUiState.Success
 
-    /** FR-132: the bill without a source or an amount is refused and marked failed; dismiss closes the sheet. */
     @Test
     fun `given the pay sheet when saved without source or amount then it fails and dismiss closes it (FR-132)`() =
         runTest {
@@ -126,7 +124,6 @@ class CreditDetailPayFlowTest {
             assertThat(model.success().payDraft).isNull()
         }
 
-    /** FR-133: Lunas fills the remaining due, the amount keeps digits only, Sebagian clears it. */
     @Test
     fun `given a bill when the amount is filled typed and cleared then digits only are kept (FR-133)`() =
         runTest {
@@ -146,7 +143,6 @@ class CreditDetailPayFlowTest {
             assertThat(model.success().payDraft?.typedDigits).isEqualTo("")
         }
 
-    /** BR-039: the default source is the first non-credit wallet and the bill is stored as one transfer. */
     @Test
     fun `given a bank wallet when the bill is paid without picking a source then the first one is used (BR-039)`() =
         runTest {
@@ -165,7 +161,6 @@ class CreditDetailPayFlowTest {
             assertThat(model.success().payDraft).isNull()
         }
 
-    /** FR-132: a payment the rules reject keeps the sheet open and marked failed. */
     @Test
     fun `given an amount above the limit when saved then the sheet stays open and failed (FR-132)`() =
         runTest {
@@ -184,7 +179,6 @@ class CreditDetailPayFlowTest {
             assertThat(model.success().payDraft?.failed).isEqualTo(true)
         }
 
-    /** FR-138: the day drawer opens, can be dismissed, stores a due day and ignores a pick without a drawer. */
     @Test
     fun `given the day drawer when a due day is picked then it is stored (FR-138)`() =
         runTest {
@@ -204,7 +198,6 @@ class CreditDetailPayFlowTest {
             assertThat(model.success().picker).isNull()
         }
 
-    /** FR-133: the amount keys do nothing while no pay sheet is open, also on a missing wallet. */
     @Test
     fun `given no pay sheet when amount keys are pressed then nothing changes (FR-133)`() =
         runTest {
@@ -225,7 +218,6 @@ class CreditDetailPayFlowTest {
             assertThat(missing.state.value).isInstanceOf(CreditDetailUiState.Missing::class)
         }
 
-    /** FR-131: an unknown wallet id ends in the missing state. */
     @Test
     fun `given an unknown wallet when the detail opens then it is missing (FR-131)`() =
         runTest {

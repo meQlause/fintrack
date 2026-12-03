@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import com.meqlause.fintrack.core.designsystem.component.FintrackLogo
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-02, FR-100, FR-102: the lock screen; opaque so nothing of the app shows behind it
 @Composable
 internal fun LockScreen(
     state: LockUiState,
@@ -50,7 +49,6 @@ internal fun LockScreen(
     }
 }
 
-// FR-102: the biometric shortcut, shown only when the user enabled it
 @Composable
 private fun BiometricButton(onClick: () -> Unit) {
     TextButton(onClick = onClick) {
@@ -62,7 +60,6 @@ private fun BiometricButton(onClick: () -> Unit) {
     }
 }
 
-// S-02: app name, the prompt and the dots; the dots move with the shake offset
 @Composable
 private fun LockHeader(
     digitCount: Int,

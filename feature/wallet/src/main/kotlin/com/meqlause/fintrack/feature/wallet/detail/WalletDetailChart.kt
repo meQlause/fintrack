@@ -26,7 +26,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.wallet.R
 
-// FR-017, S-19: "Keluar per hari" card, one bar per day of the month; days after today are drawn in the outline colour
 @Composable
 internal fun WalletDetailChart(
     stats: WalletDetailStats,

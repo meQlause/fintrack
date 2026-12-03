@@ -25,7 +25,6 @@ import com.meqlause.fintrack.feature.loan.list.RepaymentBar
 import com.meqlause.fintrack.feature.loan.loanDateLabel
 import java.time.ZoneId
 
-// S-17: the header, amounts, progress, due date, timeline and the actions of one loan
 @Composable
 internal fun LoanDetailBody(
     entry: LoanEntry,
@@ -52,7 +51,6 @@ internal fun LoanDetailBody(
     LoanActions(state = state, onEvent = onEvent)
 }
 
-// S-17: the outstanding amount in large type with the principal under it
 @Composable
 private fun AmountBlock(entry: LoanEntry) {
     Column(verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.xSmall)) {
@@ -74,7 +72,6 @@ private fun AmountBlock(entry: LoanEntry) {
     }
 }
 
-// FR-158: the due date as a row that opens the due-date drawer while the loan is open
 @Composable
 private fun DueRow(
     entry: LoanEntry,
@@ -98,7 +95,6 @@ private fun DueRow(
     }
 }
 
-// S-17: every movement of the loan, the opening one first, in the order it happened
 @Composable
 private fun TimelineCard(
     movements: List<Transaction>,
@@ -116,7 +112,6 @@ private fun TimelineCard(
     }
 }
 
-// S-17: one movement with its label, its date and its amount
 @Composable
 private fun MovementRow(
     movement: Transaction,
@@ -151,7 +146,6 @@ private fun MovementRow(
     }
 }
 
-// S-17: repay while open, write off a LENT loan, or delete the loan with its repayments (BR-046)
 @Composable
 private fun LoanActions(
     state: LoanDetailUiState,
@@ -173,7 +167,6 @@ private fun LoanActions(
     }
 }
 
-// FR-150, FR-151: the caption of the loan, Piutang or Hutang, with its status while it is still open
 private fun statusRes(
     status: LoanStatus,
     direction: LoanDirection,
@@ -198,7 +191,6 @@ private fun statusRes(
         }
     }
 
-// S-17: the words of a movement: lent, borrowed, paid back to us, or paid back by us
 private fun movementLabelRes(type: TransactionType): Int =
     when (type) {
         TransactionType.BORROW -> R.string.loan_movement_borrow
@@ -207,7 +199,6 @@ private fun movementLabelRes(type: TransactionType): Int =
         else -> R.string.loan_movement_lend
     }
 
-// FR-153: the share repaid so far, used by the progress bar of the detail
 private fun progressOf(entry: LoanEntry): Float {
     val principal = entry.loanBalance.principal.rupiah
     return if (principal <= 0L) {

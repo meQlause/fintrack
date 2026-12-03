@@ -38,24 +38,20 @@ internal class BackupViewModel
         private var exportPassword: String? = null
         private var pendingCsv: ClosedRange<LocalDate>? = null
 
-        // S-12: the dialog state, plus the stored backup time and reminder length shown in the rows
         val state: StateFlow<BackupUiState> =
             combine(mutable, settings.observe()) { ui, stored ->
                 ui.copy(lastBackupAt = stored.backup.lastBackupAt, reminderDays = stored.backup.backupReminderDays)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), BackupUiState())
 
-        // FR-110: "Buat cadangan" opens the password dialog first; the file picker comes after it
         fun startExport() {
             mutable.update { it.copy(step = BackupStep.ExportPassword, outcome = null) }
         }
 
-        // FR-110: the password is kept only until the picker returns a file
         fun onExportPassword(password: String) {
             exportPassword = password
             mutable.update { it.copy(step = null) }
         }
 
-        // FR-110: writes the backup to the picked file; a cancelled picker just forgets the password
         fun onExportTarget(fileUri: String?) {
             val password = exportPassword
             exportPassword = null
@@ -66,13 +62,11 @@ internal class BackupViewModel
             }
         }
 
-        // FR-111: "Pulihkan" hands the picked file to the password dialog
         fun onImportPicked(fileUri: String?) {
             if (fileUri == null) return
             mutable.update { it.copy(step = BackupStep.ImportPassword(fileUri), outcome = null) }
         }
 
-        // FR-111: decrypts and validates the file; the summary dialog shows before anything is replaced
         fun onImportPassword(password: String) {
             val step = mutable.value.step as? BackupStep.ImportPassword ?: return
             viewModelScope.launch {
@@ -86,7 +80,6 @@ internal class BackupViewModel
             }
         }
 
-        // FR-111: the user confirmed the summary; all data is replaced in one transaction
         fun confirmRestore() {
             val step = mutable.value.step as? BackupStep.ConfirmRestore ?: return
             runOperation {
@@ -95,7 +88,6 @@ internal class BackupViewModel
             }
         }
 
-        // FR-113: "Ekspor CSV" opens the date range dialog, prefilled with the current budget period
         fun startCsvExport() {
             viewModelScope.launch {
                 val startDay =
@@ -110,13 +102,11 @@ internal class BackupViewModel
             }
         }
 
-        // FR-113: the range is kept until the save picker returns a file
         fun onCsvRangePicked(range: ClosedRange<LocalDate>) {
             pendingCsv = range
             mutable.update { it.copy(step = null) }
         }
 
-        // FR-113: writes the CSV to the picked file; a cancelled picker just forgets the range
         fun onCsvTarget(fileUri: String?) {
             val range = pendingCsv
             pendingCsv = null
@@ -127,12 +117,10 @@ internal class BackupViewModel
             }
         }
 
-        // FR-112: "Pengingat cadangan" opens the day choice; the stored length changes only on a pick
         fun startReminderPick() {
             mutable.update { it.copy(step = BackupStep.ReminderDays, outcome = null) }
         }
 
-        // FR-112: the chosen length is stored at once; 0 turns the reminder off
         fun onReminderDaysPicked(days: Int) {
             mutable.update { it.copy(step = null) }
             viewModelScope.launch {
@@ -140,14 +128,12 @@ internal class BackupViewModel
             }
         }
 
-        // S-12: closing a backup dialog without going on changes nothing
         fun dismissStep() {
             exportPassword = null
             pendingCsv = null
             mutable.update { it.copy(step = null) }
         }
 
-        // S-12: the result dialog is closed
         fun dismissOutcome() {
             mutable.update { it.copy(outcome = null) }
         }

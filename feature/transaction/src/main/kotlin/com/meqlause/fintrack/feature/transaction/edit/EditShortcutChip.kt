@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-04, FR-039, DOC-08: the white "Pintasan" pill with a bolt that opens the shortcut drawer
 @Composable
 internal fun ShortcutChip(
     onClick: () -> Unit,

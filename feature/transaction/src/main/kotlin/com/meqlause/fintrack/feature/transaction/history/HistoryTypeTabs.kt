@@ -31,7 +31,6 @@ import com.meqlause.fintrack.core.designsystem.theme.LargeText
 
 private const val LARGE_TAB_COUNT = 2.5f
 
-// FR-037, S-05: the Semua, Pengeluaran, Pemasukan and Transfer tabs; the underline slides to the selected one
 @Composable
 internal fun HistoryTypeTabs(
     selected: HistoryTypeFilter,
@@ -61,7 +60,6 @@ internal fun HistoryTypeTabs(
     }
 }
 
-// S-05: the tab row takes the height of its labels, so the tabs never claim the list's space
 @Composable
 private fun TabRow(
     selected: HistoryTypeFilter,
@@ -80,7 +78,6 @@ private fun TabRow(
     }
 }
 
-// S-05: the hairline under the tabs and the short indicator on the selected one
 @Composable
 private fun BoxScope.TabUnderline(
     offset: Dp,

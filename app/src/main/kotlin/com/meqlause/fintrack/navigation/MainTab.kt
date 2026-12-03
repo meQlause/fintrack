@@ -10,7 +10,6 @@ import com.meqlause.fintrack.feature.transaction.history.navigation.HistoryDesti
 import com.meqlause.fintrack.feature.wallet.navigation.WalletDestination
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// DOC-09: the four tabs of the bottom bar, in bar order; the centre add button is not a tab
 enum class MainTab(
     val labelRes: Int,
     val iconRes: Int,
@@ -21,10 +20,8 @@ enum class MainTab(
     WALLET(R.string.tab_wallet, DesignR.drawable.ic_wallet),
     ;
 
-    // DOC-09: a tab is selected while its own route is on the current destination
     fun isSelectedIn(destination: NavDestination?): Boolean = destination?.route == routeName()
 
-    // DOC-09: a type-safe route is identified by its class name, the default serial name NavDestination.route carries
     private fun routeName(): String =
         when (this) {
             HOME -> HomeDestination::class.java.name
@@ -33,7 +30,6 @@ enum class MainTab(
             WALLET -> WalletDestination::class.java.name
         }
 
-    // DOC-09: switching tabs keeps each tab's back stack and never stacks the same tab twice
     fun navigateFrom(controller: NavHostController) {
         val options: NavOptionsBuilder.() -> Unit = {
             popUpTo(controller.graph.startDestinationId) { saveState = true }
@@ -49,7 +45,6 @@ enum class MainTab(
     }
 
     companion object {
-        // DOC-09: the bottom bar shows on the four main tabs only, never on sub-screens or onboarding
         fun showsBarOn(destination: NavDestination?): Boolean = entries.any { it.isSelectedIn(destination) }
     }
 }

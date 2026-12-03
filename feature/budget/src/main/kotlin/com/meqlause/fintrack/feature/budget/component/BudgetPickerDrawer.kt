@@ -13,7 +13,6 @@ import com.meqlause.fintrack.feature.budget.BudgetCallbacks
 import com.meqlause.fintrack.feature.budget.BudgetTarget
 import com.meqlause.fintrack.feature.budget.R
 
-// FR-070, FR-074: chooses the overall budget or one expense category; income categories are never offered (FR-070)
 @Composable
 internal fun BudgetPickerDrawer(
     categories: List<Category>,
@@ -33,7 +32,6 @@ internal fun BudgetPickerDrawer(
     }
 }
 
-// S-11: one tappable choice in the picker
 @Composable
 private fun PickerRow(
     label: String,

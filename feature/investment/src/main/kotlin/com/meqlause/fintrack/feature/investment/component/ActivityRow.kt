@@ -28,7 +28,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentDates
 import com.meqlause.fintrack.feature.investment.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-173, S-08: one timeline entry, "Update nilai · Bibit" over its date, with the amount at the right
 @Composable
 internal fun ActivityRow(
     activity: InvestmentActivity,
@@ -58,7 +57,6 @@ internal fun ActivityRow(
     }
 }
 
-// FR-173: the timeline row is a little tighter than the standard one
 @Composable
 private fun activityRowStyle(showDivider: Boolean): RowStyle =
     RowStyle(
@@ -70,7 +68,6 @@ private fun activityRowStyle(showDivider: Boolean): RowStyle =
             ),
     )
 
-// FR-173: the amount with its sign; a valuation is shown in the primary colour
 @Composable
 private fun ActivityAmount(activity: InvestmentActivity) {
     val isValuation = activity.kind == ActivityKind.VALUATION
@@ -82,7 +79,6 @@ private fun ActivityAmount(activity: InvestmentActivity) {
     )
 }
 
-// S-08: the 30 px grey square with a trend glyph for a valuation and a plus or minus for money moved
 @Composable
 private fun ActivityMark(kind: ActivityKind) {
     val isValuation = kind == ActivityKind.VALUATION
@@ -103,7 +99,6 @@ private fun ActivityMark(kind: ActivityKind) {
     }
 }
 
-// FR-173: the heading of each kind of timeline entry
 private fun titleRes(kind: ActivityKind): Int =
     when (kind) {
         ActivityKind.PUT_IN -> R.string.investment_put_in
@@ -111,7 +106,6 @@ private fun titleRes(kind: ActivityKind): Int =
         ActivityKind.VALUATION -> R.string.investment_valued
     }
 
-// FR-173: money in is shown with a plus, money out with a minus, a valuation without a sign
 private fun signOf(kind: ActivityKind): AmountSign =
     when (kind) {
         ActivityKind.PUT_IN -> AmountSign.PLUS

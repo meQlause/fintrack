@@ -10,7 +10,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
-/** DOC-03: the application-lifetime scope that outlives every screen; the DataStore work runs in it. */
 @Module
 @InstallIn(SingletonComponent::class)
 object CoroutineModule {

@@ -9,12 +9,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-120: the header toggle follows the theme the app shows, not the night mode of the device
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp-night")
 class HomeHeaderThemeUiTest : HomeComposeTestBase() {
-    // FR-120: the device is in night mode but the app shows the light theme, so the button reports light
     @Test
     fun givenNightDeviceWithLightAppThemeWhenThemeTappedThenCallbackReportsLight() {
         var reported: Boolean? = null
@@ -26,7 +24,6 @@ class HomeHeaderThemeUiTest : HomeComposeTestBase() {
         assertEquals(false, reported)
     }
 
-    // FR-120: the app shows the dark theme, so the button reports dark
     @Test
     fun givenDarkAppThemeWhenThemeTappedThenCallbackReportsDark() {
         var reported: Boolean? = null

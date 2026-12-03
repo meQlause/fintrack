@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.Instant
 
-// FR-039, BR-047, S-04: the shortcut side of the add sheet; it fills the draft and never saves a transaction itself
 internal class EditShortcutController(
     private val quickEntries: QuickEntryRepository,
     private val saveQuickEntry: SaveQuickEntryUseCase,
@@ -27,7 +26,6 @@ internal class EditShortcutController(
 
     fun observe(): Flow<List<QuickEntry>> = quickEntries.observeAll()
 
-    // FR-039: the shortcut list, its undo, the "Simpan sebagai pintasan" checkbox and its name; false for other events
     fun handle(event: EditTransactionEvent): Boolean {
         when (event) {
             is EditTransactionEvent.ShortcutPicked -> {
@@ -57,11 +55,9 @@ internal class EditShortcutController(
         return true
     }
 
-    // FR-039: the shortcut with [quickEntryId], or null when it was deleted before the sheet opened
     suspend fun find(quickEntryId: Long): QuickEntry? =
         quickEntries.observeAll().first().firstOrNull { it.quickEntryId.value == quickEntryId }
 
-    // FR-039: one tap fills the draft and closes the drawer; the draft stays fully editable (BR-047)
     fun pick(quickEntryId: QuickEntryId) {
         val entry = state.value.shortcuts.firstOrNull { it.quickEntryId == quickEntryId } ?: return
         state.update {
@@ -72,7 +68,6 @@ internal class EditShortcutController(
         }
     }
 
-    // FR-039: the manager deletes at once and keeps the shortcut restorable for the undo window
     fun delete(quickEntryId: QuickEntryId) {
         val entry = state.value.shortcuts.firstOrNull { it.quickEntryId == quickEntryId } ?: return
         scope.launch { quickEntries.delete(quickEntryId) }
@@ -85,7 +80,6 @@ internal class EditShortcutController(
             }
     }
 
-    // FR-039: Urungkan puts the last deleted shortcut back into the list
     fun restore() {
         val entry = state.value.removedShortcut ?: return
         undoJob?.cancel()
@@ -93,7 +87,6 @@ internal class EditShortcutController(
         scope.launch { quickEntries.insert(entry) }
     }
 
-    // BR-047: a shortcut is stored only when the sheet asks for it; a rejected title keeps the sheet open
     suspend fun storeIfKept(
         current: EditTransactionUiState,
         currentTime: Instant,

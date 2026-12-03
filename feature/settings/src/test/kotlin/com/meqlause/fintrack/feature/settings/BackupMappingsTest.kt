@@ -11,10 +11,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-// FR-110, FR-111, FR-123: the messages, the password rules and the context readers of the settings screen
 @RunWith(RobolectricTestRunner::class)
 class BackupMappingsTest {
-    /** FR-110, FR-111: every failure reason has its own message and every outcome maps to one. */
     @Test
     fun `given every outcome when mapped then each failure has its own message (FR-111)`() {
         val failures = BackupFailure.entries.map { failureRes(it) }
@@ -24,7 +22,6 @@ class BackupMappingsTest {
         assertThat(outcomeRes(BackupOutcome.Failed(BackupFailure.CORRUPT))).isEqualTo(failureRes(BackupFailure.CORRUPT))
     }
 
-    /** FR-110: a new password needs the minimum length and a matching repeat; a restore accepts anything. */
     @Test
     fun `given passwords when checked then only a creation can be refused (FR-110)`() {
         assertThat(passwordError(creating = false, password = "", repeated = "x")).isNull()
@@ -34,7 +31,6 @@ class BackupMappingsTest {
         assertThat(titleRes(creating = true)).isNotEqualTo(titleRes(creating = false))
     }
 
-    /** FR-123, DOC-07: the version name and the battery state are read from the system. */
     @Test
     fun `given a context when read then the version and the battery state come back (FR-123)`() {
         val context = ApplicationProvider.getApplicationContext<Context>()

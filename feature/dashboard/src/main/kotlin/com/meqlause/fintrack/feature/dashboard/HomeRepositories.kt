@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.domain.repository.TransactionRepository
 import com.meqlause.fintrack.core.domain.repository.WalletRepository
 import javax.inject.Inject
 
-// DOC-03: the repositories Beranda reads, injected as one bundle so the view model keeps its parameter count low
 internal class HomeRepositories
     @Inject
     constructor(

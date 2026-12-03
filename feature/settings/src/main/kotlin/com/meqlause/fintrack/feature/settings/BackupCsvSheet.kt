@@ -22,7 +22,6 @@ import java.util.Locale
 
 private val RANGE_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("id"))
 
-// FR-113: the CSV range on the standard calendar; two taps pick the start and the end, then "Simpan" confirms
 @Composable
 internal fun BackupCsvSheet(
     step: BackupStep.CsvRange,
@@ -44,7 +43,6 @@ internal fun BackupCsvSheet(
     )
 }
 
-// FR-113: the chosen range, the unencrypted warning and "Simpan" once both ends are picked
 @Composable
 private fun CsvFooter(
     pick: DateRangePick,
@@ -68,7 +66,6 @@ private fun CsvFooter(
     }
 }
 
-// FR-113: "1 Nov 2026 sampai 30 Nov 2026", or the hint to pick the end once only the start is set
 @Composable
 private fun rangeSummary(pick: DateRangePick): String =
     pick.finish?.let { stringResource(R.string.backup_csv_range, pick.start.format(RANGE_DATE), it.format(RANGE_DATE)) }

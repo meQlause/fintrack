@@ -19,7 +19,6 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 
-// FR-039, BR-047: the shortcut name is 1 to 24 characters, the amount at most 15 digits, the note 0 to 120
 private const val MAX_NAME = 24
 private const val MAX_DIGITS = 15
 private const val MAX_NOTE = 120
@@ -36,7 +35,6 @@ internal class ShortcutFormViewModel
     ) : ViewModel() {
         private val mutableState = MutableStateFlow(ShortcutFormUiState())
 
-        // FR-039: the draft, the catalogs and the open drawer, emitted again after every change
         val state: StateFlow<ShortcutFormUiState> = mutableState.asStateFlow()
 
         init {
@@ -50,7 +48,6 @@ internal class ShortcutFormViewModel
             }
         }
 
-        // FR-039: a blank form for a new shortcut, or the stored shortcut to edit
         fun open(quickEntryId: Long?) {
             viewModelScope.launch {
                 val stored = quickEntries.observeAll().first().firstOrNull { it.quickEntryId.value == quickEntryId }
@@ -78,7 +75,6 @@ internal class ShortcutFormViewModel
             }
         }
 
-        // FR-039: the three typed fields, each capped at its limit
         private fun onTextEvent(event: ShortcutFormEvent) {
             when (event) {
                 is ShortcutFormEvent.NameChanged -> edit { copy(name = event.name.take(MAX_NAME)) }
@@ -92,7 +88,6 @@ internal class ShortcutFormViewModel
             mutableState.update { it.withDraft(change).withStatus { copy(errors = emptySet()) } }
         }
 
-        // FR-039: a pick closes its drawer
         private fun pick(change: ShortcutDraft.() -> ShortcutDraft) {
             mutableState.update { it.withDraft(change).withStatus { copy(openSheet = null) } }
         }
@@ -101,7 +96,6 @@ internal class ShortcutFormViewModel
             mutableState.update { it.withStatus { copy(openSheet = sheet()) } }
         }
 
-        // FR-039, BR-047: the use case checks every rule; a rejected shortcut keeps the form open
         private fun save() {
             viewModelScope.launch {
                 val draft = mutableState.value.toQuickEntry(Instant.now(clock)) ?: return@launch
@@ -124,5 +118,4 @@ internal class ShortcutFormViewModel
         }
     }
 
-// FR-039: only digits are kept, without leading zeros
 private fun digitsOf(text: String): String = text.filter(Char::isDigit).trimStart('0').take(MAX_DIGITS)

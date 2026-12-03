@@ -7,7 +7,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-02, FR-103: the line under the dots; a lockout shows its countdown in place of the notice
 @Composable
 internal fun PinNoticeText(
     notice: PinNotice,

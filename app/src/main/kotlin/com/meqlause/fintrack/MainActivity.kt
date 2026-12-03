@@ -14,14 +14,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// NFR-001: portrait-only launcher activity; hosts the navigation shell (DOC-09) inside the stored theme (FR-120)
-// FragmentActivity so the biometric sheet (FR-101) can be hosted
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
-    // FR-102: the lock gate decides when the PIN cover is drawn over the shell
     @Inject lateinit var appLockGate: AppLockGate
 
-    // FR-104: the stored recents option decides whether the window carries FLAG_SECURE
     @Inject lateinit var settings: SettingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {

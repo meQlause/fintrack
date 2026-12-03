@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.FintrackLogo
 
-/** S-01, FR-001: page 1, offline and private. */
 @Composable
 internal fun WelcomePage(modifier: Modifier = Modifier) {
     Column(

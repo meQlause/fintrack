@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// DOC-03, FR-039: stateful entry of the shortcut form; the only composable that touches ShortcutFormViewModel
 @Composable
 internal fun ShortcutFormRoute(
     quickEntryId: Long?,

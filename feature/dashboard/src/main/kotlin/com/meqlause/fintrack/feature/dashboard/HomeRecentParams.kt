@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.ui.transaction.TransactionRowParams
 
-// FR-043, DOC-08: one Beranda transaction as the shared row shows it; a row without text is named by its type
 @Composable
 internal fun HomeRecent.toParams(): TransactionRowParams =
     TransactionRowParams(

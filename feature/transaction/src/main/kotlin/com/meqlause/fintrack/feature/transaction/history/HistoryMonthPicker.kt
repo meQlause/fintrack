@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.ui.picker.PickerStepper
 import com.meqlause.fintrack.core.ui.picker.StepLabels
 import com.meqlause.fintrack.feature.transaction.R
 
-// BR-010, FR-036, S-05: the period picker, a year row, the month tiles, the day grid and "Semua tanggal"
 @Composable
 internal fun HistoryMonthPicker(
     state: HistoryUiState,

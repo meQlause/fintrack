@@ -32,7 +32,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
 
-// FR-036, FR-037, S-05: the Riwayat ViewModel over fakes; the clock is fixed on 20 Nov 2026 in Jakarta
 class HistoryViewModelTest {
     @get:Rule
     val dispatcherRule = MainDispatcherRule()
@@ -47,7 +46,6 @@ class HistoryViewModelTest {
     private fun viewModel(): HistoryViewModel =
         HistoryViewModel(transactions, wallets, categories, settings, BuildPeriodStatisticsUseCase(), clock)
 
-    /** FR-036: a November expense is listed under its day with the day's net and the month's expense total. */
     @Test
     fun givenExpenseInNovemberWhenOpenedThenRowAndTotalsAreShown() =
         runTest {
@@ -65,7 +63,6 @@ class HistoryViewModelTest {
             assertEquals(Money(25_000L), state.totals.expense)
         }
 
-    /** FR-037: the search matches note and merchant text, ignoring case. */
     @Test
     fun givenTwoExpensesWhenSearchedByMerchantThenOnlyMatchingRowIsShown() =
         runTest {
@@ -83,7 +80,6 @@ class HistoryViewModelTest {
             )
         }
 
-    /** FR-037: a wallet filter keeps transfers that touch the chosen wallet on either side. */
     @Test
     fun givenTransferToWalletWhenWalletFilterSetThenTransferIsShown() =
         runTest {
@@ -100,7 +96,6 @@ class HistoryViewModelTest {
             )
         }
 
-    /** S-05: a horizontal swipe is modelled as NextMonth and moves the picked month and its period forward. */
     @Test
     fun givenNovemberWhenNextMonthThenDecemberIsPickedAndPeriodFollows() =
         runTest {
@@ -110,7 +105,6 @@ class HistoryViewModelTest {
             assertEquals(YearMonth.of(2026, 12), state.period?.startDate?.let { YearMonth.from(it) })
         }
 
-    /** FR-036: a month with no transactions has no groups and no records, which drives the empty state. */
     @Test
     fun givenNoTransactionsWhenOpenedThenListIsEmptyWithoutRecords() =
         runTest {
@@ -119,7 +113,6 @@ class HistoryViewModelTest {
             assertTrue(!state.hasRecords)
         }
 
-    /** FR-037: choosing the same day twice clears the day filter. */
     @Test
     fun givenDayPickedTwiceThenDayFilterIsCleared() {
         val picked = HistorySelection(month = YearMonth.of(2026, 11)).reduce(HistoryEvent.DayPicked(18))
@@ -128,7 +121,6 @@ class HistoryViewModelTest {
         assertEquals(null, cleared.filter.dayOfMonth)
     }
 
-    // S-05: the period picker marks the days that have transactions and knows today
     @Test
     fun givenExpenseOn18thWhenLoadedThenActiveDaysAndTodayAreExposed() =
         runTest {
@@ -138,7 +130,6 @@ class HistoryViewModelTest {
             assertEquals(LocalDate.of(2026, 11, 20), state.today)
         }
 
-    // FR-060: the statistics view totals the picked month for the picked kind of money
     @Test
     fun givenExpenseInNovemberWhenStatisticsOpenedThenTotalIsComputed() =
         runTest {
@@ -150,7 +141,6 @@ class HistoryViewModelTest {
             assertEquals(1, state.statistics?.categories?.size)
         }
 
-    // FR-061: the daily bar of today is the highlighted one; on 20 Nov that is the zero-based index 19
     @Test
     fun givenCurrentMonthWhenLoadedThenTodayIndexIsZeroBasedDayOfMonth() =
         runTest {
@@ -158,7 +148,6 @@ class HistoryViewModelTest {
             assertEquals(19, state.todayIndex)
         }
 
-    // FR-061: another month has no today, so no daily bar is highlighted
     @Test
     fun givenPastMonthWhenLoadedThenNoTodayIndex() =
         runTest {
@@ -168,7 +157,6 @@ class HistoryViewModelTest {
             assertEquals(null, state.todayIndex)
         }
 
-    // FR-064: a tapped category opens the list filtered to that category only
     @Test
     fun givenCategoryDrilledThenListOpensFilteredToThatCategory() {
         val selection = HistorySelection(month = YearMonth.of(2026, 11))

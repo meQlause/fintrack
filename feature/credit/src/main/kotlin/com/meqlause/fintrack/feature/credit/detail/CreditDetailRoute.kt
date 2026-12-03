@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-131, S-14: stateful entry of the credit wallet detail; the only composable that touches the view model
 @Composable
 internal fun CreditDetailRoute(
     onBack: () -> Unit,
@@ -28,7 +27,6 @@ internal fun CreditDetailRoute(
     )
 }
 
-// FR-131 to FR-138: the view model's actions and the host's links gathered for the screen
 private fun creditCallbacks(
     viewModel: CreditDetailViewModel,
     onBack: () -> Unit,

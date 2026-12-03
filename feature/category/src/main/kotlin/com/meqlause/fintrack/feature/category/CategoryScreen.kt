@@ -26,7 +26,6 @@ import com.meqlause.fintrack.feature.category.component.ArchiveOfferCard
 import com.meqlause.fintrack.feature.category.component.CategoryEditorSheet
 import com.meqlause.fintrack.feature.category.component.CategoryListItem
 
-// FR-020..023, S-10: stateless Kategori screen; tabs, list, editor and archive offer come from CategoryUiState
 @Composable
 internal fun CategoryScreen(
     state: CategoryUiState,
@@ -60,7 +59,6 @@ internal fun CategoryScreen(
     }
 }
 
-// S-10: the list area; Loading shows nothing, Empty shows the empty state, Success shows the rows
 @Composable
 private fun CategoryBody(
     state: CategoryUiState,
@@ -90,7 +88,6 @@ private fun CategoryBody(
     }
 }
 
-// S-10: the archive offer first, then one row per category of the selected kind
 @Composable
 private fun CategoryList(
     state: CategoryUiState.Success,
@@ -130,5 +127,4 @@ private fun CategoryUiState.editorOrNull(): CategoryEditor? =
         is CategoryUiState.Success -> editor
     }
 
-// FR-020: segment index 0 is Pengeluaran, 1 is Pemasukan
 private fun kindAt(index: Int): CategoryKind = if (index == 1) CategoryKind.INCOME else CategoryKind.EXPENSE

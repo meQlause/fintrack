@@ -37,7 +37,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.LargeText
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-087, S-07: one pending item; swipe right = Catat, swipe left = Abaikan
 @Composable
 internal fun InboxCard(
     card: InboxCardUi,
@@ -62,7 +61,6 @@ internal fun InboxCard(
     }
 }
 
-// FR-087: a completed swipe runs Catat or Abaikan, then the card returns to its resting place
 @Composable
 private fun SwipeEffect(
     swipe: SwipeToDismissBoxState,
@@ -79,7 +77,6 @@ private fun SwipeEffect(
     }
 }
 
-// NFR-010: the swipe gestures have screen-reader alternatives under the card's custom actions
 @Composable
 private fun Modifier.swipeAlternatives(
     onConfirm: () -> Unit,
@@ -119,7 +116,6 @@ private fun CardBody(
     }
 }
 
-// FR-087: the category and wallet chips, then the dismiss and the confirm buttons
 @Composable
 private fun CardActions(
     card: InboxCardUi,
@@ -141,7 +137,6 @@ private fun CardActions(
     }
 }
 
-// NFR-010: at large font sizes the chips wrap and the two buttons get a line of their own
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StackedCardActions(
@@ -161,7 +156,6 @@ private fun StackedCardActions(
     }
 }
 
-// FR-087: the category chip and the wallet chip
 @Composable
 private fun CardPills(
     card: InboxCardUi,
@@ -178,7 +172,6 @@ private fun CardPills(
     )
 }
 
-// FR-087: Abaikan is the outlined cross, Catat the filled check that needs a wallet and a category
 @Composable
 private fun CardButtons(
     card: InboxCardUi,

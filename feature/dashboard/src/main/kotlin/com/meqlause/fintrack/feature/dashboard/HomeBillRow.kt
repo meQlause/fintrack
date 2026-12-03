@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.StatementStatus
 
-// FR-137, S-03: one credit bill with name, due line, amount and status, clear of the dividers; tap opens S-14
 @Composable
 internal fun HomeBillRow(
     bill: HomeBill,
@@ -55,7 +54,6 @@ internal fun HomeBillRow(
     }
 }
 
-// FR-137: the bill name over its due line; a paid bill keeps the due line in the muted text colour
 @Composable
 private fun BillName(
     bill: HomeBill,
@@ -79,12 +77,10 @@ private fun BillName(
     }
 }
 
-// FR-137: the due line is muted once the bill is paid, otherwise it takes the status colour
 @Composable
 private fun dueColor(status: StatementStatus): Color =
     if (status == StatementStatus.PAID) FintrackTheme.colors.texts.onSurfaceVariant else statusColor(status)
 
-// FR-137, BR-034: the due line of a bill in the words of its status
 @Composable
 private fun dueText(bill: HomeBill): String =
     when (bill.status) {
@@ -94,7 +90,6 @@ private fun dueText(bill: HomeBill): String =
         StatementStatus.OVERDUE -> stringResource(R.string.home_bill_due_overdue, bill.dateLabel)
     }
 
-// BR-034: the status chip text, Indonesian copy of NOT_ISSUED, PAID, DUE and OVERDUE
 @Composable
 private fun StatusChip(status: StatementStatus) {
     val tone = statusColor(status)

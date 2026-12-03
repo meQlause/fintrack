@@ -1,4 +1,3 @@
-// DOC-03: app, entry point and Hilt root; declares only the libraries its sources import
 import java.util.Properties
 
 plugins {
@@ -8,8 +7,6 @@ plugins {
     alias(libs.plugins.baselineprofile)
 }
 
-// DOC-12, ADR-013: release signing reads the ignored keystore.properties; without a complete file the release
-// stays unsigned and the build never fails (CI and other checkouts have no key)
 val signingKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
 val keystoreProperties =
     Properties().apply {
@@ -20,7 +17,6 @@ val hasSigningKey = signingKeys.all { key -> keystoreProperties.getProperty(key)
 
 android {
     defaultConfig {
-        // DOC-12: versionCode = major * 10000 + minor * 100 + patch, versionName = SemVer
         versionCode = 10000
         versionName = "1.0.0"
     }
@@ -42,7 +38,6 @@ android {
 }
 
 dependencies {
-    // NFR-004: the generated profile is installed on first launch, so cold start runs precompiled code
     baselineProfile(project(":baselineprofile"))
     runtimeOnly(libs.profileinstaller)
     implementation(project(":core:backup"))
@@ -122,11 +117,8 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
 }
 
-// DOC-10: the manifest test reads the merged release manifest
 tasks.matching { it.name == "testDebugUnitTest" }.configureEach {
     dependsOn("processReleaseMainManifest")
-    // DOC-06: the Konsist architecture tests read every module's sources, so those files are inputs of this
-    // task; without them Gradle reuses a cached result after a change in another module
     inputs
         .files(
             rootProject.fileTree(rootDir) {

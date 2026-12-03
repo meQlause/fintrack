@@ -12,12 +12,10 @@ import com.meqlause.fintrack.core.model.WalletId
 import org.junit.Test
 import java.time.YearMonth
 
-// FR-036, FR-037, FR-064, S-05, S-08: every event of the Riwayat reduced onto the selection
 class HistoryReducerTest {
     private val november = YearMonth.parse("2026-11")
     private val start = HistorySelection(month = november)
 
-    /** FR-036: the month is picked or stepped, and the picker year follows its shifts. */
     @Test
     fun `given month events when reduced then the month and the picker year move (FR-036)`() {
         val picked =
@@ -32,7 +30,6 @@ class HistoryReducerTest {
         assertThat(start.reduce(HistoryEvent.YearShifted(-1)).pickerYear).isEqualTo(2025)
     }
 
-    /** S-05: a month tile keeps the picker open on that month and drops the day filter; Semua tanggal closes it. */
     @Test
     fun `given the period picker when a month and all days are picked then the filter and sheet follow (S-05)`() {
         val open = start.reduce(HistoryEvent.DayPicked(18)).reduce(HistoryEvent.SheetOpened(HistorySheet.MONTH))
@@ -46,7 +43,6 @@ class HistoryReducerTest {
         assertThat(closed.sheet).isNull()
     }
 
-    /** FR-037: each filter event sets its own field and closes a sheet that picked it. */
     @Test
     fun `given filter events when reduced then each sets its own field (FR-037)`() {
         val open = start.reduce(HistoryEvent.SheetOpened(HistorySheet.WALLET))
@@ -65,7 +61,6 @@ class HistoryReducerTest {
         assertThat(start.reduce(HistoryEvent.QueryChanged("kopi")).filter.query).isEqualTo("kopi")
     }
 
-    /** S-05: the search field opens and closing it clears its text; sheets open on the month's year and close. */
     @Test
     fun `given search and sheet events when reduced then the field and the sheets follow (S-05)`() {
         val searching = start.reduce(HistoryEvent.SearchToggled).reduce(HistoryEvent.QueryChanged("kopi"))
@@ -79,7 +74,6 @@ class HistoryReducerTest {
         assertThat(sheet.reduce(HistoryEvent.SheetDismissed).sheet).isNull()
     }
 
-    /** S-08: the view, the statistics type, the category list and the drill down. */
     @Test
     fun `given statistics events when reduced then the view and the drill down follow (S-08)`() {
         val stats = start.reduce(HistoryEvent.ViewPicked(HistoryView.STATISTICS))
@@ -97,7 +91,6 @@ class HistoryReducerTest {
         assertThat(drilled.filter).isEqualTo(HistoryFilter(HistoryTypeFilter.EXPENSE, categoryId = CategoryId(9L)))
     }
 
-    /** FR-037: the filter flags follow the fields that narrow the list. */
     @Test
     fun `given filters when asked then the flags follow the narrowed fields (FR-037)`() {
         assertThat(HistoryFilter().isActive).isFalse()
@@ -110,7 +103,6 @@ class HistoryReducerTest {
         assertThat(HistoryFilter(query = "a").isActive).isTrue()
     }
 
-    /** FR-037: a type tab accepts its own type only; the first accepts all. */
     @Test
     fun `given the type tabs when asked then each accepts its own type (FR-037)`() {
         TransactionType.entries.forEach { assertThat(HistoryTypeFilter.EVERY.accepts(it)).isTrue() }
@@ -120,7 +112,6 @@ class HistoryReducerTest {
         assertThat(HistoryTypeFilter.TRANSFER.accepts(TransactionType.EXPENSE)).isFalse()
     }
 
-    /** FR-062: the change text carries the arrow and the colour follows the type. */
     @Test
     fun `given percent changes when worded then arrows and zero read right (FR-062)`() {
         assertThat(percentText(12L)).isEqualTo("▲ 12%")

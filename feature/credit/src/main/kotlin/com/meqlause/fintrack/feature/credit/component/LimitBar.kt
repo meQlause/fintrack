@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.credit.R
 import com.meqlause.fintrack.feature.credit.detail.CreditDetailUiState
 
-// FR-131, BR-044: outstanding against the credit limit; the bar turns red and says so when over the limit
 @Composable
 internal fun LimitBar(
     state: CreditDetailUiState.Success,
@@ -51,7 +50,6 @@ internal fun LimitBar(
     }
 }
 
-// FR-131: the "Limit" label and the credit limit
 @Composable
 private fun LimitTitle(state: CreditDetailUiState.Success) {
     val colors = FintrackTheme.colors
@@ -69,7 +67,6 @@ private fun LimitTitle(state: CreditDetailUiState.Success) {
     }
 }
 
-// BR-044: the bar of the used part; it turns red over the limit
 @Composable
 private fun LimitTrack(
     fraction: Float,
@@ -90,7 +87,6 @@ private fun LimitTrack(
     }
 }
 
-// S-14: "Terpakai Rp4.220.000", the label muted and the figure bold
 @Composable
 private fun Figure(
     label: String,

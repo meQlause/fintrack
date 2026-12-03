@@ -21,7 +21,6 @@ import com.meqlause.fintrack.feature.budget.R
 
 private const val PERCENT_SCALE = 100f
 
-// FR-071, FR-072: one budget with its bar, spent of limit, and what is left or over; colour follows BR-020
 @Composable
 internal fun BudgetStatusCard(
     title: String,
@@ -49,7 +48,6 @@ internal fun BudgetStatusCard(
     }
 }
 
-// FR-071: the budget name at the left, the spent and the limit at the right
 @Composable
 private fun UsageRow(
     title: String,
@@ -75,7 +73,6 @@ private fun UsageRow(
     }
 }
 
-// DOC-08, BR-020: the bar is primary below 80 percent, warning from 80, error from 100
 @Composable
 private fun barColor(state: BudgetState) =
     when (state) {
@@ -84,7 +81,6 @@ private fun barColor(state: BudgetState) =
         BudgetState.EXCEEDED -> FintrackTheme.colors.semantics.error
     }
 
-// FR-071: "Sisa" while under the limit, "Lebih" once spent passes it
 @Composable
 private fun remainingText(status: BudgetStatus): String {
     val limit = status.budget.limitAmount

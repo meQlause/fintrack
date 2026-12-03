@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-037, S-05: the Riwayat title with the month and date picker and the search toggle
 @Composable
 internal fun HistoryHeader(
     onCalendarClick: () -> Unit,

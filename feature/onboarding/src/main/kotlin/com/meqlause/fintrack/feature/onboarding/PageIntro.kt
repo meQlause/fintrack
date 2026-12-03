@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-/** S-01: the title and explanation at the top of a page. */
 @Composable
 internal fun PageIntro(
     title: String,

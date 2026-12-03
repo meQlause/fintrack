@@ -14,7 +14,6 @@ private const val SHAKE_NARROW_DP = 8f
 private val SHAKE_STEPS = listOf(-SHAKE_WIDE_DP, SHAKE_WIDE_DP, -SHAKE_NARROW_DP, SHAKE_NARROW_DP, 0f)
 private const val SHAKE_STEP_MILLIS = 40
 
-// S-02: a wrong PIN shakes the dots once and gives a haptic tap; the returned offset is in dp
 @Composable
 internal fun rememberPinShake(shakeCount: Int): Animatable<Float, AnimationVector1D> {
     val offset = remember { Animatable(0f) }

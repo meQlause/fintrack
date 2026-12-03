@@ -22,7 +22,6 @@ import com.meqlause.fintrack.feature.transaction.history.SegmentChoice
 
 private val TYPE_ORDER = listOf(TransactionType.EXPENSE, TransactionType.INCOME, TransactionType.TRANSFER)
 
-// FR-030..FR-033, S-04: the scrolling body of the sheet, from the title row down to Simpan
 @Composable
 internal fun EditTransactionFormBody(
     state: EditTransactionUiState,
@@ -55,7 +54,6 @@ internal fun EditTransactionFormBody(
     }
 }
 
-// S-04, FR-039: the sheet title, the "Pintasan" chip that opens the shortcut drawer for a new entry, and close
 @Composable
 private fun EditTransactionHeader(
     state: EditTransactionUiState,
@@ -78,7 +76,6 @@ private fun EditTransactionHeader(
     }
 }
 
-// S-04: the "Simpan sebagai pintasan" row when it applies, then the Simpan button
 @Composable
 private fun FormFooter(
     state: EditTransactionUiState,
@@ -96,7 +93,6 @@ private fun FormFooter(
     )
 }
 
-// S-04: the four type tabs; the Pinjaman tab is selected while the loan block is open
 @Composable
 private fun TypeSwitch(
     state: EditTransactionUiState,
@@ -112,7 +108,6 @@ private fun TypeSwitch(
     )
 }
 
-// S-04, DOC-08: Keluar, Masuk, Transfer and Pinjaman; the picked tab reads in its type colour
 @Composable
 private fun typeOptions(): List<HistorySegmentOption<Int>> {
     val colors = FintrackTheme.colors
@@ -132,7 +127,6 @@ private fun typeOptions(): List<HistorySegmentOption<Int>> {
     )
 }
 
-// S-04: the Pinjaman tab follows the three type tabs; every other index picks its transaction type
 private fun typeTabEvent(index: Int): EditTransactionEvent =
     if (index == TYPE_ORDER.size) {
         EditTransactionEvent.LoanEdited(LoanChange.TabSelected)
@@ -140,5 +134,4 @@ private fun typeTabEvent(index: Int): EditTransactionEvent =
         EditTransactionEvent.TypeSelected(TYPE_ORDER[index])
     }
 
-// S-04: the Pinjaman tab follows the three type tabs
 private const val LOAN_TAB = 3

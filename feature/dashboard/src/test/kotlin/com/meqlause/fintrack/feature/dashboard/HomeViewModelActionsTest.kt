@@ -26,10 +26,8 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
-// FR-039, FR-040, FR-120: the Beranda actions that change the state or the stored settings
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelActionsTest : HomeViewModelTestBase() {
-    // FR-120: the moon button in dark mode switches the stored theme to light
     @Test
     fun givenDarkThemeWhenToggledThenStoredThemeIsLight() =
         runTest {
@@ -46,7 +44,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             ).isEqualTo(ThemeMode.LIGHT)
         }
 
-    // FR-120: the sun button in light mode switches the stored theme to dark
     @Test
     fun givenLightThemeWhenToggledThenStoredThemeIsDark() =
         runTest {
@@ -63,7 +60,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             ).isEqualTo(ThemeMode.DARK)
         }
 
-    // FR-040: the privacy toggle works before anyone has read a success state
     @Test
     fun givenNoSubscriberWhenToggledThenStateStaysLoading() {
         val viewModel = viewModel(FakeWalletRepository(), FakeTransactionRepository())
@@ -72,7 +68,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
         assertThat(viewModel.state.value).isInstanceOf(HomeUiState.Loading::class)
     }
 
-    // FR-042: the category card opens the Kategori drawer
     @Test
     fun givenCategoriesOpenedThenDrawerIsCategories() =
         runTest {
@@ -86,7 +81,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-039: the Atur link opens the shortcut manager
     @Test
     fun givenShortcutsOpenedThenDrawerIsShortcuts() =
         runTest {
@@ -100,7 +94,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-039: deleting an unknown shortcut changes nothing and offers no undo
     @Test
     fun givenUnknownShortcutWhenDeletedThenNothingIsRemoved() =
         runTest {
@@ -114,7 +107,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-039: the deleted shortcut is gone at once and can be put back with Urungkan
     @Test
     fun givenShortcutDeletedWhenRestoredThenShortcutIsBackAndUndoIsGone() =
         runTest {
@@ -135,7 +127,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-039: the undo offer lapses after the shared undo window
     @Test
     fun givenShortcutDeletedWhenWindowPassesThenUndoIsGone() =
         runTest {
@@ -151,7 +142,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-039: Urungkan without a deletion does nothing
     @Test
     fun givenNothingDeletedWhenRestoredThenShortcutsAreUnchanged() =
         runTest {
@@ -161,7 +151,6 @@ class HomeViewModelActionsTest : HomeViewModelTestBase() {
             assertThat(quickEntries.observeAll().first()).hasSize(0)
         }
 
-    // FR-039: a second deletion replaces the pending undo offer
     @Test
     fun givenTwoDeletionsWhenRestoredThenOnlyTheLastIsPutBack() =
         runTest {

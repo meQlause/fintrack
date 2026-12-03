@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.CategoryProfile
 import com.meqlause.fintrack.core.model.CategoryState
 import java.time.Instant
 
-// FR-021, FR-023: maps the edit draft and the sort orders onto stored categories
 internal object CategoryDrafts {
     fun nextSortOrder(existingCategories: List<Category>): Int =
         (existingCategories.maxOfOrNull { it.profile.sortOrder } ?: -1) + 1

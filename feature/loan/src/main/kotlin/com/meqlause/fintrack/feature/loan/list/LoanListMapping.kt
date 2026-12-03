@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.LoanStatus
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-153, FR-154: one loan becomes a row; an open loan past its due date is overdue
 internal fun LoanEntry.toListRow(
     today: LocalDate,
     zone: ZoneId,
@@ -26,11 +25,9 @@ internal fun LoanEntry.toListRow(
     )
 }
 
-// FR-153: the open loans of each person, in the order the list already holds them
 internal fun List<LoanListRow>.groupedByPerson(): List<LoanPersonGroup> =
     groupBy { it.personName }.map { (name, rows) -> LoanPersonGroup(personName = name, rows = rows) }
 
-// FR-153: the share of the principal already repaid, between 0 and 1 for the progress bar
 private fun progressOf(balance: LoanBalance): Float =
     if (balance.principal.rupiah <= 0L) {
         0f

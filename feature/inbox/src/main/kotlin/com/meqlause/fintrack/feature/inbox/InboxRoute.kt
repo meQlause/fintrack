@@ -6,12 +6,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.ui.notification.NotificationAccessGate
 
-// DOC-03, FR-084 … FR-091, S-07: stateful entry of Kotak Masuk; the only composable that touches InboxViewModel
 @Composable
 internal fun InboxRoute(onBack: () -> Unit) {
     val viewModel: InboxViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    // DOC-10: the access button shows the disclosure first; only "Setuju" opens the system settings
     NotificationAccessGate { requestAccess ->
         val actions =
             InboxActions(

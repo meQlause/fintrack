@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.designsystem.component.LocalSheetPortal
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.loan.R
 
-// S-17: the loan detail screen; stateless, previews drive it with plain values
 @Composable
 internal fun LoanDetailScreen(
     state: LoanDetailUiState,
@@ -49,7 +48,6 @@ internal fun LoanDetailScreen(
     LoanDialogHost(state = state, onEvent = onEvent)
 }
 
-// S-17: the bottom sheet of the open sheet kind, the repayment keypad or the due-date options
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LoanSheetHost(
@@ -57,7 +55,6 @@ private fun LoanSheetHost(
     onEvent: (LoanDetailEvent) -> Unit,
 ) {
     val sheet = state.overlay.sheet ?: return
-    // DOC-08: the modal window holds this sheet itself, so it is not drawn through the sheet portal
     CompositionLocalProvider(LocalSheetPortal provides null) {
         ModalBottomSheet(onDismissRequest = { onEvent(LoanDetailEvent.DismissSheet) }) {
             FintrackBottomSheet {
@@ -70,7 +67,6 @@ private fun LoanSheetHost(
     }
 }
 
-// FR-155, BR-046: the write-off and delete confirmations
 @Composable
 private fun LoanDialogHost(
     state: LoanDetailUiState,

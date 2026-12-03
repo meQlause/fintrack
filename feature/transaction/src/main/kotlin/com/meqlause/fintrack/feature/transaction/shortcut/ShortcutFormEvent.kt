@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-039: everything the "Pintasan baru" form can ask of its ViewModel
 internal sealed interface ShortcutFormEvent {
     data class NameChanged(
         val name: String,

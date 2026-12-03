@@ -23,7 +23,6 @@ import com.meqlause.fintrack.feature.transaction.history.HistorySegmentOption
 import com.meqlause.fintrack.feature.transaction.history.HistorySegmented
 import com.meqlause.fintrack.feature.transaction.history.SegmentChoice
 
-// FR-039, S-03: the scrolling form from the title down to Simpan; it saves a shortcut, never a transaction
 @Composable
 internal fun ShortcutFormBody(
     state: ShortcutFormUiState,
@@ -57,7 +56,6 @@ internal fun ShortcutFormBody(
     }
 }
 
-// FR-039: the shortcut's own Nama, shown on the tile, and its amount
 @Composable
 private fun ShortcutTextFields(
     state: ShortcutFormUiState,
@@ -77,7 +75,6 @@ private fun ShortcutTextFields(
     )
 }
 
-// FR-039: the message of the first rule the last save broke
 @Composable
 private fun ShortcutErrors(state: ShortcutFormUiState) {
     state.status.errors.minByOrNull { it.ordinal }?.let { error ->
@@ -90,7 +87,6 @@ private fun ShortcutErrors(state: ShortcutFormUiState) {
     }
 }
 
-// FR-039: only an expense or an income can become a shortcut; the picked tab reads in its type colour
 @Composable
 private fun ShortcutTypeSwitch(
     type: TransactionType,

@@ -47,18 +47,15 @@ internal class LockViewModel
                 }
             }
 
-        // S-02: the typed digits, the countdown and the shake count, emitted again after every change
         val state: StateFlow<LockUiState> =
             combine(entry, lockedUntil, ticks, biometric) { current, until, instant, enabled ->
                 current.toUiState(remainingSeconds(instant, until), enabled)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), LockUiState())
 
-        // FR-101: a correct biometric unlock opens the app at once and clears the typed digits
         fun onBiometricSucceeded() {
             entry.update { it.copy(digits = "", unlocked = true) }
         }
 
-        // S-02: a digit is added; the sixth digit is checked at once and ignored during a lockout
         fun onDigit(digit: String) {
             if (state.value.remainingSeconds > 0L || entry.value.digits.length >= PinPolicy.LENGTH) return
             val digits = entry.value.digits + digit
@@ -66,7 +63,6 @@ internal class LockViewModel
             if (digits.length == PinPolicy.LENGTH) submit(digits)
         }
 
-        // S-02: the last digit is removed
         fun onBackspace() {
             entry.update { it.copy(digits = it.digits.dropLast(1), notice = PinNotice.NONE) }
         }
@@ -97,7 +93,6 @@ internal class LockViewModel
                 biometricEnabled = biometricEnabled,
             )
 
-        // FR-103: the seconds left of a lockout, 0 when the PIN can be tried again
         private fun remainingSeconds(
             instant: Instant,
             until: Instant,

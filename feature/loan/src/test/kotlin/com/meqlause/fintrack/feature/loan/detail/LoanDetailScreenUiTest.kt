@@ -16,7 +16,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-// FR-152, FR-155, FR-158, S-17: the loan detail screen sends the right event for every action it shows
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w390dp-h844dp")
 class LoanDetailScreenUiTest {

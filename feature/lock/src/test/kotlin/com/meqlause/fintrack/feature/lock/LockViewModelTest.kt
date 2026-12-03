@@ -22,7 +22,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-100, FR-103, S-02: the lock screen state after digits are typed
 @OptIn(ExperimentalCoroutinesApi::class)
 class LockViewModelTest {
     @get:Rule
@@ -44,7 +43,6 @@ class LockViewModelTest {
         SetPinUseCase(settings, hasher).invoke(digits)
     }
 
-    // FR-100: the correct PIN opens the lock
     @Test
     fun `given correct PIN when six digits typed then the lock opens (FR-100)`() =
         runTest {
@@ -57,7 +55,6 @@ class LockViewModelTest {
             collector.cancel()
         }
 
-    // FR-100: a wrong PIN clears the dots and shows the notice with a shake
     @Test
     fun `given wrong PIN when six digits typed then the dots clear and the shake counts up (FR-100)`() =
         runTest {
@@ -73,7 +70,6 @@ class LockViewModelTest {
             collector.cancel()
         }
 
-    // FR-103: the fifth wrong PIN starts a 30 second countdown, and digits are ignored while it runs
     @Test
     fun `given five wrong PINs when typed then a 30 second countdown ignores further digits (FR-103)`() =
         runTest {
@@ -91,7 +87,6 @@ class LockViewModelTest {
             collector.cancel()
         }
 
-    // FR-100: backspace removes the last digit
     @Test
     fun `given digits typed when backspace pressed then the last digit is removed (FR-100)`() =
         runTest {
@@ -106,7 +101,6 @@ class LockViewModelTest {
             collector.cancel()
         }
 
-    // FR-100: a seventh digit typed before the sixth is handled is ignored
     @Test
     fun `given six digits typed when another digit comes at once then it is ignored (FR-100)`() =
         runTest {

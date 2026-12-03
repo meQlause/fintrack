@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// DOC-03, FR-040..043: stateful entry of S-03; the only composable that touches HomeViewModel
 @Composable
 internal fun HomeRoute(
     host: HomeHostLinks,

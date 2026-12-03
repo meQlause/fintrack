@@ -25,7 +25,6 @@ import com.meqlause.fintrack.feature.investment.detail.InvestmentDetailScreen
 import com.meqlause.fintrack.feature.investment.detail.InvestmentDetailUiState
 import java.time.Instant
 
-// S-08, S-20: previews of the Investasi tab and the investment detail, light and dark
 private val previewAudit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
 private val previewTime: Instant = Instant.parse("2026-11-20T09:00:00Z")
 
@@ -66,7 +65,6 @@ private const val EMAS_VALUE = 2_150_000L
 private const val BIBIT_PUT_IN = 1_000_000L
 private const val EMAS_PUT_IN = 2_000_000L
 
-// design/screens/invest.png: the prototype seed on 2026-11-22
 private fun previewPortfolio(): InvestmentPortfolio {
     val bibitValued = Instant.parse("2026-11-20T09:00:00Z")
     val emasValued = Instant.parse("2026-11-10T09:00:00Z")
@@ -86,7 +84,6 @@ private fun previewPortfolio(): InvestmentPortfolio {
     return InvestmentPortfolio(accounts = listOf(bibit, emas), recent = recent)
 }
 
-// S-08: the two valuations and the two first deposits of the prototype seed, newest first
 private fun previewRecent(
     bibitValued: Instant,
     emasValued: Instant,

@@ -15,7 +15,6 @@ import com.meqlause.fintrack.feature.investment.AmountSheetCallbacks
 import com.meqlause.fintrack.feature.investment.KeypadDigits
 import com.meqlause.fintrack.feature.investment.R
 
-// FR-172: the keypad sheet that records the current value of an investment, prefilled with the last value
 @Composable
 internal fun ValuationDrawer(
     digits: String,

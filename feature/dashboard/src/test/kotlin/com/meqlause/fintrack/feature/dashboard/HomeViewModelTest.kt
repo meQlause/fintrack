@@ -14,7 +14,6 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
-// FR-040..043, S-03: HomeViewModel against the fake repositories; the clock is pinned to 15 Nov 2026 in Jakarta
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest : HomeViewModelTestBase() {
     @Test
@@ -33,7 +32,6 @@ class HomeViewModelTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-041: income and expense of the current period; transfers are left out of both
     @Test
     fun givenIncomeAndExpenseThisPeriodWhenOpenedThenPeriodTotalsMatch() =
         runTest {
@@ -53,7 +51,6 @@ class HomeViewModelTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-042: expenses without a category form a group with no name
     @Test
     fun givenExpenseWithoutCategoryWhenOpenedThenCategoryNameIsNull() =
         runTest {
@@ -70,7 +67,6 @@ class HomeViewModelTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-040: the privacy toggle flips the shown state for this session
     @Test
     fun givenToggleWhenTappedTwiceThenAmountsAreVisibleAgain() =
         runTest {
@@ -88,7 +84,6 @@ class HomeViewModelTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // FR-040: the summary pill opens Ringkasan and closing removes it
     @Test
     fun givenSummaryOpenedWhenClosedThenNoDrawerIsShown() =
         runTest {
@@ -106,12 +101,9 @@ class HomeViewModelTest : HomeViewModelTestBase() {
             collector.cancel()
         }
 
-    // S-03: before anyone collects, the state is Loading
     @Test
     fun givenNoSubscriberWhenReadThenStateIsLoading() {
         val viewModel = viewModel(FakeWalletRepository(), FakeTransactionRepository())
         assertThat(viewModel.state.value).isInstanceOf(HomeUiState.Loading::class)
     }
-
-    // FR-137: a credit wallet appears on the Tagihan card and its chip opens the credit detail
 }

@@ -9,10 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-030, S-04: the category drawer open on the sample expense, with Makan picked
 internal fun categoryListSample(): EditTransactionUiState = expenseSample().showing(EditSheet.CATEGORY)
 
-// FR-021, S-04: the "Tambah kategori" form with a name and the first icon and colour chosen
 internal fun categoryFormSample(): EditTransactionUiState =
     categoryListSample().withExtras {
         copy(newCategory = CategoryForm(name = "Kopi", iconKey = "food", colorKey = "orange"))

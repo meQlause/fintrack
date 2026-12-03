@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// DOC-09, S-03: the Beranda header: logo, the moon or sun theme toggle, the bell with a dot and the settings sliders
 @Composable
 internal fun HomeHeader(
     hasPending: Boolean,

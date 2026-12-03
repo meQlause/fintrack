@@ -16,7 +16,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
 
-// FR-137, FR-146: the Tagihan rows show what is still due, or zero before the statement is issued
 class HomeBillsMapperTest {
     private val clock = FakeClock(Instant.parse("2026-11-15T03:00:00Z"))
     private val period =
@@ -27,7 +26,6 @@ class HomeBillsMapperTest {
             dueDate = LocalDate.of(2026, 12, 5),
         )
 
-    // FR-137: a statement not yet issued shows zero, whatever the amounts say
     @Test
     fun givenNotIssuedStatementWhenMappedThenAmountIsZero() {
         val bill = bill(StatementStatus.NOT_ISSUED, outstanding = 500_000L, remaining = 500_000L)
@@ -35,7 +33,6 @@ class HomeBillsMapperTest {
         assertThat(mappedBill(bill).amount).isEqualTo(Money(0L))
     }
 
-    // FR-137: a paid statement with nothing left shows the whole statement amount
     @Test
     fun givenPaidStatementWhenMappedThenWholeStatementIsShown() {
         val bill = bill(StatementStatus.PAID, outstanding = 300_000L, remaining = 0L)
@@ -44,7 +41,6 @@ class HomeBillsMapperTest {
         assertThat(mappedBill(bill).status).isEqualTo(StatementStatus.PAID)
     }
 
-    // FR-137: a due statement with a balance left shows only the remaining due
     @Test
     fun givenDueStatementWhenMappedThenRemainingDueIsShown() {
         val bill = bill(StatementStatus.DUE, outstanding = 800_000L, remaining = 250_000L)
@@ -52,7 +48,6 @@ class HomeBillsMapperTest {
         assertThat(mappedBill(bill).amount).isEqualTo(Money(250_000L))
     }
 
-    // FR-137: the instalments due this period are carried over unchanged
     @Test
     fun givenCardWhenMappedThenInstalmentsDueIsKept() {
         val card = BillsCard(listOf(bill(StatementStatus.OVERDUE, 1L, 1L)), Money(75_000L))

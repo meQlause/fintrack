@@ -13,7 +13,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.LocalDate
 import java.time.YearMonth
 
-// DOC-03, FR-100, FR-110, FR-111, FR-120, FR-121: stateful entry of S-12; the only composable touching its view models
 @Composable
 internal fun SettingsRoute(
     links: SettingsLinks,
@@ -44,7 +43,6 @@ internal fun SettingsRoute(
     )
 }
 
-// FR-110, FR-111, FR-113: the system file pickers behind the backup and CSV rows
 private class BackupLaunchers(
     val create: ManagedActivityResultLauncher<String, Uri?>,
     val open: ManagedActivityResultLauncher<Array<String>, Uri?>,
@@ -68,7 +66,6 @@ private fun rememberBackupLaunchers(backup: BackupViewModel): BackupLaunchers {
     return BackupLaunchers(create = create, open = open, csvPicker = csvPicker)
 }
 
-// FR-120, FR-121: the callbacks of the settings screen, each one a link, a ViewModel call or a picker
 private fun settingsCallbacks(
     viewModel: SettingsViewModel,
     backup: BackupViewModel,
@@ -92,7 +89,6 @@ private fun settingsCallbacks(
             ),
     )
 
-// FR-110, FR-113: the password and file steps of the backup and CSV export, each one ends in the system picker
 private fun backupFlowCallbacks(
     backup: BackupViewModel,
     launchers: BackupLaunchers,
@@ -111,17 +107,12 @@ private fun backupFlowCallbacks(
         onReminderDaysPicked = backup::onReminderDaysPicked,
     )
 
-// FR-113: the file name offered by the CSV save picker, for example fintrack-2026-11.csv
 private fun csvFileName(start: LocalDate): String = "fintrack-${YearMonth.from(start)}.csv"
 
-// FR-113: the CSV is plain text, so the picker offers CSV files
 private const val CSV_MIME_TYPE = "text/csv"
 
-// FR-110: the file name offered by the save picker; the user may rename it
 private const val BACKUP_FILE_NAME = "fintrack-backup.fintrack"
 
-// FR-110: backups are opaque binary files, so the picker offers every type and the app checks the header
 private const val BACKUP_MIME_TYPE = "application/octet-stream"
 
-// FR-111: any file may be picked; a file that is not a backup is rejected by its header
 private const val BACKUP_OPEN_MIME_TYPE = "*/*"

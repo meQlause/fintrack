@@ -21,10 +21,6 @@ import androidx.compose.ui.unit.IntOffset
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.MotionToken
 
-/**
- * S-01, FR-001..FR-004: stateless onboarding. Every page is drawn from [state]; user actions leave through the
- * callbacks, so the screen can be previewed and screenshot-tested for each state.
- */
 @Composable
 internal fun OnboardingScreen(
     state: OnboardingUiState,
@@ -80,7 +76,6 @@ private fun OnboardingPageContent(
     }
 }
 
-// S-01: pages slide in the direction of the flow and back when a page is revisited
 private fun AnimatedContentTransitionScope<OnboardingUiState>.pageTransition(motion: MotionToken): ContentTransform {
     val isForward = targetState.page.ordinal > initialState.page.ordinal
     val direction = if (isForward) 1 else -1

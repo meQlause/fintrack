@@ -27,14 +27,12 @@ import java.time.YearMonth
 
 private const val MONTHS_PER_ROW = 4
 
-// S-05: what one month tile shows
 private data class TileMark(
     val isSelected: Boolean,
     val hasData: Boolean,
     val isFuture: Boolean,
 )
 
-// S-05: the twelve months of the picked year in 4 by 3 tiles; picking one shows its days below
 @Composable
 internal fun HistoryMonthTiles(
     state: HistoryUiState,
@@ -95,7 +93,6 @@ private fun MonthTile(
     }
 }
 
-// S-05: the small dot that marks a month or a day that has transactions
 @Composable
 internal fun DataDot() {
     Row(

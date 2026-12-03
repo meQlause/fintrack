@@ -11,7 +11,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.time.Clock
 
-/** FR-004: seeds the default categories with their Indonesian names from the app string resources. */
 @Module
 @InstallIn(SingletonComponent::class)
 object CategoryModule {

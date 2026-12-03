@@ -3,7 +3,6 @@ package com.meqlause.fintrack.feature.transaction.edit
 import com.meqlause.fintrack.core.model.LoanDirection
 import java.time.LocalDate
 
-// S-04: every change the Pinjaman tab can make; the sheet sends them wrapped in one event
 internal sealed interface LoanChange {
     data object TabSelected : LoanChange
 

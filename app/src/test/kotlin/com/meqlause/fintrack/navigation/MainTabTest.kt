@@ -7,7 +7,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-// DOC-09: the floating bottom bar belongs to the four main tabs only
 class MainTabTest {
     private fun destinationOf(route: String): NavDestination = NavDestination("test").apply { this.route = route }
 

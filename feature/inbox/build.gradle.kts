@@ -1,4 +1,3 @@
-// DOC-03: feature:inbox, S-07 Kotak Masuk (FR-084..091 UI); depends on domain, model, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

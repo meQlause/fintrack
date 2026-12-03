@@ -15,7 +15,6 @@ import kotlinx.coroutines.CoroutineScope
 import java.io.File
 import javax.inject.Singleton
 
-/** DOC-02, DOC-03: the DataStore file that holds the app settings, outside Room. */
 @Module
 @InstallIn(SingletonComponent::class)
 object SettingsModule {

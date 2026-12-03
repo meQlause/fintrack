@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.TransactionSource
 import com.meqlause.fintrack.core.model.TransactionType
 
-// S-06: a stored expense with a note and merchant, shown in both themes
 private val sampleDetail =
     TransactionDetail(
         type = TransactionType.EXPENSE,

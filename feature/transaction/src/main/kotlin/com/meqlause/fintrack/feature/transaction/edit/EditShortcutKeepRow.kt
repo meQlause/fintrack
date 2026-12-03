@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.designsystem.component.SheetTextField
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-039, BR-047, S-04: "Simpan sebagai pintasan" above Simpan; ticking it asks for the shortcut's Nama
 @Composable
 internal fun EditShortcutKeepRow(
     state: EditTransactionUiState,

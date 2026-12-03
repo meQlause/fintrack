@@ -26,7 +26,6 @@ import com.meqlause.fintrack.core.domain.statistics.PeriodStatistics
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-060, FR-062, S-08, DOC-08: one ranked category: dot, name, change, share and amount on a divided line
 @Composable
 internal fun StatisticsCategoryRow(
     statistics: PeriodStatistics,
@@ -55,7 +54,6 @@ internal fun StatisticsCategoryRow(
     }
 }
 
-// FR-060: the coloured dot and the name of a ranked category
 @Composable
 private fun RowScope.CategoryDotAndName(label: CategoryLabel) {
     val colors = FintrackTheme.colors
@@ -77,7 +75,6 @@ private fun RowScope.CategoryDotAndName(label: CategoryLabel) {
     )
 }
 
-// FR-060: the category's share of the total and its amount, right aligned
 @Composable
 private fun ShareAndAmount(
     statistics: PeriodStatistics,
@@ -101,7 +98,6 @@ private fun ShareAndAmount(
     )
 }
 
-// FR-062: the change against the last period; "baru" when it had nothing before, empty without a last period
 @Composable
 private fun ChangeText(
     statistics: PeriodStatistics,

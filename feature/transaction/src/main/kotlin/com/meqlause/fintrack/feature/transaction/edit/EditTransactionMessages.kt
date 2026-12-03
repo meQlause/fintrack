@@ -3,7 +3,6 @@ package com.meqlause.fintrack.feature.transaction.edit
 import com.meqlause.fintrack.core.domain.transaction.TransactionError
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-030..FR-032, S-04: the Indonesian validation message of each rule a draft can break
 private val MESSAGES: Map<TransactionError, Int> =
     mapOf(
         TransactionError.AMOUNT_REQUIRED to R.string.transaction_error_amount_required,
@@ -19,5 +18,4 @@ private val MESSAGES: Map<TransactionError, Int> =
         TransactionError.PERSON_REQUIRED to R.string.transaction_error_person_required,
     )
 
-// FR-030..FR-032, S-04: the message of one rule
 internal fun TransactionError.messageRes(): Int = MESSAGES.getValue(this)

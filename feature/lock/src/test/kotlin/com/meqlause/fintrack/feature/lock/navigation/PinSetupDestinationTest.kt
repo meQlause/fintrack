@@ -5,9 +5,7 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isNotEqualTo
 import org.junit.Test
 
-// FR-100: the PIN setup route is a value; the same mode is the same destination
 class PinSetupDestinationTest {
-    /** FR-100: equality and hash follow the mode. */
     @Test
     fun `given two destinations when compared then equality and hash follow the mode (FR-100)`() {
         val setup = PinSetupDestination(PinSetupMode.SET)

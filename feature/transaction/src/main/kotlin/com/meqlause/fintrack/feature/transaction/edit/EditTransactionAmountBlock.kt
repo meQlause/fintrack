@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// FR-030, FR-033, S-04: the 42 px amount in the type colour (grey while empty) over its validation message
 @Composable
 internal fun EditTransactionAmountBlock(
     state: EditTransactionUiState,
@@ -50,7 +49,6 @@ internal fun EditTransactionAmountBlock(
     }
 }
 
-// S-04: expenses are red, income green and transfers in the transfer colour; an empty amount is muted
 @Composable
 private fun amountColor(state: EditTransactionUiState): Color {
     val colors = FintrackTheme.colors

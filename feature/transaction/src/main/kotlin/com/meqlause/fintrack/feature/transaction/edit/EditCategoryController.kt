@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// FR-021, FR-030, FR-031, S-04: the "Tambah kategori" form of the category drawer; a saved category is picked at once
 internal class EditCategoryController(
     private val createCategory: CreateCategoryUseCase,
     private val state: MutableStateFlow<EditTransactionUiState>,
@@ -25,7 +24,6 @@ internal class EditCategoryController(
         }
     }
 
-    // FR-021: the rules of the use case decide; a rejected name keeps the form open with its message
     private fun save() {
         val current = state.value
         val form = current.newCategory ?: return

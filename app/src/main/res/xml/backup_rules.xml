@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NFR-008: Android 11 and older full backup excludes everything; encrypted backup is in 11 -->
 <full-backup-content>
     <exclude domain="root" path="." />
     <exclude domain="file" path="." />

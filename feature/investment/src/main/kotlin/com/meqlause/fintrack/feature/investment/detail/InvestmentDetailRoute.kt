@@ -7,7 +7,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.feature.investment.AmountSheetCallbacks
 
-// DOC-03, FR-173: stateful entry of S-20; the only composable that touches InvestmentDetailViewModel
 @Composable
 public fun InvestmentDetailRoute(
     onBack: () -> Unit,

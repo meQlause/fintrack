@@ -13,7 +13,6 @@ import com.meqlause.fintrack.feature.transaction.R
 
 private const val ALL_KEY = "all"
 
-// FR-037, S-05: shows the one drawer the selection asks for; every choice closes it through the event
 @Composable
 internal fun HistorySheetHost(
     state: HistoryUiState,
@@ -47,7 +46,6 @@ internal fun HistorySheetHost(
     }
 }
 
-// FR-037: the wallets, with "Semua" on top; picking one filters the list
 @Composable
 private fun WalletFilterDrawer(
     state: HistoryUiState,
@@ -76,7 +74,6 @@ private fun WalletFilterDrawer(
     )
 }
 
-// FR-037: the categories, with "Semua" on top; picking one filters the list
 @Composable
 private fun CategoryFilterDrawer(
     state: HistoryUiState,

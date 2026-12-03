@@ -17,7 +17,6 @@ class OnboardingScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // S-01, FR-001..FR-004: every onboarding state is screenshot-tested in light and dark (DOC-06, DOC-08)
     @Test
     fun `given welcome state in light theme when rendered then it matches the reference (FR-001)`() {
         composeRule.setContent { OnboardingWelcomeLightPreview() }

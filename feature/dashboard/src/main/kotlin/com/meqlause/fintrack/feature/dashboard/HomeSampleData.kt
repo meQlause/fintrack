@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.ui.shortcut.ShortcutTileParams
 import java.time.LocalDate
 
-// S-03: the mockup seed of 2026-11-22 that the previews and the screenshot tests render
 internal fun sampleSuccess(
     hidden: Boolean = false,
     recent: List<HomeRecent> = sampleRecent(),
@@ -171,7 +170,6 @@ private val RECENT_GROCERY =
 
 private fun sampleRecent(): List<HomeRecent> = listOf(RECENT_LUNCH, RECENT_COFFEE, RECENT_GROCERY)
 
-// FR-040, S-03: the Ringkasan sample; the parts add up to the Saldo shown in the hero
 private fun sampleNetWorth(): NetWorth =
     NetWorth(
         saldo = Money(rupiah = 12_450_000L),

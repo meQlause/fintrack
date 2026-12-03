@@ -52,7 +52,6 @@ import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-030..FR-039, FR-140, FR-150, S-04: every event of the add sheet through EditTransactionViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
 class EditTransactionEventsTest {
     @get:Rule
@@ -120,7 +119,6 @@ class EditTransactionEventsTest {
 
     private fun EditTransactionViewModel.send(vararg events: EditTransactionEvent) = events.forEach(::onEvent)
 
-    /** FR-030: digits, backspace, the focused field and the type tabs shape the draft. */
     @Test
     fun `given the sheet when keys fields and types change then the draft follows (FR-030)`() =
         runTest {
@@ -141,7 +139,6 @@ class EditTransactionEventsTest {
             assertThat(model.state.value.form.note).isEqualTo("catatan")
         }
 
-    /** FR-032: drawers open and close, and a picked wallet lands on the side that opened the drawer. */
     @Test
     fun `given the drawers when wallets are picked then the side that opened them gets the wallet (FR-032)`() =
         runTest {
@@ -160,7 +157,6 @@ class EditTransactionEventsTest {
             assertThat(model.state.value.openSheet).isNull()
         }
 
-    /** BR-002: saving without a category is rejected with its message; a full expense is stored. */
     @Test
     fun `given an expense when saved incomplete then rejected and complete then stored (BR-002)`() =
         runTest {
@@ -184,7 +180,6 @@ class EditTransactionEventsTest {
             assertThat(transactions.observeAll().first().size).isEqualTo(1)
         }
 
-    /** FR-150: the Pinjaman tab stores a loan with a person and a due date. */
     @Test
     fun `given the Pinjaman tab when a person and a due date are given then the loan is stored (FR-150)`() =
         runTest {
@@ -203,7 +198,6 @@ class EditTransactionEventsTest {
             assertThat(model.state.value.isSaved).isTrue()
         }
 
-    /** FR-039: a shortcut can be kept, picked, deleted and restored from the sheet. */
     @Test
     fun `given a stored shortcut when picked deleted and restored then the sheet follows (FR-039)`() =
         runTest {
@@ -231,7 +225,6 @@ class EditTransactionEventsTest {
             assertThat(model.state.value.shortcutErrors).isEmpty()
         }
 
-    /** FR-140: the instalment switch and its tenor choices reach the draft. */
     @Test
     fun `given the instalment block when the tenor is picked then the draft follows (FR-140)`() =
         runTest {

@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-040: the wallet tiles under the hero, one per active wallet, scrolled sideways edge to edge
 @Composable
 internal fun HomeWalletRow(
     wallets: List<HomeWallet>,
@@ -34,7 +33,6 @@ internal fun HomeWalletRow(
     }
 }
 
-// FR-040, BR-043: the Saldo wallet's share of the positive Saldo balances, rounded to a whole percent
 private fun sharePercent(
     balance: Long,
     positiveTotal: Long,

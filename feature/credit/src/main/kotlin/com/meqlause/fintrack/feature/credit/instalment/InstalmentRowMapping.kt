@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.model.Transaction
 import java.time.YearMonth
 import java.time.ZoneId
 
-// FR-142, FR-144, BR-035 to BR-037: the view of a plan, billed up to the latest statement cut-off on [today]
 internal fun InstallmentPlan.toRow(
     cardName: String,
     transactions: List<Transaction>,
@@ -36,7 +35,6 @@ internal fun InstallmentPlan.toRow(
     return InstalmentRow(plan = info, progress = progress, sums = amounts, portions = portions)
 }
 
-// FR-142: each portion of the schedule, billed once its statement month is not after the current one
 private fun portionRows(
     instalment: CreditInstalment,
     current: YearMonth,

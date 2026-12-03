@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-09 S-01, DOC-01 FR-001..FR-004: onboarding copy, Indonesian; new copy is for owner review, see the commit body -->
 <resources>
     <string name="onboarding_skip">Lewati</string>
     <string name="onboarding_next">Lanjut</string>

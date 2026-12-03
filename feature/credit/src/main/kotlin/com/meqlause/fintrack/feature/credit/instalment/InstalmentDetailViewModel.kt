@@ -49,7 +49,6 @@ internal class InstalmentDetailViewModel
                 buildState(planRows, rows, all, current)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), InstalmentDetailUiState.Loading)
 
-        // FR-144: all remaining portions are billed on the next statement (BR-037)
         fun payOff() {
             viewModelScope.launch { actions.payOffInstalment(planId) }
         }
@@ -62,7 +61,6 @@ internal class InstalmentDetailViewModel
             session.update { it.copy(confirmDelete = false) }
         }
 
-        // FR-145: the screen closes first so the removed plan is not shown as missing while it goes
         fun confirmDelete() {
             session.update { it.copy(closed = true) }
             viewModelScope.launch { actions.deleteInstalment(planId) }
@@ -79,7 +77,6 @@ internal class InstalmentDetailViewModel
             return InstalmentDetailUiState.Success(planRow, current.confirmDelete)
         }
 
-        // BR-035: the plan of this screen as a row, or null when the plan, its card or its terms are gone
         private fun rowOf(
             planRows: List<InstallmentPlan>,
             rows: List<Transaction>,

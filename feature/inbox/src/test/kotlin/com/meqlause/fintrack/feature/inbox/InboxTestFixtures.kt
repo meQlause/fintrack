@@ -37,7 +37,6 @@ import com.meqlause.fintrack.core.testing.repository.PassthroughAtomicRunner
 import com.meqlause.fintrack.core.testing.time.FakeClock
 import java.time.Instant
 
-// FR-087, S-07: the fakes and builders the Kotak Masuk tests share
 internal class InboxTestFixtures {
     val stamp: Instant = Instant.parse("2026-11-23T07:05:00Z")
     val clock = FakeClock(stamp)

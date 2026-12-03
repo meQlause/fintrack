@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.ui.transaction.RowAppearance
 import java.time.Clock
 import java.time.LocalDateTime
 
-// FR-034, S-06: resolves a stored transaction into the names and labels the detail shows, in the clock's zone
 internal fun Transaction.toDetail(
     walletNames: Map<WalletId, String>,
     categoryNames: Map<CategoryId, String>,
@@ -31,7 +30,6 @@ internal fun Transaction.toDetail(
     )
 }
 
-// FR-034: "Dari → Ke" for a transfer, the one wallet otherwise, with the date and time in the clock's zone
 private fun Transaction.placeOf(
     walletNames: Map<WalletId, String>,
     clock: Clock,

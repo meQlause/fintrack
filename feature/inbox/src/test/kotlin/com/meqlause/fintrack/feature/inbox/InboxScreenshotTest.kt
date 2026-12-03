@@ -14,7 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// S-07: the Kotak masuk previews are screenshot-tested in light and dark, references are written by Roborazzi
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h844dp")
@@ -34,7 +33,6 @@ class InboxScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/Inbox_dark.png")
     }
 
-    // NFR-010: font scale 2.0 variant
     @Test
     fun `given font scale 2 when rendered then the inbox matches the reference (NFR-010)`() {
         composeRule.setContent { WithFontScaleTwo { InboxFontScalePreview() } }

@@ -35,11 +35,9 @@ import dagger.hilt.testing.TestInstallIn
 import kotlinx.coroutines.runBlocking
 import javax.inject.Singleton
 
-// DOC-06: UI tests run without the Android Keystore; the repositories are in-memory fakes with onboarding already done
 @Module
 @TestInstallIn(components = [SingletonComponent::class], replaces = [RepositoryModule::class])
 object TestRepositoryModule {
-    // The wallet fake computes balances from the transaction fake, so both must share one instance
     @Provides
     @Singleton
     fun provideFakeTransactionRepository(): FakeTransactionRepository = FakeTransactionRepository()

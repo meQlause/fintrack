@@ -9,7 +9,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-100, FR-101, S-02: stateful entry of the lock screen; onUnlocked runs once the PIN or biometrics unlock it
 @Composable
 fun LockRoute(
     onUnlocked: () -> Unit,

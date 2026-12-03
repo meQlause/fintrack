@@ -1,11 +1,8 @@
-// DOC-03: root project enforces dependency hygiene and the module graph for every module
 plugins {
     id("fintrack.quality")
     alias(libs.plugins.module.graph.assertion)
 }
 
-// ADR-020: empty Android modules may be flagged as "should be a JVM project" until their first Android file lands.
-// Remove a module from this list in the task that adds its first Android code.
 val emptyAndroidModules =
     listOf(
         ":core:testing",
@@ -38,9 +35,7 @@ dependencyAnalysis {
 moduleGraphAssert {
     restricted =
         arrayOf(
-            // DOC-03 rule 1: feature modules never depend on other feature modules
             ":feature:.* -X> :feature:.*",
-            // DOC-03 rule 2: feature modules never depend on data, database or datastore
             ":feature:.* -X> :core:(data|database|datastore)",
         )
 }

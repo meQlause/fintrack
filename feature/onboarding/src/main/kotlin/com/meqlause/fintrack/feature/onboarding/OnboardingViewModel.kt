@@ -16,10 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * S-01, FR-001..FR-004: drives the onboarding pages. Permission checks and the PIN flow stay outside
- * this class; the route reports the notification access state through [onNotificationAccessChecked].
- */
+/** S-01, FR-001..FR-004: drives the onboarding pages. Permission checks and the PIN flow stay outside */
 @HiltViewModel
 internal class OnboardingViewModel
     @Inject
@@ -33,13 +30,11 @@ internal class OnboardingViewModel
         private val isSaving = MutableStateFlow(false)
         private val isCompleted = MutableStateFlow(false)
 
-        /** S-01: the state the screen renders, built from the page, the wallet form and the saving state. */
         val uiState: StateFlow<OnboardingUiState> =
             combine(page, form, notificationGranted, isSaving, isCompleted) { pageNow, formNow, grant, busy, done ->
                 if (done) OnboardingUiState.Completed else toPageState(pageNow, formNow, grant, busy)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), OnboardingUiState.Welcome)
 
-        /** S-01, FR-001..FR-004: applies a user action from the screen. */
         fun onAction(action: OnboardingAction) {
             when (action) {
                 OnboardingAction.SkipIntro -> page.value = OnboardingPage.WALLET
@@ -52,7 +47,6 @@ internal class OnboardingViewModel
             }
         }
 
-        /** FR-003: the route reports the access state each time the screen resumes, e.g. after the system settings. */
         fun onNotificationAccessChecked(isGranted: Boolean) {
             notificationGranted.value = isGranted
         }
@@ -66,14 +60,12 @@ internal class OnboardingViewModel
             }
         }
 
-        // FR-002: the wallet is required, so the step only advances with a valid name
         private fun continueFromWallet() {
             val nameError = walletNameValidator.validate(form.value.name)
             form.update { it.copy(nameError = nameError) }
             if (nameError == null) page.value = OnboardingPage.NOTIFICATION
         }
 
-        // FR-001, FR-004: the store runs once; a rejected name sends the user back to the wallet page
         private fun finish() {
             if (isSaving.value) return
             isSaving.value = true

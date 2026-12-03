@@ -24,7 +24,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** NFR-003, ADR-009: the encrypted Room database; its passphrase is unwrapped with the Android Keystore key. */
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
@@ -46,22 +45,18 @@ object DatabaseModule {
     @Provides
     fun provideTransactionDao(database: FintrackDatabase): TransactionDao = database.transactionDao()
 
-    // FR-140: instalment plans are read and written through Room
     @Provides
     fun provideInstallmentPlanDao(database: FintrackDatabase): InstallmentPlanDao = database.installmentPlanDao()
 
-    // FR-070, FR-073: budget limits and the sent-alert log
     @Provides
     fun provideBudgetDao(database: FintrackDatabase): BudgetDao = database.budgetDao()
 
     @Provides
     fun provideBudgetAlertLogDao(database: FintrackDatabase): BudgetAlertLogDao = database.budgetAlertLogDao()
 
-    // FR-039: shortcuts are read and written through the Room DAO
     @Provides
     fun provideQuickEntryDao(database: FintrackDatabase): QuickEntryDao = database.quickEntryDao()
 
-    // FR-084: detected notifications, merchant memory and monitored apps are read and written through Room
     @Provides
     fun provideInboxItemDao(database: FintrackDatabase): InboxItemDao = database.inboxItemDao()
 
@@ -71,11 +66,9 @@ object DatabaseModule {
     @Provides
     fun provideMonitoredAppDao(database: FintrackDatabase): MonitoredAppDao = database.monitoredAppDao()
 
-    // FR-172: manual valuations of investment wallets
     @Provides
     fun provideValuationEntryDao(database: FintrackDatabase): ValuationEntryDao = database.valuationEntryDao()
 
-    // FR-150: loans and their repayments
     @Provides
     fun provideLoanDao(database: FintrackDatabase): LoanDao = database.loanDao()
 }

@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.Wallet
 import java.time.LocalDate
 import java.time.YearMonth
 
-// FR-036, FR-037, S-05: everything the Riwayat screen draws; the screen holds no state of its own
 @Immutable
 internal data class HistoryUiState(
     val selection: HistorySelection,
@@ -39,7 +38,6 @@ internal data class HistoryUiState(
     val todayIndex: Int? get() = status.todayIndex
 }
 
-// FR-036: the wallets and categories the filters offer and the day groups of the list
 @Immutable
 internal data class HistoryLists(
     val wallets: List<Wallet> = emptyList(),
@@ -47,14 +45,12 @@ internal data class HistoryLists(
     val groups: List<HistoryDayGroup> = emptyList(),
 )
 
-// S-05: the calendar days that have transactions and the day it is today, for the period picker
 @Immutable
 internal data class HistoryDays(
     val activeDays: Set<LocalDate> = emptySet(),
     val today: LocalDate? = null,
 )
 
-// FR-036: the month totals, whether it has records or loaded, its active months and days, today and where it falls
 @Immutable
 internal data class HistoryStatus(
     val totals: HistoryTotals = HistoryTotals(),

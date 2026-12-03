@@ -17,10 +17,8 @@ import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.feature.wallet.WalletItem
 import java.time.Instant
 
-// FR-017, S-19: previews of the wallet detail, light and dark, collapsed and expanded
 private val previewAudit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
 
-// design/screens/wallet-detail.png: the BCA wallet of the prototype seed
 private fun previewWallet(): WalletItem {
     val wallet =
         Wallet(
@@ -39,7 +37,6 @@ private fun previewWallet(): WalletItem {
     return WalletItem(wallet = wallet, balance = Money(rupiah = 9_976_500L))
 }
 
-// S-19: the icon, colour, type and time of one sample row
 private data class PreviewLook(
     val iconKey: String,
     val colorKey: String,
@@ -62,7 +59,6 @@ private fun previewRow(
         appearance = Appearance(look.iconKey, look.colorKey),
     )
 
-// S-19: the nine sample rows of the wallet detail
 private data class SampleRow(
     val index: Long,
     val title: String,
@@ -131,7 +127,6 @@ private val SAMPLE_ROWS =
 private fun previewRows(): List<WalletDetailRow> =
     SAMPLE_ROWS.map { previewRow(index = it.index, title = it.title, amount = it.amount, look = it.look) }
 
-// S-19: thirty days of outflow, nothing after the ninth of the month
 private val PER_DAY_SAMPLE: List<Long> =
     """
     900000 700000 40000 110000 30000 50000 20000 100000 10000 10000 10000 20000 40000 30000 150000

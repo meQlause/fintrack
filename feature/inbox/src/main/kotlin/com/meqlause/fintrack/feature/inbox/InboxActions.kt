@@ -1,6 +1,5 @@
 package com.meqlause.fintrack.feature.inbox
 
-// S-07: every user action of the screen, each one a single ViewModel call
 internal data class InboxActions(
     val onBack: () -> Unit = {},
     val onDismissAll: () -> Unit = {},
@@ -10,7 +9,6 @@ internal data class InboxActions(
     val items: InboxItemActions = InboxItemActions(),
 )
 
-// S-07: the actions on one inbox item, a single card or a pair
 internal data class InboxItemActions(
     val onConfirm: (Long) -> Unit = {},
     val onDismiss: (Long) -> Unit = {},

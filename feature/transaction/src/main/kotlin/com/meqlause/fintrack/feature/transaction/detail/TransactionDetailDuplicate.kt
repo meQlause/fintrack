@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.TransactionSource
 import java.time.Instant
 
-// FR-038: a copy dated now, recorded as a manual entry, with a fresh id (a reused id breaks the insert)
 internal fun Transaction.asDuplicateAt(currentTime: Instant): Transaction =
     copy(
         transactionId = TransactionId(0L),

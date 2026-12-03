@@ -1,4 +1,3 @@
-// DOC-03: feature:lock, PIN lock screen (S-02) and PIN setup (FR-100, FR-102, FR-103)
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

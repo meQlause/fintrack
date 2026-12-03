@@ -30,7 +30,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.DateFormatter
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-042, S-03: the expense card: period total, one slim stacked bar and the top three categories; tap opens Kategori
 @Composable
 internal fun HomeCategoryCard(
     state: HomeUiState.Success,
@@ -52,7 +51,6 @@ internal fun HomeCategoryCard(
     }
 }
 
-// FR-042: the month caption over the period expense total, masked when amounts are hidden
 @Composable
 private fun CategoryTotal(
     state: HomeUiState.Success,
@@ -77,7 +75,6 @@ private fun CategoryTotal(
     }
 }
 
-// S-03: the round chevron that signals the card opens the Kategori drawer
 @Composable
 private fun OpenChevron() {
     Box(
@@ -97,7 +94,6 @@ private fun OpenChevron() {
     }
 }
 
-// FR-042: every expense category as one stacked bar, in the same order as the legend
 @Composable
 private fun CategoryBar(
     categories: List<HomeCategoryShare>,
@@ -123,7 +119,6 @@ private fun CategoryBar(
     }
 }
 
-// FR-042: the top three categories with their share of the period expense
 @Composable
 private fun CategoryLegend(
     categories: List<HomeCategoryShare>,
@@ -156,7 +151,6 @@ private fun CategoryLegend(
     }
 }
 
-// DOC-08: the name in the muted weight, then the percentage in bold
 @Composable
 private fun legendText(
     share: HomeCategoryShare,

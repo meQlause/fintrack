@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.designsystem.component.FintrackCard
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.category.R
 
-// FR-022, BR-008: shown when a delete was blocked because a transaction or budget uses the category
 @Composable
 internal fun ArchiveOfferCard(
     categoryName: String,

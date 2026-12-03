@@ -11,10 +11,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.ui.notification.NotificationAccessGate
 
-/**
- * S-01, FR-001..FR-004: stateful entry of onboarding. The only composable that touches the ViewModel.
- * Re-checks notification access each time the screen resumes, which is when the user returns from settings.
- */
 @Composable
 internal fun OnboardingRoute(
     onFinished: () -> Unit,
@@ -32,7 +28,6 @@ internal fun OnboardingRoute(
     LaunchedEffect(state) {
         if (state == OnboardingUiState.Completed) currentOnFinished()
     }
-    // DOC-10: "Aktifkan" shows the disclosure first; only "Setuju" opens the system settings
     NotificationAccessGate(modifier = modifier) { requestAccess ->
         OnboardingScreen(
             state = state,

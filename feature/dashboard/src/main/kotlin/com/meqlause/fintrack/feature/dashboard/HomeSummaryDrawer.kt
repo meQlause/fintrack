@@ -9,7 +9,6 @@ import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.abs
 
-// FR-040, FR-041, S-03: the Ringkasan drawer; Kekayaan bersih on top (BR-053), then the month, Aset and Utang
 @Composable
 internal fun HomeSummaryDrawer(
     state: HomeUiState.Success,
@@ -33,7 +32,6 @@ private fun summaryContent(state: HomeUiState.Success): HomeInfoContent {
     )
 }
 
-// S-03: the month gap, the assets and the debts, in the order the drawer shows them
 @Composable
 private fun summarySections(
     state: HomeUiState.Success,
@@ -90,7 +88,6 @@ private fun monthRows(
         ),
     )
 
-// the prototype lists the biggest asset first
 @Composable
 private fun assetRows(
     state: HomeUiState.Success,
@@ -178,7 +175,6 @@ private fun debtRows(
     return rows.sortedByDescending { it.first.rupiah }.map { it.second }
 }
 
-// FR-040: formats an amount, or the privacy mask while amounts are hidden
 private class Shown(
     private val hidden: Boolean,
     private val mask: String,

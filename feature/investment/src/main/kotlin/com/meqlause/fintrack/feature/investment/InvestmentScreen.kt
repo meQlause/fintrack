@@ -18,7 +18,6 @@ import com.meqlause.fintrack.feature.investment.component.CreateInvestmentSheet
 import com.meqlause.fintrack.feature.investment.component.KindPickerDrawer
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-08: the Investasi tab; the header, the list, the add button and the creation sheet
 @Composable
 internal fun InvestmentScreen(
     state: InvestmentUiState,
@@ -53,7 +52,6 @@ internal fun InvestmentScreen(
     }
 }
 
-// S-08: the "+" at the right of the header opens the creation sheet
 @Composable
 private fun AddButton(onAdd: () -> Unit) {
     IconButton(onClick = onAdd) {

@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.wallet.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-150, S-09: the Pinjaman card opens the loan list (S-17); its summary is "Piutang Rp.. . Hutang Rp.."
 @Composable
 internal fun WalletLoanRow(
     netWorth: NetWorth,
@@ -54,7 +53,6 @@ internal fun WalletLoanRow(
 
 private val LOAN_LOOK = IconLook(iconKey = "person", colorKey = "teal")
 
-// FR-150: the chevron at the end of the Pinjaman card
 @Composable
 private fun LoanChevron() {
     Icon(

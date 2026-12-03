@@ -37,6 +37,5 @@ class StartupBenchmark {
     }
 }
 
-// NFR-004: the app under test; five cold starts keep the measurement stable on a device
 private const val TARGET_PACKAGE = "com.meqlause.fintrack"
 private const val ITERATIONS = 5

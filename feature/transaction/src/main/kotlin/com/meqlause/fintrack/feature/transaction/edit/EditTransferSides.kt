@@ -35,14 +35,12 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-04: the caption of a transfer side, the wallet it shows and whether it aligns to the end
 private data class SideInfo(
     val label: String,
     val info: EditWalletInfo,
     val alignEnd: Boolean,
 )
 
-// S-04: Dari and Ke as two cards with a dark swap button between them; tapping a card opens its wallet drawer
 @Composable
 internal fun EditTransferSides(
     state: EditTransactionUiState,

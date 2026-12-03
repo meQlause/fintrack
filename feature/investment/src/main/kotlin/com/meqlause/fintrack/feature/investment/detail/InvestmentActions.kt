@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.investment.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-20: Update nilai, Tambah dana and Tarik as three equal cards, an icon over a 12 px label
 @Composable
 internal fun InvestmentActions(callbacks: InvestmentDetailCallbacks) {
     Row(

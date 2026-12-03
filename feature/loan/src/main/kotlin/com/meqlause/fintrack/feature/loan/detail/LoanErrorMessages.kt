@@ -3,7 +3,6 @@ package com.meqlause.fintrack.feature.loan.detail
 import com.meqlause.fintrack.core.domain.loan.RepaymentError
 import com.meqlause.fintrack.feature.loan.R
 
-// FR-152: the Indonesian message of each rule a repayment can break
 internal fun RepaymentError.messageRes(): Int =
     when (this) {
         RepaymentError.AMOUNT_REQUIRED -> R.string.loan_repay_amount_required

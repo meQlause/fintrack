@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-142, S-16: stateful entry of the instalment list; the only composable that touches its view model
 @Composable
 internal fun InstalmentListRoute(
     onBack: () -> Unit,

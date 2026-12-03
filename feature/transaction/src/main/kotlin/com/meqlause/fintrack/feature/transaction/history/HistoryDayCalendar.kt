@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.ui.picker.CalendarMonthGrid
 import com.meqlause.fintrack.core.ui.picker.DayMark
 import java.time.LocalDate
 
-// S-05: the days of the picked month on the standard calendar grid; a tap filters the list to that day
 @Composable
 internal fun HistoryDayCalendar(
     state: HistoryUiState,

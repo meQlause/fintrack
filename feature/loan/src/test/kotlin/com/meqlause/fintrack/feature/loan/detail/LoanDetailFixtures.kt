@@ -27,10 +27,8 @@ import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
 
-// S-17: the fixed instant every loan detail fixture is stamped with
 internal val nowStamp: Instant = Instant.parse("2026-11-23T07:05:00Z")
 
-// S-17: a loan entry with the given status, direction and due date
 internal fun loanEntry(
     status: LoanStatus = LoanStatus.OPEN,
     direction: LoanDirection = LoanDirection.LENT,
@@ -56,7 +54,6 @@ internal fun loanEntry(
         movements = emptyList(),
     )
 
-// S-17: a repayment-style movement of the loan
 internal fun loanMovement(
     type: TransactionType,
     amount: Long,
@@ -70,7 +67,6 @@ internal fun loanMovement(
         timing = Timing(nowStamp, Audit(nowStamp, nowStamp)),
     )
 
-// S-17: a CASH wallet with the given key and name
 internal fun loanWallet(
     walletKey: Long,
     name: String,

@@ -20,7 +20,6 @@ class OnboardingWalletStepTest {
 
     private val fixture = OnboardingFixture()
 
-    // FR-002 AC: the wallet step suggests "Tunai", cash, balance 0
     @Test
     fun `given first wallet step when shown then Tunai cash with zero balance is suggested (FR-002)`() =
         runTest {
@@ -70,7 +69,6 @@ class OnboardingWalletStepTest {
             }
         }
 
-    // FR-002 AC: the keypad types the initial balance, "000" appends three zeros
     @Test
     fun `given keypad digits when typed then the initial balance follows them (FR-002)`() =
         runTest {
@@ -107,7 +105,6 @@ class OnboardingWalletStepTest {
             }
         }
 
-    // FR-002 AC: the first wallet is created with the name, type and balance entered on the wallet step
     @Test
     fun `given wallet step filled when finished then the wallet is stored with the entered values (FR-002)`() =
         runTest {
@@ -142,7 +139,6 @@ class OnboardingWalletStepTest {
             assertThat(stored.terms.initialBalance).isEqualTo(Money(100_000L))
         }
 
-    // FR-004 AC: the default categories are seeded when onboarding finishes
     @Test
     fun `given onboarding finished when completed then the default categories are seeded (FR-004)`() =
         runTest {

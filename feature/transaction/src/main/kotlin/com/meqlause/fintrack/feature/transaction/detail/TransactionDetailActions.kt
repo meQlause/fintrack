@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-034, FR-035, FR-038, S-06: Ubah, Ulangi (not for loan-linked rows) and Hapus, each a card
 @Composable
 internal fun ActionRow(
     isLoanLinked: Boolean,
@@ -45,7 +44,6 @@ internal fun ActionRow(
     }
 }
 
-// S-06: the words, the icon and the colour of one action card
 private data class ActionLabel(
     val text: String,
     @param:DrawableRes val iconRes: Int,

@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
 private const val CURRENCY_PREFIX = "Rp"
 
-// DOC-08, FR-040: the hero balance as the mockup draws it, a small muted Rp followed by large digits on one baseline
 @Composable
 internal fun HeroAmount(
     formatted: String,

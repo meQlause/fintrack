@@ -30,7 +30,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.investment.InvestmentLabels
 import com.meqlause.fintrack.feature.investment.R
 
-// FR-173, S-08: "Total nilai", the total (30 px) and the gain line, 18 px under the header
 @Composable
 internal fun PortfolioHero(
     portfolio: InvestmentPortfolio,
@@ -56,7 +55,6 @@ internal fun PortfolioHero(
     }
 }
 
-// FR-173: the allocation card, one segment per kind in the bar and a legend row with value and share
 @Composable
 internal fun AllocationCard(
     portfolio: InvestmentPortfolio,
@@ -108,7 +106,6 @@ private fun AllocationBar(portfolio: InvestmentPortfolio) {
     }
 }
 
-// FR-173: the coloured dot that identifies the kind in the legend
 @Composable
 private fun KindDot(kind: InvestKind) {
     Row(
@@ -120,7 +117,6 @@ private fun KindDot(kind: InvestKind) {
     ) {}
 }
 
-// FR-173: dot and kind name, the compact value and the share of the total
 @Composable
 private fun AllocationRow(
     kind: InvestKind,
@@ -157,7 +153,6 @@ private fun AllocationRow(
 
 private const val PERCENT = 100L
 
-// S-08: the palette colour of each investment kind in the allocation bar and legend
 internal fun kindColorKey(kind: InvestKind): String =
     when (kind) {
         InvestKind.GOLD -> "amber"

@@ -11,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.domain.security.PinPolicy
 
-// S-02: one dot per PIN digit; the filled dots are the digits typed so far
 @Composable
 internal fun PinDots(
     filled: Int,

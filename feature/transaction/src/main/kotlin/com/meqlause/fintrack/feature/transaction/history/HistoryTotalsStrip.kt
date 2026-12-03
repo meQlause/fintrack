@@ -28,7 +28,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-036, S-05, DOC-08: Masuk, Keluar and Selisih in one card of three cells with compact amounts
 @Composable
 internal fun HistoryTotalsStrip(totals: HistoryTotals) {
     val colors = FintrackTheme.colors
@@ -94,7 +93,6 @@ private fun TotalCell(
     }
 }
 
-// S-05: the arrow, when the cell has one, and the caption
 @Composable
 private fun TotalCaption(label: TotalLabel) {
     Row(
@@ -117,7 +115,6 @@ private fun TotalCaption(label: TotalLabel) {
     }
 }
 
-// S-05: the caption of one totals cell with its optional arrow and the arrow's colour
 private data class TotalLabel(
     val text: String,
     @param:DrawableRes val arrow: Int? = null,

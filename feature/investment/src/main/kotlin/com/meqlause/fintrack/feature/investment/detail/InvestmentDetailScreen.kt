@@ -29,7 +29,6 @@ import com.meqlause.fintrack.feature.investment.R
 import com.meqlause.fintrack.feature.investment.component.ActivityRow
 import com.meqlause.fintrack.feature.investment.component.ValuationDrawer
 
-// FR-173, S-20: the investment detail; loading is blank, a missing account shows the empty state
 @Composable
 internal fun InvestmentDetailScreen(
     state: InvestmentDetailUiState,
@@ -58,7 +57,6 @@ internal fun InvestmentDetailScreen(
     }
 }
 
-// S-20: nothing while loading, the missing state when the account is gone, otherwise the detail list
 @Composable
 private fun DetailContent(
     state: InvestmentDetailUiState,
@@ -73,7 +71,6 @@ private fun DetailContent(
     }
 }
 
-// S-20: the account is missing or no longer an active investment
 @Composable
 private fun MissingBody(modifier: Modifier) {
     EmptyState(
@@ -87,7 +84,6 @@ private fun MissingBody(modifier: Modifier) {
     )
 }
 
-// S-20: the value summary, then the timeline of transfers and valuations
 @Composable
 private fun DetailList(
     detail: InvestmentDetail,
@@ -110,7 +106,6 @@ private fun DetailList(
     }
 }
 
-// S-20: every transfer and valuation of the account, or a line saying there is none yet
 @Composable
 private fun ActivityTimeline(activities: List<InvestmentActivity>) {
     ScreenGroup(label = stringResource(R.string.investment_timeline_title)) {

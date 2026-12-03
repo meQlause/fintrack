@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- DOC-09, FR-173: the Investasi tab (S-08) -->
     <string name="investment_tab_title">Investasi</string>
     <string name="investment_total_title">Total nilai</string>
     <string name="investment_allocation_title">Alokasi</string>
@@ -15,7 +14,6 @@
     <string name="investment_account_never">%1$s · belum diupdate</string>
     <string name="investment_percent_share">%1$d%%</string>
 
-    <!-- ADR-017: investment kinds -->
     <string name="investment_kind_mutual_fund">Reksa dana</string>
     <string name="investment_kind_stock">Saham</string>
     <string name="investment_kind_gold">Emas</string>
@@ -23,7 +21,6 @@
     <string name="investment_kind_crypto">Kripto</string>
     <string name="investment_kind_other">Lainnya</string>
 
-    <!-- FR-170: creating an investment account -->
     <string name="investment_create_title">Investasi baru</string>
     <string name="investment_name_label">Nama</string>
     <string name="investment_name_hint">mis. Reksa dana pasar uang</string>
@@ -34,14 +31,12 @@
     <string name="investment_name_rejected">Nama kosong, lebih dari 30 karakter, atau sudah dipakai</string>
     <string name="investment_save">Simpan</string>
 
-    <!-- FR-172: updating the current value -->
     <string name="investment_value_title">Update nilai</string>
     <string name="investment_value_hint">Masukkan nilai sekarang</string>
     <string name="investment_value_label">Nilai sekarang</string>
     <string name="investment_last_update">Terakhir update %1$s</string>
     <string name="investment_never_updated">Belum pernah diupdate</string>
 
-    <!-- FR-173: the investment detail (S-20) -->
     <string name="investment_modal_label">Modal</string>
     <string name="investment_gain_label">Untung/Rugi</string>
     <string name="investment_action_update">Update nilai</string>

@@ -1,4 +1,3 @@
-// DOC-03: feature:budget, S-11 budgets and alerts (FR-070..074); depends on domain, model, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

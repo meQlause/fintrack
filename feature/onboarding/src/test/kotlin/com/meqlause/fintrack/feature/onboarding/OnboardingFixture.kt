@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.testing.repository.FakeWalletRepository
 import com.meqlause.fintrack.core.testing.time.FakeClock
 import java.time.Instant
 
-// S-01: the fakes behind the onboarding ViewModel, shared by the ViewModel test classes
 internal class OnboardingFixture {
     val wallets = FakeWalletRepository()
     val categories = FakeCategoryRepository()

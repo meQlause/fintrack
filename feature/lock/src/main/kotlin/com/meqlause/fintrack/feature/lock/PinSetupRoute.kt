@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-100, S-01, S-12: stateful entry of the PIN setup; onDone runs once the PIN is stored or removed
 @Composable
 internal fun PinSetupRoute(
     onDone: () -> Unit,

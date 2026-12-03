@@ -33,13 +33,11 @@ import com.meqlause.fintrack.core.testing.time.FakeClock
 import org.junit.Test
 import java.time.Instant
 
-// FR-040..043: HomeCalculator derives every Beranda block from one snapshot, without any repository
 class HomeCalculatorTest : HomeViewModelTestBase() {
     private val clock = FakeClock(fixedNow)
     private val zero = Money(0L)
     private val worth = NetWorth(Money(1_000_000L), zero, zero, zero, zero)
 
-    // FR-040: archived wallets stay out of the chips; the credit flag follows the wallet type
     @Test
     fun givenWalletTypesWhenCalculatedThenArchivedIsHiddenAndCreditIsFlagged() {
         val snapshot =
@@ -58,7 +56,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(wallets.map { it.isCredit }).containsExactly(false, true, true)
     }
 
-    // FR-040, BR-043, BR-053: only non-credit, non-investment wallets counted in the total share the Saldo bar
     @Test
     fun givenWalletTypesWhenCalculatedThenOnlySaldoWalletsCount() {
         val snapshot =
@@ -78,7 +75,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(counted).containsExactly(true, false, false, false, false)
     }
 
-    // FR-040: a wallet without a computed balance shows its initial balance
     @Test
     fun givenWalletWithoutBalanceWhenCalculatedThenInitialBalanceIsShown() {
         val wallet = walletOf(1L, "Tunai", WalletType.BANK).copy(terms = WalletTerms(Money(75_000L), null))
@@ -87,7 +83,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(calculate(snapshot).wallets.single().balance).isEqualTo(Money(75_000L))
     }
 
-    // FR-041: only transactions inside the period count towards income and expense
     @Test
     fun givenRowsOutsidePeriodWhenCalculatedThenTheyAreLeftOut() {
         val earlier = movement(WalletId(1L), TransactionType.EXPENSE, 9_000L, fixedNow.minusSeconds(60L * DAY_SECONDS))
@@ -99,7 +94,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(period.expense).isEqualTo(zero)
     }
 
-    // FR-042: expense groups carry their category name and colour; unknown categories fall back to the gray look
     @Test
     fun givenKnownAndUnknownCategoriesWhenCalculatedThenSharesAreNamedOrGray() {
         val food = category(1L, "Makan", "orange")
@@ -115,7 +109,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(shares.map { it.colorKey }).containsExactly("orange", "gray", "gray")
     }
 
-    // FR-043: the row title is the merchant, then the note, then the category name, and null when all are blank
     @Test
     fun givenMemoAndCategoryWhenRecentIsBuiltThenTitleFallsBackInOrder() {
         val food = category(1L, "Makan", "orange")
@@ -136,7 +129,6 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(titles).containsExactly("Kopi Kenangan", "siang", "Makan", null)
     }
 
-    // FR-043: a row created from a notification is marked as automatic
     @Test
     fun givenNotificationOriginWhenRecentIsBuiltThenRowIsAutomatic() {
         val auto = expense(1L, 1L).copy(origin = Origin(TransactionSource.NOTIFICATION, null))
@@ -145,14 +137,12 @@ class HomeCalculatorTest : HomeViewModelTestBase() {
         assertThat(recent.style.auto).isEqualTo(true)
     }
 
-    // FR-042: a share of nothing is zero percent; otherwise the whole-number percent
     @Test
     fun givenWholeOfZeroWhenPercentIsComputedThenItIsZero() {
         assertThat(HomeCalculator.percentOf(Money(5L), zero)).isEqualTo(0)
         assertThat(HomeCalculator.percentOf(Money(1L), Money(3L))).isEqualTo(33)
     }
 
-    // FR-040: no bills and no categories produce empty lists rather than failures
     @Test
     fun givenEmptySnapshotWhenCalculatedThenBlocksAreEmpty() {
         val state = calculate(snapshot())

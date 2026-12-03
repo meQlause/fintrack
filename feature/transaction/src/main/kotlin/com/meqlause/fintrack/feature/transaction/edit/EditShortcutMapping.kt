@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.QuickEntryId
 import com.meqlause.fintrack.core.model.QuickTemplate
 import java.time.Instant
 
-// FR-039, BR-047: a shortcut filled into the draft, its note becomes the note; nothing is saved yet
 internal fun QuickEntry.toForm(): TransactionForm =
     TransactionForm(
         type = template.type,
@@ -15,7 +14,6 @@ internal fun QuickEntry.toForm(): TransactionForm =
         note = template.note,
     )
 
-// FR-039: the shortcut the sheet would create from its draft; null when the checkbox is off or does not apply
 internal fun EditTransactionUiState.toShortcut(currentTime: Instant): QuickEntry? {
     val categoryId = form.categoryId
     val walletId = form.walletId

@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.ui.picker.PickerOption
 import java.time.Instant
 
-// FR-081, FR-082, FR-090, S-13: previews of the Aplikasi dipantau screen in light and dark themes
 internal val monitoredPreviewState =
     MonitoredAppsUiState(
         accessGranted = true,

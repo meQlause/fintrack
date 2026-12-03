@@ -4,7 +4,6 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import org.junit.Test
 
-// DOC-07: the manufacturer picks the OEM guide; unknown makers fall back to the generic one
 class BatteryGuideForTest {
     @Test
     fun givenXiaomiWhenResolvedThenTheXiaomiGuideIsUsed() {

@@ -3,7 +3,6 @@ package com.meqlause.fintrack.feature.transaction.shortcut
 import com.meqlause.fintrack.core.domain.quickentry.QuickEntryError
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-039, BR-047: the Indonesian message of each rule a shortcut can break
 private val MESSAGES: Map<QuickEntryError, Int> =
     mapOf(
         QuickEntryError.TITLE_REQUIRED to R.string.shortcut_error_name_required,
@@ -15,5 +14,4 @@ private val MESSAGES: Map<QuickEntryError, Int> =
         QuickEntryError.WALLET_NOT_ALLOWED to R.string.shortcut_error_wallet,
     )
 
-// FR-039: the message of one rule
 internal fun QuickEntryError.messageRes(): Int = MESSAGES.getValue(this)

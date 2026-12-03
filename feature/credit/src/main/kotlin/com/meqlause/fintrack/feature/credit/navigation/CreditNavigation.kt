@@ -6,7 +6,6 @@ import com.meqlause.fintrack.feature.credit.detail.CreditDetailRoute
 import com.meqlause.fintrack.feature.credit.instalment.InstalmentDetailRoute
 import com.meqlause.fintrack.feature.credit.instalment.InstalmentListRoute
 
-// FR-131, FR-132, FR-142, S-14, S-16: registers the credit detail and instalment screens; the host opens them
 public object CreditNavigation {
     public fun register(
         builder: NavGraphBuilder,

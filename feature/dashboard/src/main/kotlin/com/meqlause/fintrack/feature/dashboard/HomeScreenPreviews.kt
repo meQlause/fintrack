@@ -14,7 +14,6 @@ private fun HomeSample(
     }
 }
 
-// S-03: previews of every state and drawer, light and dark; the sample is the mockup seed of 2026-11-22
 @Preview(name = "Beranda success light", showBackground = true, heightDp = 720)
 @Composable
 internal fun HomeSuccessLightPreview() = HomeSample(state = sampleSuccess(), darkTheme = false)
@@ -45,7 +44,6 @@ internal fun HomeSummaryDrawerDarkPreview() =
 internal fun HomeCategoriesDrawerLightPreview() =
     HomeSample(state = sampleSuccess(drawer = HomeDrawer.CATEGORIES), darkTheme = false)
 
-// NFR-010: font scale 2.0 variant for the screenshot tests
 @Preview(name = "Beranda font 200", showBackground = true, heightDp = 1200, fontScale = 2f)
 @Composable
 internal fun HomeFontScalePreview() = HomeSample(state = sampleSuccess(), darkTheme = false)

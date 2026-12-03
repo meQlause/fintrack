@@ -25,7 +25,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import kotlinx.coroutines.delay
 
-// S-07: Kotak Masuk; the list, the Selesai section and the undo bar are drawn from one state
 @Composable
 internal fun InboxScreen(
     state: InboxUiState,
@@ -61,7 +60,6 @@ internal fun InboxScreen(
     picker?.let { InboxPickerDrawer(picker = it, state = state, actions = actions, onClose = { picker = null }) }
 }
 
-// FR-087: the undo bar under the list; a new dismissal restarts its countdown
 @Composable
 private fun InboxUndo(
     undoItemId: Long?,
@@ -84,7 +82,6 @@ private fun InboxHeader(
         title = HeaderTitle(text = stringResource(R.string.inbox_title)),
         back = BackAction(label = stringResource(R.string.inbox_back_description), onBack = onBack),
         trailing = {
-            // S-07: Abaikan semua only shows while something waits to be dismissed
             if (onDismissAll != null) {
                 TextButton(onClick = onDismissAll) {
                     Text(
@@ -98,7 +95,6 @@ private fun InboxHeader(
     )
 }
 
-// FR-087: the undo window ends by itself; a new dismissal restarts it, and Urungkan restores the item
 @Composable
 private fun UndoEffect(
     undoItemId: Long?,

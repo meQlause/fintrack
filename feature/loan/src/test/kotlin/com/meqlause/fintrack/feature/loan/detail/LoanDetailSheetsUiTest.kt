@@ -23,7 +23,6 @@ import java.time.Instant
 import java.time.LocalDate
 import com.meqlause.fintrack.core.ui.R as UiR
 
-// FR-152, FR-155, FR-158, S-17: the loan detail screen sheets and dialogs send the right events
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w390dp-h844dp")
 class LoanDetailSheetsUiTest {

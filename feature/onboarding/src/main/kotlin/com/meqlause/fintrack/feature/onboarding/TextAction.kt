@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-/** S-01: a text-only action on the touch-target height, used for "Lewati" and "Nanti saja". */
 @Composable
 internal fun TextAction(
     label: String,

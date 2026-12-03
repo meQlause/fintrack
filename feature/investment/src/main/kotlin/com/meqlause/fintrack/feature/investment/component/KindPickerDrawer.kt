@@ -11,7 +11,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentCallbacks
 import com.meqlause.fintrack.feature.investment.InvestmentLabels
 import com.meqlause.fintrack.feature.investment.R
 
-// FR-170, S-18: the drawer that picks the kind of a new investment, the shared options card; a tap picks and closes
 @Composable
 internal fun KindPickerDrawer(
     selected: InvestKind?,

@@ -7,7 +7,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.model.WalletId
 
-// DOC-03, FR-173: stateful entry of the Investasi tab; the only composable that touches InvestmentViewModel
 @Composable
 public fun InvestmentRoute(
     onOpenAccount: (WalletId) -> Unit,

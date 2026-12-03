@@ -14,7 +14,6 @@ private const val SAMPLE_YEAR = 2026
 private const val SAMPLE_MONTH = 11
 private const val SAMPLE_DAY = 30
 
-// FR-153, S-17: previews of the loan list with two people, one overdue loan and one settled loan
 private fun sampleState(): LoanListUiState {
     val dueDate = LocalDate.of(SAMPLE_YEAR, SAMPLE_MONTH, SAMPLE_DAY)
     val open =

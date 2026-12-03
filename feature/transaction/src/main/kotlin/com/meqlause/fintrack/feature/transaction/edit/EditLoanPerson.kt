@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-150, S-04: the borrower row of the loan card, a grey person avatar and a borderless name input
 @Composable
 internal fun EditLoanPerson(
     name: String,
@@ -50,7 +49,6 @@ internal fun EditLoanPerson(
     }
 }
 
-// FR-150: the grey round avatar with a person glyph
 @Composable
 private fun PersonAvatar() {
     val colors = FintrackTheme.colors

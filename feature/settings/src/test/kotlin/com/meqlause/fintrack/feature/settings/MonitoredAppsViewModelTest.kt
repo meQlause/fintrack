@@ -20,7 +20,6 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
-// FR-081, FR-082, FR-090: MonitoredAppsViewModel against the fake repositories and access check
 @OptIn(ExperimentalCoroutinesApi::class)
 class MonitoredAppsViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -38,7 +37,6 @@ class MonitoredAppsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // FR-081: a supported app that is not stored yet is listed and switched off
     @Test
     fun givenNothingStoredWhenScreenOpensThenEverySupportedAppIsOff() =
         runTest(dispatcher) {
@@ -48,7 +46,6 @@ class MonitoredAppsViewModelTest {
             assertThat(state.apps.any { it.isEnabled }).isEqualTo(false)
         }
 
-    // FR-081: switching an app on stores it as enabled
     @Test
     fun givenSwitchTurnedOnWhenAppChangesThenItIsStoredEnabled() =
         runTest(dispatcher) {
@@ -58,7 +55,6 @@ class MonitoredAppsViewModelTest {
             assertThat(apps.find(GOPAY)?.isEnabled).isEqualTo(true)
         }
 
-    // FR-082: the wallet drawer stores the chosen wallet as the default of the app it was opened for
     @Test
     fun givenWalletPickedWhenDrawerOpenThenItBecomesTheDefaultWallet() =
         runTest(dispatcher) {
@@ -70,7 +66,6 @@ class MonitoredAppsViewModelTest {
             assertThat(apps.find(BCA_APP)?.defaultWalletId).isEqualTo(WalletId(7L))
         }
 
-    // FR-090: the access state is read again when the screen resumes after system settings changed it
     @Test
     fun givenAccessGrantedInSettingsWhenScreenResumesThenStateShowsAccess() =
         runTest(dispatcher) {
@@ -83,7 +78,6 @@ class MonitoredAppsViewModelTest {
             assertThat(state.accessGranted).isEqualTo(true)
         }
 
-    // FR-085, FR-090: the diagnostics show the counts the listener recorded
     @Test
     fun givenIgnoredNotificationsWhenScreenOpensThenTheCountIsShown() =
         runTest(dispatcher) {

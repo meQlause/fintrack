@@ -37,7 +37,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-021, FR-030, FR-031, S-04: the category drawer lists, picks and adds categories of the open type
 @OptIn(ExperimentalCoroutinesApi::class)
 class EditCategoryDrawerTest {
     @get:Rule
@@ -98,7 +97,6 @@ class EditCategoryDrawerTest {
         return model
     }
 
-    /** S-04: the drawer lists only the categories of the open type, in sort order. */
     @Test
     fun givenExpenseAndIncomeWhenDrawerIsOpenThenOnlyTheOpenTypeIsListedInOrder() =
         runTest {
@@ -116,7 +114,6 @@ class EditCategoryDrawerTest {
             ).containsExactly("Gaji")
         }
 
-    /** FR-030: picking a category sets it and closes the drawer. */
     @Test
     fun givenOpenDrawerWhenPickingThenCategoryIsSetAndDrawerCloses() =
         runTest {
@@ -131,7 +128,6 @@ class EditCategoryDrawerTest {
             assertThat(model.state.value.openSheet).isNull()
         }
 
-    /** FR-021: a saved new category is created for the open type, picked and the drawer closes. */
     @Test
     fun givenAddFormWhenSavingThenCategoryIsCreatedPickedAndDrawerCloses() =
         runTest {
@@ -153,7 +149,6 @@ class EditCategoryDrawerTest {
             assertThat(model.state.value.openSheet).isNull()
         }
 
-    /** FR-021: a blank or duplicate name keeps the form open with the broken rule and stores nothing. */
     @Test
     fun givenBlankOrDuplicateNameWhenSavingThenFormStaysOpenWithTheError() =
         runTest {
@@ -181,7 +176,6 @@ class EditCategoryDrawerTest {
             assertThat(model.state.value.catalog.categories.size).isEqualTo(3)
         }
 
-    /** S-04: closing the drawer drops a half-filled form. */
     @Test
     fun givenHalfFilledFormWhenDrawerIsDismissedThenFormIsDropped() =
         runTest {

@@ -11,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-037, S-05: the search field under the header; it matches note and merchant text
 @Composable
 internal fun HistorySearchField(
     query: String,

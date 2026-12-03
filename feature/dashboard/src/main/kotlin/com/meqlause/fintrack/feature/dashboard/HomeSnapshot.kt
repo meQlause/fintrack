@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.Transaction
 import com.meqlause.fintrack.core.model.Wallet
 import com.meqlause.fintrack.core.model.WalletId
 
-// DOC-03: the latest values of every source Beranda reads, combined once per change
 internal data class HomeSnapshot(
     val wallets: List<Wallet>,
     val moneyByWallet: Map<WalletId, Money>,

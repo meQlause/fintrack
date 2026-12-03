@@ -41,7 +41,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-039, BR-006, BR-047: the shortcut form saves a shortcut with its own name and note and never a transaction
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShortcutFormViewModelTest {
     @get:Rule
@@ -53,7 +52,6 @@ class ShortcutFormViewModelTest {
     private val categories = FakeCategoryRepository()
     private val quickEntries = FakeQuickEntryRepository()
 
-    /** FR-039, BR-047: a filled form stores the name, amount, category, wallet and note, and no transaction. */
     @Test
     fun givenFilledFormWhenSavingThenOnlyTheShortcutIsStored() =
         runTest {
@@ -76,7 +74,6 @@ class ShortcutFormViewModelTest {
             assertThat(viewModel.state.value.status.isSaved).isTrue()
         }
 
-    /** FR-039: a new form starts on the first wallet and cannot be saved without a name, amount and category. */
     @Test
     fun givenNewFormWhenNothingIsFilledThenWalletIsDefaultedAndSaveIsDisabled() =
         runTest {
@@ -89,7 +86,6 @@ class ShortcutFormViewModelTest {
             assertThat(viewModel.state.value.canSave).isFalse()
         }
 
-    /** FR-039: opening a stored shortcut edits it in place, keeping a single row. */
     @Test
     fun givenStoredShortcutWhenEditedThenItIsUpdatedInPlace() =
         runTest {
@@ -122,7 +118,6 @@ class ShortcutFormViewModelTest {
             assertThat(stored.template.note).isEqualTo("oat")
         }
 
-    /** BR-006, BR-039: switching to income drops the expense category and a credit wallet. */
     @Test
     fun givenExpenseDraftWhenSwitchedToIncomeThenCategoryAndCreditWalletAreDropped() =
         runTest {
@@ -143,7 +138,6 @@ class ShortcutFormViewModelTest {
             assertThat(viewModel.state.value.categoryChoices).isEmpty()
         }
 
-    /** FR-039: the name stops at 24 characters, the amount keeps digits only and the drawers open and close. */
     @Test
     fun givenTypingWhenEditingThenInputIsLimitedAndDrawersToggle() =
         runTest {
@@ -160,7 +154,6 @@ class ShortcutFormViewModelTest {
             assertThat(viewModel.state.value.openSheet).isNull()
         }
 
-    /** FR-039: a rule the use case finds, here a wallet that is not allowed, keeps the form open with the error. */
     @Test
     fun givenIncomeOnCreditWalletWhenSavingThenTheRuleIsShownAndNothingIsStored() =
         runTest {

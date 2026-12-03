@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.domain.repository.TransactionRepository
 import com.meqlause.fintrack.core.domain.repository.WalletRepository
 import javax.inject.Inject
 
-// FR-144, S-16: the three stores the instalment detail reads from
 internal class InstalmentSources
     @Inject
     constructor(

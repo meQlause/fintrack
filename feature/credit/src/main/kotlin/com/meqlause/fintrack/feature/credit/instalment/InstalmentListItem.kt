@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.credit.R
 
-// FR-142, S-16: one plan card with its progress "k/n", what remains and the next statement that bills
 @Composable
 internal fun InstalmentListItem(
     instalmentRow: InstalmentRow,
@@ -50,7 +49,6 @@ internal fun InstalmentListItem(
     }
 }
 
-// FR-142: "2/6" and what is left of the principal
 @Composable
 private fun ProgressLine(instalmentRow: InstalmentRow) {
     val colors = FintrackTheme.colors
@@ -71,7 +69,6 @@ private fun ProgressLine(instalmentRow: InstalmentRow) {
     }
 }
 
-// FR-142: remaining principal, or the word "Lunas" once every portion is billed
 @Composable
 private fun remainingLabel(instalmentRow: InstalmentRow): String =
     if (instalmentRow.isFinished) {

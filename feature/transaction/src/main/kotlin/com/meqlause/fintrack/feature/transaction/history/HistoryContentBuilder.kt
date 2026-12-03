@@ -9,7 +9,6 @@ import java.time.LocalDate
 
 private typealias DatedTransaction = Pair<Transaction, LocalDate>
 
-// FR-036, FR-037: keeps the transactions of [period] that pass [filter] and groups them by day, newest first
 internal fun buildHistoryContent(
     transactions: List<Transaction>,
     query: HistoryQuery,
@@ -25,7 +24,6 @@ internal fun buildHistoryContent(
     )
 }
 
-// FR-036: income and expense sums; transfers and loans are counted in neither
 private fun List<DatedTransaction>.toTotals(): HistoryTotals =
     HistoryTotals(
         income = sumOfType(TransactionType.INCOME),
@@ -36,7 +34,6 @@ private fun List<DatedTransaction>.sumOfType(type: TransactionType): Money =
     filter { (transaction, _) -> transaction.movement.type == type }
         .fold(Money(0L)) { sum, (transaction, _) -> sum + transaction.movement.amount }
 
-// FR-036: days newest first; each day lists its rows newest first and carries the day's net
 private fun List<DatedTransaction>.toDayGroups(
     names: HistoryNames,
     clock: Clock,

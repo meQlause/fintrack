@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.Money
 import java.time.YearMonth
 
-// FR-142, S-16: previews of the instalment list with two active plans, light and dark
 private fun sampleState(): InstalmentListUiState.Success =
     InstalmentListUiState.Success(
         rows =

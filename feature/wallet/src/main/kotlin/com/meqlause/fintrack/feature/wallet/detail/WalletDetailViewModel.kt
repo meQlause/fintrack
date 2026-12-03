@@ -42,7 +42,6 @@ internal class WalletDetailViewModel
         val walletId: WalletId = WalletId(savedStateHandle.toRoute<WalletDetailDestination>().walletId)
         private val expanded = MutableStateFlow(false)
 
-        // S-19: Loading until the first lists arrive, then Missing or Success
         val state: StateFlow<WalletDetailUiState> =
             combine(
                 wallets.observeAll(),
@@ -54,7 +53,6 @@ internal class WalletDetailViewModel
                 buildState(all, balances, Ledger(rows, categoryList), open)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), WalletDetailUiState.Loading)
 
-        // FR-017: "Lihat semua (N)" expands the list in place; "Ringkas" collapses it again
         fun toggleExpanded() {
             expanded.update { !it }
         }
@@ -80,13 +78,11 @@ internal class WalletDetailViewModel
             )
         }
 
-        // S-19: the transactions and the categories the detail is built from
         private data class Ledger(
             val rows: List<Transaction>,
             val categoryList: List<Category>,
         )
 
-        // S-19: "BCA · 12:30" or, for a transfer, "BCA → BCA Card · 10:00"
         private fun Transaction.toRow(
             appearances: Map<CategoryId, Appearance>,
             names: Map<WalletId, String>,

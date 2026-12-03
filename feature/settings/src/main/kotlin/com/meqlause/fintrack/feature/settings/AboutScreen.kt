@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.designsystem.component.ScreenBackHeader
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-123, S-12: stateless Tentang screen with the version, privacy promise, storage notes and licences
 @Composable
 internal fun AboutScreen(
     version: String,
@@ -52,7 +51,6 @@ internal fun AboutScreen(
     }
 }
 
-// DOC-10, FR-123: the privacy promise followed by the "Kebijakan privasi" row that opens the policy in the browser
 @Composable
 internal fun AboutPrivacy(onOpenPrivacyPolicy: () -> Unit) {
     SettingsSection(title = stringResource(R.string.about_section_privacy)) {
@@ -70,7 +68,6 @@ internal fun AboutPrivacy(onOpenPrivacyPolicy: () -> Unit) {
     }
 }
 
-// FR-123: the app name and its installed version
 @Composable
 internal fun AboutHeader(version: String) {
     Column {
@@ -87,7 +84,6 @@ internal fun AboutHeader(version: String) {
     }
 }
 
-// FR-123: where the data lives and when it can leave the device
 @Composable
 internal fun AboutStorage() {
     val lines =
@@ -102,7 +98,6 @@ internal fun AboutStorage() {
     }
 }
 
-// FR-123: one paragraph of the Tentang screen
 @Composable
 internal fun AboutBody(text: String) {
     Text(

@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import kotlin.math.roundToLong
 
-// FR-040, DOC-08: the hero balance counts up from zero once when Beranda appears; the final value is exact
 @Composable
 internal fun CountUpMoney(
     money: Money,

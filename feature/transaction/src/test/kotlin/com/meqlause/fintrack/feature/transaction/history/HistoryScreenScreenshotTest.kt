@@ -14,7 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-036, FR-037, S-05: screenshot references of the Riwayat previews in light and dark themes
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp")
@@ -46,7 +45,6 @@ class HistoryScreenScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/HistoryStatistics_dark.png")
     }
 
-    // FR-036, NFR-010: font scale 2.0 variant rendered from its own preview
     @Test
     fun `given font scale 2 when rendered then the history screen matches the reference (NFR-010)`() {
         composeRule.setContent { WithFontScaleTwo { HistoryScreenFontScalePreview() } }

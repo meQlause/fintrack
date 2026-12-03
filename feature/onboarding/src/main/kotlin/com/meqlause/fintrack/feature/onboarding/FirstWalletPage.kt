@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-/** S-01, FR-002: page 2, the required first wallet: name, type and initial balance on the keypad. */
 @Composable
 internal fun FirstWalletPage(
     form: FirstWalletForm,
@@ -72,7 +71,6 @@ private fun NameField(
     }
 }
 
-// S-01: the name field uses the surface tint and no underline, like the other form fields of the app
 @Composable
 private fun nameFieldColors(): TextFieldColors {
     val colors = FintrackTheme.colors

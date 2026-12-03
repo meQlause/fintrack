@@ -31,7 +31,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08, S-03: the prototype's info drawer: a hero figure, grouped cards of icon rows and a dark action button
 @Composable
 internal fun HomeInfoDrawer(
     content: HomeInfoContent,
@@ -145,7 +144,6 @@ private fun HomeInfoRowLine(
     }
 }
 
-// S-03: the tinted icon at the start of an info row
 @Composable
 private fun InfoRowIcon(entry: HomeInfoRow) {
     TintedIconBox(
@@ -159,7 +157,6 @@ private fun InfoRowIcon(entry: HomeInfoRow) {
     )
 }
 
-// S-03: the label over the caption of an info row
 @Composable
 private fun InfoRowLabels(entry: HomeInfoRow) {
     val colors = FintrackTheme.colors

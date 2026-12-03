@@ -31,7 +31,6 @@ class BaselineProfileGenerator {
         }
 }
 
-// NFR-004: the app under test and the Riwayat tab label (tab_history, Indonesian copy)
 private const val TARGET_PACKAGE = "com.meqlause.fintrack"
 private const val HISTORY_TAB_LABEL = "Riwayat"
 private const val SCROLL_COUNT = 5

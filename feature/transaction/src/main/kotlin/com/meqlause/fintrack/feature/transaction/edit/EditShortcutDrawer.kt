@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.ui.shortcut.ShortcutTileMapping
 import com.meqlause.fintrack.core.ui.shortcut.ShortcutTileParams
 import com.meqlause.fintrack.core.ui.R as UiR
 
-// FR-039, S-04: the "⚡ Pintasan" drawer (3-column grid) and its "Atur pintasan" manage view
 @Composable
 internal fun EditShortcutDrawer(
     state: EditTransactionUiState,
@@ -48,6 +47,5 @@ internal fun EditShortcutDrawer(
     }
 }
 
-// FR-039: wallet names for the tiles, keyed by wallet id
 private fun EditTransactionUiState.walletNames(): Map<WalletId, String> =
     catalog.wallets.associate { it.walletId to it.profile.name }

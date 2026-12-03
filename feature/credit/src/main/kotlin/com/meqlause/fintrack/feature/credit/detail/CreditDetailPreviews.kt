@@ -18,10 +18,8 @@ import com.meqlause.fintrack.feature.credit.instalment.InstalmentRow
 import java.time.LocalDate
 import java.time.YearMonth
 
-// FR-131 to FR-138, S-14: previews of the credit wallet detail with a bill that is due, light and dark
 private val previewToday: LocalDate = LocalDate.parse("2026-11-22")
 
-// design/screens/credit.png: BCA Card of the prototype seed on 2026-11-22
 private fun previewState(payDraft: PayDraft? = null): CreditDetailUiState.Success {
     val terms = CreditTerms(Money(rupiah = 10_000_000L), statementDay = 15, dueDay = 1)
     val period =

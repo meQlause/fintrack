@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.model.Category
 import com.meqlause.fintrack.feature.category.CategoryCallbacks
 import com.meqlause.fintrack.feature.category.R
 
-// FR-021..023: one category row with its actions; an archived row says so
 @Composable
 internal fun CategoryListItem(
     category: Category,
@@ -41,7 +40,6 @@ internal fun CategoryListItem(
     }
 }
 
-// FR-021: the name, the archived note and the actions of one category
 @Composable
 private fun CategoryTexts(
     category: Category,
@@ -66,7 +64,6 @@ private fun CategoryTexts(
     }
 }
 
-// FR-021: the five text actions of one category, edit, move, archive or restore, and delete
 @Composable
 private fun ActionRow(
     category: Category,
@@ -84,7 +81,6 @@ private fun ActionRow(
     }
 }
 
-// FR-021: a text action; the touch target comes from the card row
 @Composable
 private fun ActionLabel(
     textRes: Int,

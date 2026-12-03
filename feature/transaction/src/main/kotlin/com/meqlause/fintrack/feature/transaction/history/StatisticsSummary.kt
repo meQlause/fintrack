@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 import java.time.YearMonth
 
-// FR-060, S-08: the donut of the category shares with Total, the amount and the change against last month inside
 @Composable
 internal fun StatisticsSummary(
     statistics: PeriodStatistics,
@@ -45,7 +44,6 @@ internal fun StatisticsSummary(
     }
 }
 
-// FR-062: the total against the previous month, e.g. "▲ 60% · Okt"; nothing when it had no money of this kind
 @Composable
 private fun StatisticsTotalChange(
     statistics: PeriodStatistics,

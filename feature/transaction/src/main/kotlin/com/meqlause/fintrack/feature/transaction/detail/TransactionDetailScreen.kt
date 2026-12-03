@@ -29,7 +29,6 @@ import com.meqlause.fintrack.core.ui.money.MoneyText
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.feature.transaction.edit.ShortcutChip
 
-// FR-034, FR-035, FR-038, S-06: stateless transaction detail as the prototype's bottom sheet
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TransactionDetailScreen(
@@ -37,7 +36,6 @@ internal fun TransactionDetailScreen(
     actions: TransactionDetailCallbacks,
     modifier: Modifier = Modifier,
 ) {
-    // DOC-08: this screen is its own modal window, so its sheets and drawers stay inside it
     CompositionLocalProvider(LocalSheetPortal provides null) {
         ModalBottomSheet(
             onDismissRequest = actions.onBack,
@@ -58,7 +56,6 @@ internal fun TransactionDetailScreen(
     }
 }
 
-// S-06: the facts once loaded, a note for an unknown id, and the undo bar while a delete is pending
 @Composable
 private fun DetailContent(
     state: TransactionDetailUiState,
@@ -86,7 +83,6 @@ private fun DetailContent(
     )
 }
 
-// FR-034, S-06: the amount and the facts of one transaction, with its three actions underneath
 @Composable
 private fun TransactionDetailBody(
     detail: TransactionDetail,
@@ -108,7 +104,6 @@ private fun TransactionDetailBody(
     }
 }
 
-// S-06: the category icon, the amount in its type colour and the title
 @Composable
 private fun DetailHero(detail: TransactionDetail) {
     IconCircle(
@@ -135,7 +130,6 @@ private fun DetailHero(detail: TransactionDetail) {
     )
 }
 
-// FR-034: the detail of a transaction id that no stored row carries (or that was just deleted)
 @Composable
 private fun MissingText() {
     Text(

@@ -26,7 +26,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.credit.R
 import com.meqlause.fintrack.feature.credit.instalment.InstalmentRow
 
-// FR-142, S-14: the active instalments of this card, each opening S-16; "Semua cicilan" opens the full list
 @Composable
 internal fun InstalmentSection(
     instalments: List<InstalmentRow>,
@@ -59,7 +58,6 @@ internal fun InstalmentSection(
     }
 }
 
-// S-14: plan title, "Rp500.000/bln" line with a 3 px progress bar, and the billed count with the principal left
 @Composable
 private fun InstalmentCard(
     item: InstalmentRow,
@@ -84,7 +82,6 @@ private fun InstalmentCard(
     }
 }
 
-// S-14: "3/12" over the principal that is still left
 @Composable
 private fun InstalmentProgress(item: InstalmentRow) {
     Column(horizontalAlignment = Alignment.End) {

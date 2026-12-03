@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import org.junit.Test
 import java.time.Instant
 
-// FR-152, FR-155: the form and the screen state answer what the user may do with the loan
 class LoanDetailStateTest {
     private val nowStamp = Instant.parse("2026-11-23T07:05:00Z")
 

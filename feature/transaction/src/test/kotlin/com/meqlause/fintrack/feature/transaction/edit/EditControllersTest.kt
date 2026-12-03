@@ -36,7 +36,6 @@ import org.junit.Test
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-039, FR-150, FR-158, BR-047, S-04: the loan and shortcut controllers of the add sheet
 @OptIn(ExperimentalCoroutinesApi::class)
 class EditControllersTest {
     private val clock = FakeClock(Instant.parse("2026-11-23T03:00:00Z"))
@@ -45,7 +44,6 @@ class EditControllersTest {
     private val loanController =
         EditLoanController(SaveLoanUseCase(loans, transactions, PassthroughAtomicRunner(), clock))
 
-    /** FR-150: the Pinjaman tab opens a blank loan and closes any drawer. */
     @Test
     fun `given a sheet when the Pinjaman tab is selected then a blank loan opens (FR-150)`() {
         val opened = loanController.reduce(EditTransactionUiState().showing(EditSheet.WALLET), LoanChange.TabSelected)
@@ -55,7 +53,6 @@ class EditControllersTest {
         assertThat(loanController.reduce(again, LoanChange.TabSelected).loan?.personName).isEqualTo("Budi")
     }
 
-    /** FR-151: direction and person change the loan; a long name is cut. */
     @Test
     fun `given a loan when direction and person change then the form follows (FR-151)`() {
         val start = loanController.reduce(EditTransactionUiState(), LoanChange.TabSelected)
@@ -67,7 +64,6 @@ class EditControllersTest {
         assertThat(blank.loan?.personName).isEqualTo("Sari")
     }
 
-    /** FR-158: a picked day is the due date and null clears it; the drawer closes. */
     @Test
     fun `given a loan when a day is picked then it is the due date (FR-158)`() {
         val start = loanController.reduce(EditTransactionUiState().showing(EditSheet.LOAN_DUE), LoanChange.TabSelected)
@@ -77,7 +73,6 @@ class EditControllersTest {
         assertThat(loanController.reduce(week, LoanChange.DuePicked(null)).loan?.dueDate).isNull()
     }
 
-    /** FR-150: a complete loan is stored; the rules reject a draft without a person. */
     @Test
     fun `given a loan draft when stored then a person is required (FR-150)`() =
         runTest {
@@ -116,7 +111,6 @@ class EditControllersTest {
             audit = Audit(Instant.EPOCH, Instant.EPOCH),
         )
 
-    /** FR-039: a shortcut fills the draft; deleting keeps it restorable for five seconds, then forgets it. */
     @Test
     fun `given a shortcut when picked deleted and restored then the sheet follows (FR-039)`() =
         runTest {
@@ -145,7 +139,6 @@ class EditControllersTest {
             assertThat(state.value.removedShortcut).isNull()
         }
 
-    /** BR-047: a draft not marked as a shortcut stores nothing; a marked one with a blank title is rejected. */
     @Test
     fun `given the keep checkbox when it is off or the title is blank then the shortcut rules apply (BR-047)`() =
         runTest {
@@ -162,7 +155,6 @@ class EditControllersTest {
             assertThat(state.value.shortcutErrors.isNotEmpty()).isTrue()
         }
 
-    /** FR-039: the checkbox and the typed Nama go through the shortcut controller; other events are not its own. */
     @Test
     fun `given the shortcut events when handled then the name and checkbox are kept (FR-039)`() =
         runTest {
@@ -178,7 +170,6 @@ class EditControllersTest {
             assertThat(state.value.shortcutName).isEqualTo("Kopi pagi")
         }
 
-    /** FR-140: destinations compare by their ids. */
     @Test
     fun `given edit destinations when compared then they follow their ids (FR-034)`() {
         val base = EditTransactionDestination(transactionId = 1L, quickEntryId = 2L)

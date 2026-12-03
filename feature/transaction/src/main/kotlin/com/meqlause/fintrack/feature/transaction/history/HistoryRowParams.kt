@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.ui.transaction.TransactionRowParams
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-036, DOC-08: a history line as the shared transaction row shows it; a row without a title is named by its type
 @Composable
 internal fun HistoryRowItem.toParams(): TransactionRowParams =
     TransactionRowParams(

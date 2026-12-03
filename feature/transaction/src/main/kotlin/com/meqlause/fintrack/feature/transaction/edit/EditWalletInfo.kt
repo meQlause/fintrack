@@ -11,7 +11,6 @@ import com.meqlause.fintrack.feature.transaction.R
 
 private val FALLBACK_APPEARANCE = Appearance(iconKey = "wallet", colorKey = "gray")
 
-// S-04, DOC-08: what a wallet row of the sheet shows, the name, the compact balance and the icon of the wallet
 internal data class EditWalletInfo(
     val name: String,
     val fundsText: String,
@@ -33,7 +32,6 @@ internal data class EditWalletInfo(
             )
         }
 
-        // the prototype groups wallets as Tunai, Debit, Kartu kredit and Paylater
         @StringRes
         private fun groupOf(wallet: Wallet): Int =
             when (wallet.kind.type) {

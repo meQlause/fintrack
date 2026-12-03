@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// FR-040: one wallet tile with icon, share of the total, name and compact balance; a tap opens the wallet (S-19)
 @Composable
 internal fun HomeWalletChip(
     wallet: HomeWallet,
@@ -55,7 +54,6 @@ internal fun HomeWalletChip(
     }
 }
 
-// FR-040: the wallet icon on the left and its share of the total on the right
 @Composable
 private fun WalletChipHeader(
     wallet: HomeWallet,
@@ -75,7 +73,6 @@ private fun WalletChipHeader(
                     shape = FintrackTheme.shapes.walletIcon,
                 ),
         )
-        // BR-043: credit, paylater and investment wallets are not part of Saldo, so they carry no share
         if (percent != null) {
             Text(
                 text = stringResource(R.string.home_percent, percent),
@@ -86,7 +83,6 @@ private fun WalletChipHeader(
     }
 }
 
-// FR-040: the compact balance, or the hidden mask when amounts are hidden
 @Composable
 private fun WalletChipBalance(
     wallet: HomeWallet,

@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.testing.time.FakeClock
 import org.junit.Test
 import java.time.Instant
 
-// FR-034, FR-038, S-06: a stored transaction resolved into the labels of the detail sheet
 class TransactionDetailMappingTest {
     private val clock = FakeClock(Instant.parse("2026-11-23T10:00:00Z"))
     private val walletNames = mapOf(WalletId(1L) to "BCA", WalletId(2L) to "Tunai")
@@ -45,7 +44,6 @@ class TransactionDetailMappingTest {
             Timing(Instant.parse("2026-11-23T03:00:00Z"), Audit(Instant.EPOCH, Instant.EPOCH)),
         )
 
-    /** FR-034: an expense shows its merchant, category, wallet and the time. */
     @Test
     fun `given an expense when resolved then its names and labels are filled (FR-034)`() {
         val detail =
@@ -64,7 +62,6 @@ class TransactionDetailMappingTest {
         assertThat(detail.amount).isEqualTo(Money(47_000L))
     }
 
-    /** FR-034: the title falls back to the category; transfers read "Dari → Ke"; loans are linked. */
     @Test
     fun `given other kinds when resolved then fallbacks and routes follow (FR-038)`() {
         val bare = storedRow(memo = Memo()).toDetail(walletNames, categoryNames, clock)

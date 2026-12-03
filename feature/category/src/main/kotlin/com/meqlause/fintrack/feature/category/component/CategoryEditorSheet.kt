@@ -19,7 +19,6 @@ import com.meqlause.fintrack.feature.category.CategoryCallbacks
 import com.meqlause.fintrack.feature.category.CategoryEditor
 import com.meqlause.fintrack.feature.category.R
 
-// FR-021, S-10: the edit form: name, icon row and colour row; the kind is not editable (BR-006)
 @Composable
 internal fun CategoryEditorSheet(
     draft: CategoryEditor,
@@ -43,7 +42,6 @@ internal fun CategoryEditorSheet(
     }
 }
 
-// FR-021: the name field and the icon and colour choices of the draft
 @Composable
 private fun CategoryEditorFields(
     draft: CategoryEditor,
@@ -73,6 +71,5 @@ private fun CategoryEditorFields(
     }
 }
 
-// FR-021: the heading says whether the draft creates a new category or edits a stored one
 private fun titleRes(draft: CategoryEditor): Int =
     if (draft.categoryId == null) R.string.category_editor_new else R.string.category_editor_edit

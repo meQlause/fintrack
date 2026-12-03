@@ -56,14 +56,12 @@ import com.meqlause.fintrack.feature.wallet.navigation.WalletDetailDestination
 import com.meqlause.fintrack.feature.wallet.navigation.WalletDetailNavigation
 import com.meqlause.fintrack.feature.wallet.navigation.WalletNavigation
 
-// DOC-03: app owns the NavHost; onboarding (FR-001) starts when it is needed, otherwise Beranda is the start
 @Composable
 internal fun FintrackNavHost(
     navController: NavHostController,
     onboardingNeeded: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // DOC-08: a quick fade instead of Navigation's 700 ms default, so tabs and sheets do not linger or overlap
     val quick = FintrackTheme.motion.quick
     val fade = tween<Float>(durationMillis = quick.durationMillis, easing = quick.easing)
     NavHost(
@@ -77,7 +75,6 @@ internal fun FintrackNavHost(
     }
 }
 
-// DOC-03: the routes of the app; onboarding leads to Beranda and its PIN offer opens the PIN setup
 private fun NavGraphBuilder.fintrackGraph(navController: NavHostController) {
     startGraph(navController)
     walletGraph(navController)
@@ -100,10 +97,8 @@ private fun NavGraphBuilder.onboardingGraph(navController: NavHostController) {
                 popUpTo<OnboardingDestination> { inclusive = true }
             }
         },
-        // FR-003: the optional PIN offer opens the PIN setup; leaving it returns to the security page
         onSetupPin = { navController.navigate(PinSetupDestination(PinSetupMode.SET)) },
     )
-    // FR-100, FR-103, S-02: PIN set, change and remove screen; leaving it returns to the screen it came from
     PinSetupNavigation.register(
         builder = this,
         onDone = { navController.popBackStack() },
@@ -111,7 +106,6 @@ private fun NavGraphBuilder.onboardingGraph(navController: NavHostController) {
     )
 }
 
-// DOC-09, FR-040..043: Beranda (S-03); Catat cepat opens the shortcut form, a row opens its S-06 detail
 private fun NavGraphBuilder.homeGraph(navController: NavHostController) {
     HomeNavigation.register(
         builder = this,
@@ -137,27 +131,22 @@ private fun NavGraphBuilder.homeGraph(navController: NavHostController) {
 }
 
 private fun NavGraphBuilder.transactionGraph(navController: NavHostController) {
-    // DOC-09, FR-036: Riwayat (S-05); a tapped row opens the S-06 detail for that transaction
     HistoryNavigation.register(
         builder = this,
         onOpenTransaction = { id -> navController.navigate(TransactionDetailDestination(transactionId = id)) },
         onAdd = { navController.navigate(EditTransactionDestination()) },
     )
-    // FR-034, S-06: the detail leaves on delete or duplicate; Ubah opens the S-04 sheet above it
     TransactionDetailNavigation.register(
         builder = this,
         onBack = { navController.popBackStack() },
         onEdit = { id -> navController.navigate(EditTransactionDestination(transactionId = id)) },
         onShortcuts = { navController.navigate(EditTransactionDestination()) },
     )
-    // DOC-09, S-04: the add or edit sheet returns to the screen it was opened from
     EditTransactionNavigation.register(builder = this, onDismiss = { navController.popBackStack() })
-    // FR-039: the "Pintasan baru" form saves a shortcut and returns to the screen it was opened from
     ShortcutFormNavigation.register(builder = this, onDismiss = { navController.popBackStack() })
 }
 
 private fun NavGraphBuilder.walletGraph(navController: NavHostController) {
-    // DOC-09, FR-173: Investasi tab (S-08); an account opens S-20, which leaves to the add sheet for transfers
     InvestmentNavigation.register(
         builder = this,
         onOpenAccount = { navController.navigate(InvestmentDetailDestination(it.value)) },
@@ -176,10 +165,8 @@ private fun NavGraphBuilder.walletGraph(navController: NavHostController) {
                 navController.navigate(WalletDetailDestination(id.value))
             }
         },
-        // FR-150, S-09: the Pinjaman row opens the loan list S-17
         onOpenLoans = { navController.navigate(LoanListDestination) },
     )
-    // FR-017, S-19: Pakai and Transfer open the add sheet (S-04); preselecting the wallet/type is a later step
     WalletDetailNavigation.register(
         builder = this,
         onBack = { navController.popBackStack() },
@@ -189,14 +176,12 @@ private fun NavGraphBuilder.walletGraph(navController: NavHostController) {
 }
 
 private fun NavGraphBuilder.creditAndLoanGraph(navController: NavHostController) {
-    // FR-131, S-14: a card or paylater wallet opens its credit detail; Bayar tagihan is the S-15 sheet inside it
     CreditNavigation.register(
         builder = this,
         onBack = { navController.popBackStack() },
         onOpenInstalment = { planId -> navController.navigate(InstalmentDetailDestination(planId)) },
         onOpenInstalments = { navController.navigate(InstalmentListDestination) },
     )
-    // FR-150 to FR-158, S-17: the Pinjaman list and the loan detail with repayments and write-off
     LoanNavigation.register(
         builder = this,
         onBack = { navController.popBackStack() },
@@ -205,7 +190,6 @@ private fun NavGraphBuilder.creditAndLoanGraph(navController: NavHostController)
 }
 
 private fun NavGraphBuilder.settingsGraph(navController: NavHostController) {
-    // DOC-09, S-12: Pengaturan is opened from the Beranda header; its Kategori row leads to S-10 (FR-020)
     SettingsNavigation.register(
         builder = this,
         links =
@@ -214,12 +198,9 @@ private fun NavGraphBuilder.settingsGraph(navController: NavHostController) {
                 onOpenCategories = { navController.navigate(CategoryDestination) },
                 onOpenBudgets = { navController.navigate(BudgetDestination) },
                 onOpenMonitoredApps = { navController.navigate(MonitoredAppsDestination) },
-                // FR-123, S-12: the Tentang row opens the About and privacy screen
                 onOpenAbout = { navController.navigate(AboutDestination) },
-                // DOC-07, S-12: the Bantuan optimasi baterai row opens the OEM help page
                 onOpenBatteryHelp = { navController.navigate(BatteryHelpDestination) },
             ),
-        // FR-100, S-12: Keamanan rows open the PIN setup in the mode they need
         pins =
             SettingsSecurityCallbacks(
                 onOpenPinSetup = { navController.navigate(PinSetupDestination(PinSetupMode.SET)) },
@@ -227,21 +208,15 @@ private fun NavGraphBuilder.settingsGraph(navController: NavHostController) {
                 onOpenPinRemove = { navController.navigate(PinSetupDestination(PinSetupMode.REMOVE)) },
             ),
     )
-    // FR-070 to FR-074, S-11: Anggaran is opened from the Data group of Pengaturan
     BudgetNavigation.register(builder = this, onBack = { navController.popBackStack() })
 }
 
 private fun NavGraphBuilder.utilityGraph(navController: NavHostController) {
-    // FR-081, FR-082, FR-090: Aplikasi dipantau (S-13) is opened from the Deteksi otomatis group of Pengaturan
     MonitoredAppsNavigation.register(builder = this, onBack = { navController.popBackStack() })
-    // FR-123, S-12: Tentang is opened from the Tentang group of Pengaturan
     AboutNavigation.register(builder = this, onBack = { navController.popBackStack() })
-    // DOC-07, S-12: the battery-optimisation help page is opened from the Deteksi otomatis group of Pengaturan
     BatteryHelpNavigation.register(builder = this, onBack = { navController.popBackStack() })
     CategoryNavigation.register(builder = this, onBack = { navController.popBackStack() })
-    // FR-084 to FR-091, S-07: Kotak Masuk is opened from the bell in the Beranda header
     InboxNavigation.register(builder = this, onBack = { navController.popBackStack() })
 }
 
-// BR-031: card and paylater wallets are the credit wallets and open S-14 instead of S-19
 private fun WalletType.isCredit(): Boolean = this == WalletType.CREDIT_CARD || this == WalletType.PAYLATER

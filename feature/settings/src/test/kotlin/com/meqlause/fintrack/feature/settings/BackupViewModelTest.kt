@@ -31,7 +31,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-110..FR-113, S-12: BackupViewModel against an in-memory backup repository
 @OptIn(ExperimentalCoroutinesApi::class)
 class BackupViewModelTest {
     @get:Rule
@@ -101,7 +100,6 @@ class BackupViewModelTest {
         return model
     }
 
-    /** FR-110: the password dialog, then the picked file, writes the backup and reports it saved. */
     @Test
     fun `given an export when password and file are given then the backup is saved (FR-110)`() =
         runTest {
@@ -119,7 +117,6 @@ class BackupViewModelTest {
             assertThat(model.state.value.outcome).isNull()
         }
 
-    /** FR-110: a cancelled picker or a missing password writes nothing; a failure is reported. */
     @Test
     fun `given an export when the picker is cancelled or the write fails then nothing is saved (FR-110)`() =
         runTest {
@@ -136,7 +133,6 @@ class BackupViewModelTest {
             assertThat(model.state.value.outcome).isEqualTo(BackupOutcome.Failed(BackupFailure.WRITE_FAILED))
         }
 
-    /** FR-111: a picked file asks for its password, shows the summary and restores on confirm. */
     @Test
     fun `given a picked backup when the password is right and confirmed then it is restored (FR-111)`() =
         runTest {
@@ -158,7 +154,6 @@ class BackupViewModelTest {
             assertThat(model.state.value.outcome).isEqualTo(BackupOutcome.Restored)
         }
 
-    /** FR-111: a wrong password or a bad file is reported and nothing is restored. */
     @Test
     fun `given a picked backup when it cannot be read then the failure is shown (FR-111)`() =
         runTest {
@@ -172,7 +167,6 @@ class BackupViewModelTest {
             assertThat(restores).isEqualTo(emptyList())
         }
 
-    /** FR-113: the range dialog opens on the budget period; the picked range is written to the file. */
     @Test
     fun `given the csv export when a range and a file are given then the csv is written (FR-113)`() =
         runTest {
@@ -193,7 +187,6 @@ class BackupViewModelTest {
             assertThat(csvRanges.size).isEqualTo(1)
         }
 
-    /** FR-112: the reminder choice is stored at once; dismissing a dialog changes nothing. */
     @Test
     fun `given the reminder pick when a length is chosen then it is stored (FR-112)`() =
         runTest {

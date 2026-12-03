@@ -31,7 +31,6 @@ internal class LoanListViewModel
                 buildState(entries, selected)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LoanListUiState())
 
-        // S-17: the Piutang or Hutang segment; the list follows the choice at once
         fun pickDirection(selected: LoanDirection) {
             direction.value = selected
         }

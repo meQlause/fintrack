@@ -1,6 +1,5 @@
 package com.meqlause.fintrack.feature.transaction.edit
 
-// FR-030, FR-140: the digits typed on the keypad go to whichever field is focused, the amount or an instalment field
 internal fun EditTransactionUiState.withEditedField(transform: (String) -> String): EditTransactionUiState {
     val edited =
         when (keypadField) {

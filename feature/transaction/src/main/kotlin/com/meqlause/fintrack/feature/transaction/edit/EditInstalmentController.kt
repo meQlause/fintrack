@@ -6,14 +6,12 @@ import com.meqlause.fintrack.core.domain.usecase.SaveInstalmentPurchaseUseCase
 import com.meqlause.fintrack.core.domain.usecase.SaveTransactionUseCase
 import javax.inject.Inject
 
-// FR-140, BR-038: stores the sheet as a plain transaction, or as a purchase with its instalment plan when Cicilan is on
 internal class EditInstalmentController
     @Inject
     constructor(
         private val saveTransaction: SaveTransactionUseCase,
         private val saveInstalment: SaveInstalmentPurchaseUseCase,
     ) {
-        /** FR-140: the plan is stored atomically with its purchase; a plain expense never creates a plan. */
         suspend fun store(state: EditTransactionUiState): SaveTransactionResult {
             val draft = state.toDraft()
             val tenor = state.instalment.tenor
@@ -24,7 +22,6 @@ internal class EditInstalmentController
             }
         }
 
-        // FR-140: the switch on the instalment block; turning it off keeps the typed tenor for next time
         fun toggled(
             state: EditTransactionUiState,
             enabled: Boolean,
@@ -33,7 +30,6 @@ internal class EditInstalmentController
                 .withExtras { copy(instalment = instalment.copy(enabled = enabled)) }
                 .withStatus { copy(errors = emptySet()) }
 
-        // FR-140: a months value fills the tenor; "Lainnya" clears it and focuses the keypad to type 2..36
         fun tenorPicked(
             state: EditTransactionUiState,
             months: Int?,

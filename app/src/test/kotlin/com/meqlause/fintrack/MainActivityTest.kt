@@ -31,7 +31,6 @@ class MainActivityTest {
         hiltRule.inject()
     }
 
-    // DOC-09: the app opens on Beranda; tapping each bottom-bar tab shows that tab's header title
     @Test
     fun `given app launched when each tab is tapped then its title is shown (DOC-09)`() {
         composeRule.onNodeWithText("Fintrack").assertIsDisplayed()

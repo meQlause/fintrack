@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.domain.investment.InvestmentValuation
 import com.meqlause.fintrack.feature.investment.InvestmentLabels
 
-// FR-173: the gain line, in the income colour when it is not a loss and the expense colour when it is
 @Composable
 internal fun GainText(
     valuation: InvestmentValuation,

@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.HistoryView
 
-// FR-036, FR-037, S-05: stateless Riwayat screen; every change goes out as a HistoryEvent
 @Composable
 internal fun HistoryScreen(
     state: HistoryUiState,
@@ -46,7 +45,6 @@ internal fun HistoryScreen(
     HistorySheetHost(state = state, onEvent = onEvent)
 }
 
-// S-05: the title row with the calendar and search buttons, and the search field while it is open
 @Composable
 private fun HistoryTop(
     state: HistoryUiState,
@@ -67,7 +65,6 @@ private fun HistoryTop(
     }
 }
 
-// S-05, S-08: the list of the month, or its statistics when the statistics view is picked
 @Composable
 private fun ColumnScope.HistoryBody(
     state: HistoryUiState,

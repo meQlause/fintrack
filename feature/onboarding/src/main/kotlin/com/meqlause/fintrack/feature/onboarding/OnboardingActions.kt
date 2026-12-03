@@ -10,7 +10,6 @@ import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.FintrackButton
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-/** S-01, FR-001..FR-004: the primary button and the secondary action of the current page. */
 @Composable
 internal fun OnboardingActions(
     state: OnboardingUiState,
@@ -47,7 +46,6 @@ private fun NextButton(onClick: () -> Unit) {
     FintrackButton(text = stringResource(R.string.onboarding_next), onClick = onClick)
 }
 
-// FR-003: "Aktifkan" opens the system settings; once access is granted the page only continues
 @Composable
 private fun NotificationButtons(
     isGranted: Boolean,
@@ -67,7 +65,6 @@ private fun NotificationButtons(
     )
 }
 
-// FR-003: "Mulai" completes onboarding without a PIN; the PIN offer is optional
 @Composable
 private fun SecurityButtons(
     isSaving: Boolean,

@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 
 private const val UNCATEGORIZED_COLOR_KEY = "gray"
 
-// S-08: a category's slice, bar and dot take the category's own colour; uncategorised spending is gray
 @Composable
 @ReadOnlyComposable
 internal fun statisticsColorOf(

@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.model.CategoryProfile
 import com.meqlause.fintrack.core.model.CategoryState
 import java.time.Instant
 
-// S-10: previews of every state, light and dark
 private val previewAudit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
 
 private const val ARCHIVED_ID = 2L

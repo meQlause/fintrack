@@ -24,7 +24,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-170, FR-173, S-08: InvestmentViewModel against the in-memory fakes
 @OptIn(ExperimentalCoroutinesApi::class)
 class InvestmentViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -51,7 +50,6 @@ class InvestmentViewModelTest {
         )
     }
 
-    // FR-173: with no investment wallet stored, the portfolio has no accounts and no sheet is open
     @Test
     fun givenNoInvestmentsWhenScreenOpensThenPortfolioHasNoAccounts() =
         runTest {
@@ -66,7 +64,6 @@ class InvestmentViewModelTest {
             assertThat(viewModel.state.value.draft).isNull()
         }
 
-    // FR-170: "Tambah investasi" opens an empty sheet, and typed digits build the amount
     @Test
     fun givenCreateSheetWhenDigitsTypedThenAmountIsBuilt() =
         runTest {

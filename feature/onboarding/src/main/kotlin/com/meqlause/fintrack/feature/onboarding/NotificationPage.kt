@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-/** S-01, FR-003: page 3, notification detection and the access state reported on return from settings. */
 @Composable
 internal fun NotificationPage(
     isGranted: Boolean,

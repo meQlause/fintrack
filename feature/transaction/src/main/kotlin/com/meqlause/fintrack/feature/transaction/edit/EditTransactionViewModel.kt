@@ -39,7 +39,6 @@ internal class EditTransactionViewModel
             EditShortcutController(shortcutDeps.quickEntries, shortcutDeps.saveQuickEntry, mutableState, viewModelScope)
         private val categories = EditCategoryController(createCategory, mutableState, viewModelScope)
 
-        // S-04: the form, the catalogs and the open drawer, emitted again after every change
         val state: StateFlow<EditTransactionUiState> = mutableState.asStateFlow()
 
         init {
@@ -58,7 +57,6 @@ internal class EditTransactionViewModel
             }
         }
 
-        // FR-033, FR-034: a new sheet starts from the last used type and wallet; an existing transaction is loaded
         fun open(
             transactionId: Long?,
             quickEntryId: Long? = null,
@@ -82,7 +80,6 @@ internal class EditTransactionViewModel
             handleExtras(event)
         }
 
-        // FR-030: the keypad types into, or erases from, the field that has the focus
         private fun handleKeypad(event: EditTransactionEvent): Boolean =
             when (event) {
                 is EditTransactionEvent.DigitTyped -> {
@@ -105,7 +102,6 @@ internal class EditTransactionViewModel
                 }
             }
 
-        // FR-030..FR-032: the type, the drawers, the wallets, the category and the note of the draft
         private fun handleForm(event: EditTransactionEvent): Boolean {
             when (event) {
                 is EditTransactionEvent.TypeSelected -> {
@@ -143,7 +139,6 @@ internal class EditTransactionViewModel
             return true
         }
 
-        // FR-140, FR-158: the instalment and Pinjaman parts, and the save
         private fun handleExtras(event: EditTransactionEvent) {
             when (event) {
                 is EditTransactionEvent.InstalmentToggled -> {
@@ -178,7 +173,6 @@ internal class EditTransactionViewModel
                 .first()
                 .firstOrNull { it.transactionId.value == transactionId }
 
-        // FR-033: the last used wallet is preselected when it still exists, otherwise the first active one
         private suspend fun newForm(): TransactionForm {
             val lastUsed: LastUsed =
                 sources.settings

@@ -35,7 +35,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
 
-// FR-084, FR-087, S-07: the ViewModel lists pending items and resolves them through the use cases
 @OptIn(ExperimentalCoroutinesApi::class)
 class InboxViewModelTest {
     @get:Rule

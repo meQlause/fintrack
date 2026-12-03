@@ -1,4 +1,3 @@
-// DOC-03: feature:wallet, S-09 Dompet (FR-010..016); depends on model, domain, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

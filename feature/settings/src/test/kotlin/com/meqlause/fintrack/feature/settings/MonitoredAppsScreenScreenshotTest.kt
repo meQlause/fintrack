@@ -13,7 +13,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.TimeZone
 
-// FR-081, FR-082, FR-090, S-13: screenshot references of the Aplikasi dipantau previews in light and dark themes
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp")
@@ -23,7 +22,6 @@ class MonitoredAppsScreenScreenshotTest {
 
     private val originalZone = TimeZone.getDefault()
 
-    // FR-090: the last-received time follows the device zone, so the reference is pinned to WIB on every machine
     @Before
     fun pinTimeZone() {
         TimeZone.setDefault(TimeZone.getTimeZone(REFERENCE_ZONE))

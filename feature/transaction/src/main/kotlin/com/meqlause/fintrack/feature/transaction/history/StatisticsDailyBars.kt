@@ -30,7 +30,6 @@ private const val TICK_COUNT = 4
 private const val BAR_RADIUS_RATIO = 0.75f
 private val TICK_DAYS = List(TICK_COUNT) { 1 + it * TICK_STEP }
 
-// FR-061, S-08, DOC-08: the Harian card, one rounded bar per day scaled to the busiest day, with the daily average
 @Composable
 internal fun StatisticsDailyBars(
     statistics: PeriodStatistics,
@@ -46,7 +45,6 @@ internal fun StatisticsDailyBars(
     }
 }
 
-// FR-061: the card title and the average per day
 @Composable
 private fun DailyHeader(
     statistics: PeriodStatistics,
@@ -75,7 +73,6 @@ private fun DailyHeader(
     }
 }
 
-// FR-061: one bar per day; today is drawn in the primary colour, later days fainter, the others faint
 @Composable
 private fun DailyCanvas(
     statistics: PeriodStatistics,
@@ -102,7 +99,6 @@ private fun DailyCanvas(
     }
 }
 
-// DOC-08: the day numbers 1, 8, 15, 22 and the last day under the bars
 @Composable
 private fun DayTicks(lastDay: Int) {
     Row(
@@ -139,14 +135,12 @@ private fun DrawScope.drawDailyBars(
     }
 }
 
-// DOC-08: the colour of today's bar, of the bars before it and of the bars after it
 private data class BarColors(
     val filled: Color,
     val idle: Color,
     val future: Color,
 )
 
-// FR-061: the bar of today is filled; without a today every bar is idle, as in the prototype
 private data class DayMarks(
     val todayIndex: Int?,
     val colors: BarColors,

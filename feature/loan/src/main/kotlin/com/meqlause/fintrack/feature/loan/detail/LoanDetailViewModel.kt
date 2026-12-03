@@ -60,7 +60,6 @@ internal class LoanDetailViewModel
             }
         }
 
-        // the keypad, the wallet pick and the due date sheet change what the sheets show
         private fun onFormEvent(event: LoanDetailEvent) {
             when (event) {
                 LoanDetailEvent.OpenDueDate -> {
@@ -91,7 +90,6 @@ internal class LoanDetailViewModel
             }
         }
 
-        // FR-152: the wallet the loan was opened from is preselected; the keypad starts empty
         private fun openRepayment() {
             val opening =
                 state.value.entry
@@ -107,7 +105,6 @@ internal class LoanDetailViewModel
             }
         }
 
-        // FR-152: a recorded repayment closes the sheet; a rejected one keeps it open with the reasons
         private fun saveRepayment() {
             viewModelScope.launch {
                 val form = session.value.repayment
@@ -127,7 +124,6 @@ internal class LoanDetailViewModel
             }
         }
 
-        // FR-158: the picked calendar day replaces the old one; "Tidak ada" clears the due date
         private fun pickDue(dueOn: LocalDate?) {
             viewModelScope.launch {
                 commands.changeDueDate(loanId, dueOn)
@@ -135,7 +131,6 @@ internal class LoanDetailViewModel
             }
         }
 
-        // FR-155, BR-046: the confirmed write-off or delete; deleting leaves the screen
         private fun confirmDialog() {
             val dialog = session.value.overlay.dialog ?: return
             viewModelScope.launch {

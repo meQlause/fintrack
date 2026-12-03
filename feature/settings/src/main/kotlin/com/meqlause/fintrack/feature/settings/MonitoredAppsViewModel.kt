@@ -35,7 +35,6 @@ internal class MonitoredAppsViewModel
         private val granted = MutableStateFlow(access.isGranted())
         private val picking = MutableStateFlow<String?>(null)
 
-        // S-13: stored apps merged onto the supported list, with counters and the open wallet drawer
         val state: StateFlow<MonitoredAppsUiState> =
             combine(monitoredApps.observeAll(), wallets.observeAll(), granted, counters.counts, picking) {
                 stored,
@@ -54,12 +53,10 @@ internal class MonitoredAppsViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), MonitoredAppsUiState())
 
-        // FR-090: re-read when the screen comes back to the foreground, after the user changed system settings
         fun refreshAccess() {
             granted.value = access.isGranted()
         }
 
-        // FR-081: enabling an app stores it when it was not stored yet
         fun setEnabled(
             packageName: String,
             enabled: Boolean,
@@ -67,7 +64,6 @@ internal class MonitoredAppsViewModel
             updateApp(packageName) { it.copy(isEnabled = enabled) }
         }
 
-        // FR-082: the wallet drawer for one app is open
         fun openPicker(packageName: String) {
             picking.value = packageName
         }
@@ -76,7 +72,6 @@ internal class MonitoredAppsViewModel
             picking.value = null
         }
 
-        // FR-082: the chosen wallet becomes the app's default and the drawer closes
         fun pickWallet(option: PickerOption) {
             val packageName = picking.value ?: return
             picking.value = null

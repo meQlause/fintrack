@@ -14,7 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-120, FR-121, S-12: screenshot references of the Pengaturan previews in light and dark themes
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h1200dp")
@@ -34,7 +33,6 @@ class SettingsScreenScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/SettingsScreen_dark.png")
     }
 
-    // NFR-010: font scale 2.0 variant
     @Test
     fun `given font scale 2 when rendered then the settings screen matches the reference (NFR-010)`() {
         composeRule.setContent { WithFontScaleTwo { SettingsFontScalePreview() } }

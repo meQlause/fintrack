@@ -5,7 +5,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import java.time.YearMonth
 
-// S-05: light and dark previews of the period picker with its month tiles and its day grid
 @Preview(name = "Period picker light", showBackground = true)
 @Composable
 internal fun HistoryPickerLightPreview() {
@@ -20,7 +19,6 @@ internal fun HistoryPickerDarkPreview() {
 
 private const val SAMPLE_TODAY = 22
 
-// S-05, DOC-08: November 2026 picked on the 22nd, Oct and Nov with data, December still ahead
 private fun samplePickerState(): HistoryUiState {
     val november = YearMonth.parse("2026-11")
     val busyDays = 1..SAMPLE_TODAY

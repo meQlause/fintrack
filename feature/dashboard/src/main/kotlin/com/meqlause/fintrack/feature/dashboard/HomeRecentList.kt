@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.designsystem.component.EmptyIllustrated
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.transaction.TransactionRowGroup
 
-// FR-043, S-03: the five most recent transactions; a row opens its transaction and "Lihat semua" opens Riwayat
 @Composable
 internal fun HomeRecentList(
     state: HomeUiState.Success,
@@ -43,7 +42,6 @@ internal fun HomeRecentList(
     }
 }
 
-// FR-043: the "Transaksi terakhir" caption and the "Lihat semua" link that opens Riwayat
 @Composable
 private fun RecentHeader(onOpenHistory: () -> Unit) {
     Row(

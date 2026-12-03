@@ -31,7 +31,6 @@ import com.meqlause.fintrack.core.designsystem.theme.LargeText
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-091, S-07: a debit and a credit that look like one transfer, with Catat sebagai Transfer or Catat terpisah
 @Composable
 internal fun InboxPairCard(
     pair: InboxPairUi,
@@ -54,7 +53,6 @@ internal fun InboxPairCard(
     }
 }
 
-// FR-091: the two wallet chips, then the split text and the confirm button of the pair
 @Composable
 private fun PairActions(
     pair: InboxPairUi,
@@ -76,7 +74,6 @@ private fun PairActions(
     }
 }
 
-// NFR-010: at large font sizes the chips wrap and the split and confirm buttons get a line of their own
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StackedPairActions(
@@ -97,7 +94,6 @@ private fun StackedPairActions(
     }
 }
 
-// FR-091: the source and the target wallet chips
 @Composable
 private fun PairPills(
     pair: InboxPairUi,

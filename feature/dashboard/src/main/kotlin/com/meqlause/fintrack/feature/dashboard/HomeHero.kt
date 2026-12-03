@@ -29,7 +29,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-040, S-03: the hero block as the mockup draws it, flat on the page: Saldo, balance, summary pill, bar, tiles
 @Composable
 internal fun HomeHero(
     state: HomeUiState.Success,
@@ -47,7 +46,6 @@ internal fun HomeHero(
     }
 }
 
-// FR-040: the Saldo label, the balance, the summary pill and the wallet share bar, inset by the gutter
 @Composable
 private fun HeroSaldo(
     state: HomeUiState.Success,
@@ -75,7 +73,6 @@ private fun HeroSaldo(
     }
 }
 
-// FR-040: the Saldo label and the eye button that hides or shows every amount on Beranda
 @Composable
 private fun HomeHeroLabel(
     hidden: Boolean,
@@ -109,7 +106,6 @@ private fun HomeHeroLabel(
     }
 }
 
-// FR-041: the period net as a pill; tapping it opens the Ringkasan drawer
 @Composable
 private fun HomeNetPill(
     netAmount: Money,
@@ -145,7 +141,6 @@ private fun HomeNetPill(
     }
 }
 
-// DOC-08: the net amount is coloured by its sign and the words "bulan ini" follow in the muted pill colour
 @Composable
 private fun netLabel(
     netAmount: Money,

@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-031, FR-032, S-04: the route of the transaction: category and wallet cards, or both sides of a transfer
 @Composable
 internal fun EditTransactionRoutingRows(
     state: EditTransactionUiState,
@@ -44,7 +43,6 @@ internal fun EditTransactionRoutingRows(
     }
 }
 
-// S-04: "Bayar pakai · Debit" over the wallet name, its balance and a chevron; opens the wallet drawer
 @Composable
 private fun EditWalletCard(
     state: EditTransactionUiState,

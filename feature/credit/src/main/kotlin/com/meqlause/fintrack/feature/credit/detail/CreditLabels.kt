@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.StatementStatus
 import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.feature.credit.R
 
-// FR-131, FR-139: Indonesian labels of the credit wallet types and of the statement status (BR-034)
 internal object CreditLabels {
     @StringRes
     fun type(type: WalletType): Int =

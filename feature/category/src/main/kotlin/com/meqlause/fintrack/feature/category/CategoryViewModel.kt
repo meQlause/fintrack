@@ -28,7 +28,6 @@ internal class CategoryViewModel
         private val editor = MutableStateFlow<CategoryEditor?>(null)
         private val archiveOffer = MutableStateFlow<Category?>(null)
 
-        // S-10: Loading until the first list arrives, then Empty or Success for the selected tab
         val state: StateFlow<CategoryUiState> =
             combine(categories.observeAll(), selectedTab, editor, archiveOffer) { all, kind, draft, offer ->
                 val ofKind = all.filter { it.profile.kind == kind }
@@ -39,18 +38,15 @@ internal class CategoryViewModel
                 }
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CategoryUiState.Loading)
 
-        // S-10: switching the tab closes any open editor
         fun selectKind(kind: CategoryKind) {
             selectedTab.value = kind
             editor.value = null
         }
 
-        // FR-021: opens the editor for a new category of the selected kind
         fun startCreate() {
             editor.value = CategoryEditor.forNew(selectedTab.value)
         }
 
-        // FR-021: opens the editor for an existing category
         fun startEdit(category: Category) {
             editor.value = CategoryEditor.draftOf(category)
         }
@@ -65,7 +61,6 @@ internal class CategoryViewModel
             editor.value = null
         }
 
-        // FR-021: saves a new or edited category; a blank name keeps the editor open
         fun saveEditor() {
             val draft = editor.value ?: return
             if (draft.name.isBlank()) return
@@ -83,7 +78,6 @@ internal class CategoryViewModel
             }
         }
 
-        // FR-021: archives or restores a category; archived ones stay valid for history (BR-007)
         fun setArchived(
             category: Category,
             archived: Boolean,
@@ -93,7 +87,6 @@ internal class CategoryViewModel
             }
         }
 
-        // FR-022, BR-008: deletes an unused category; a used one is offered for archive instead
         fun requestDelete(category: Category) {
             viewModelScope.launch {
                 if (categories.isInUse(category.categoryId)) {
@@ -114,7 +107,6 @@ internal class CategoryViewModel
             archiveOffer.value = null
         }
 
-        // FR-023: moves a category one place up or down within its own kind by swapping sort orders
         fun move(
             category: Category,
             upward: Boolean,

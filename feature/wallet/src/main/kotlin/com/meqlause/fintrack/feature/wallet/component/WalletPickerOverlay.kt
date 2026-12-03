@@ -17,7 +17,6 @@ import com.meqlause.fintrack.feature.wallet.WalletEditor
 import com.meqlause.fintrack.feature.wallet.WalletLabels
 import com.meqlause.fintrack.feature.wallet.WalletPicker
 
-// S-18, FR-139, FR-170: the drawer the editor has open; type and investment kind are options, days are a grid
 @Composable
 internal fun WalletPickerOverlay(
     picker: WalletPicker,
@@ -51,7 +50,6 @@ internal fun WalletPickerOverlay(
     }
 }
 
-// FR-010: the wallet type as a single-choice list
 @Composable
 private fun TypeDrawer(
     draft: WalletEditor,
@@ -69,7 +67,6 @@ private fun TypeDrawer(
     )
 }
 
-// FR-010: a wallet type with its tinted icon and its grey description
 @Composable
 private fun typeOption(type: WalletType): PickerOption {
     val appearance = WalletAppearance.forType(type)
@@ -81,7 +78,6 @@ private fun typeOption(type: WalletType): PickerOption {
     )
 }
 
-// FR-170: the investment kind as a single-choice list
 @Composable
 private fun InvestKindDrawer(
     draft: WalletEditor,

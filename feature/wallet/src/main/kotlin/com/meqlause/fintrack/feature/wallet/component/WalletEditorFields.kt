@@ -22,7 +22,6 @@ import com.meqlause.fintrack.feature.wallet.WalletEditor
 import com.meqlause.fintrack.feature.wallet.WalletLabels
 import com.meqlause.fintrack.feature.wallet.WalletPicker
 
-// FR-010, FR-139, FR-170: type, investment kind, opening balance, credit terms and the total switch
 @Composable
 internal fun WalletFormFields(
     draft: WalletEditor,
@@ -50,7 +49,6 @@ internal fun WalletFormFields(
     }
 }
 
-// FR-170: the kind of investment, opened in its own picker
 @Composable
 private fun InvestKindRow(
     draft: WalletEditor,
@@ -67,7 +65,6 @@ private fun InvestKindRow(
     )
 }
 
-// FR-013: the switch that decides whether the wallet counts in the total
 @Composable
 private fun IncludeInTotalRow(
     draft: WalletEditor,
@@ -84,7 +81,6 @@ private fun IncludeInTotalRow(
     }
 }
 
-// FR-139: limit, statement day and due day of a card or paylater wallet
 @Composable
 private fun CreditFields(
     draft: WalletEditor,
@@ -115,7 +111,6 @@ private fun CreditFields(
     }
 }
 
-// FR-139: a new card has no statement yet
 @Composable
 private fun NotIssuedNote() {
     Text(

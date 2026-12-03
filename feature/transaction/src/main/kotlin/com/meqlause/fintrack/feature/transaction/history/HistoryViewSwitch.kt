@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.model.HistoryView
 import com.meqlause.fintrack.feature.transaction.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-05: the "Daftar | Statistik" switch that sits under the month strip
 @Composable
 internal fun HistoryViewSwitch(
     view: HistoryView,

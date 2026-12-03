@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.TransactionType
 import java.time.YearMonth
 
-// FR-036, FR-037, S-05: light and dark previews of the Riwayat screen with sample rows
 @Preview(name = "History light", showBackground = true)
 @Composable
 internal fun HistoryScreenLightPreview() {
@@ -33,7 +32,6 @@ internal fun HistoryScreenDarkPreview() {
     }
 }
 
-// S-05, DOC-08: the mockup list of 2026-11 (Hari ini, Kemarin, Jum 20 Nov) with its Masuk, Keluar and Selisih
 internal fun sampleHistoryState(): HistoryUiState =
     HistoryUiState(
         selection = HistorySelection(month = YearMonth.parse("2026-11")),
@@ -102,14 +100,12 @@ private val SAMPLE_GROUPS =
         ),
     )
 
-// S-05: the id, title and amount of one sample row
 private data class SampleRow(
     val rowId: Long,
     val title: String,
     val amount: Long,
 )
 
-// S-05: the subtitle, icon and whether the row came from a detected notification
 private data class SampleLook(
     val subtitle: String,
     val appearance: Appearance,
@@ -129,7 +125,6 @@ private fun sampleRow(
         mark = HistoryRowMark(appearance = look.appearance, auto = look.auto),
     )
 
-// NFR-010: font scale 2.0 variant for the screenshot tests
 @Preview(name = "History font 200", showBackground = true, fontScale = 2f)
 @Composable
 internal fun HistoryScreenFontScalePreview() {

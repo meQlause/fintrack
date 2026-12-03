@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// FR-040: an amount in the given style, or the privacy mask while amounts are hidden
 @Composable
 internal fun HomeAmountText(
     money: Money,

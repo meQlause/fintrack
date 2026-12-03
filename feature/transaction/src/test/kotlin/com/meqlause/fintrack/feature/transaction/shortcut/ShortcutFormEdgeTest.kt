@@ -24,7 +24,6 @@ import java.time.Instant
 
 private const val UNKNOWN_ID = 99L
 
-// FR-039: the edges of the shortcut form, an empty catalog and the messages of every rule
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShortcutFormEdgeTest {
     @get:Rule
@@ -36,7 +35,6 @@ class ShortcutFormEdgeTest {
     private val categories = FakeCategoryRepository()
     private val quickEntries = FakeQuickEntryRepository()
 
-    /** FR-039: saving without a wallet or category, or opening a deleted shortcut, changes nothing. */
     @Test
     fun givenNoWalletOrUnknownShortcutWhenSavingOrOpeningThenNothingHappens() =
         runTest {
@@ -57,7 +55,6 @@ class ShortcutFormEdgeTest {
             assertThat(quickEntries.observeAll().first()).isEmpty()
         }
 
-    /** FR-039: every rule has its own Indonesian message. */
     @Test
     fun givenEveryRuleWhenAskedThenItHasAMessage() {
         QuickEntryError.entries.forEach { assertThat(it.messageRes() != 0).isTrue() }

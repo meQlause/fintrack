@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.loan.R
 
-// S-17, FR-153: the loan list with its Piutang and Hutang segments; stateless, previews drive it with plain values
 @Composable
 internal fun LoanListScreen(
     state: LoanListUiState,
@@ -48,7 +47,6 @@ internal fun LoanListScreen(
     }
 }
 
-// S-17: the Piutang and Hutang segments
 @Composable
 private fun DirectionSegments(
     selected: LoanDirection,
@@ -61,7 +59,6 @@ private fun DirectionSegments(
     )
 }
 
-// S-17: "Total piutang" or "Total hutang" with the sum still outstanding, 18 px under the segments
 @Composable
 private fun LoanTotal(state: LoanListUiState) {
     val total = state.groups.sumOf { group -> group.rows.sumOf { it.outstanding.rupiah } }
@@ -89,7 +86,6 @@ private fun LoanTotal(state: LoanListUiState) {
     }
 }
 
-// S-17: the open loans in one card, or "Tidak ada" when there are none
 @Composable
 private fun OpenLoans(
     state: LoanListUiState,
@@ -111,7 +107,6 @@ private fun OpenLoans(
     }
 }
 
-// S-17: the settled loans under "Selesai", each a muted line with its status
 @Composable
 private fun SettledLoans(
     state: LoanListUiState,

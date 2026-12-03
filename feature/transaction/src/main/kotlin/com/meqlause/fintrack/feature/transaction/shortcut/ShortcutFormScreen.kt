@@ -13,7 +13,6 @@ import androidx.compose.ui.graphics.Color
 import com.meqlause.fintrack.core.designsystem.component.FintrackBottomSheet
 import com.meqlause.fintrack.core.designsystem.component.LocalSheetPortal
 
-// FR-039, S-03: the "Pintasan baru" sheet; stateless, so previews and UI tests drive it with plain values
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ShortcutFormScreen(
@@ -22,7 +21,6 @@ internal fun ShortcutFormScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // DOC-08: this screen is its own modal window, so its drawers stay inside it
     CompositionLocalProvider(LocalSheetPortal provides null) {
         ModalBottomSheet(
             onDismissRequest = onDismiss,
@@ -39,7 +37,6 @@ internal fun ShortcutFormScreen(
     }
 }
 
-// FR-039: the form, or the category or wallet drawer that replaces it while one is open
 @Composable
 private fun ShortcutFormContent(
     state: ShortcutFormUiState,

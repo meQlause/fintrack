@@ -3,7 +3,6 @@ package com.meqlause.fintrack.feature.loan.detail
 import com.meqlause.fintrack.core.model.WalletId
 import java.time.LocalDate
 
-// S-17: everything the loan detail can ask its ViewModel to do; the screen keeps no state of its own
 internal sealed interface LoanDetailEvent {
     data object OpenRepayment : LoanDetailEvent
 

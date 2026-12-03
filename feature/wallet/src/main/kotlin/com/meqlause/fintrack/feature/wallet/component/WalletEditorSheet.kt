@@ -20,7 +20,6 @@ import com.meqlause.fintrack.feature.wallet.R
 import com.meqlause.fintrack.feature.wallet.WalletCallbacks
 import com.meqlause.fintrack.feature.wallet.WalletEditor
 
-// FR-010, FR-011, FR-139, FR-170, S-09: the create and edit sheet; every choice replaces it with a picker
 @Composable
 internal fun WalletEditorSheet(
     draft: WalletEditor,
@@ -41,7 +40,6 @@ internal fun WalletEditorSheet(
     }
 }
 
-// FR-010: the name, with its rejection reason under the field (FR-002 rules)
 @Composable
 private fun WalletNameField(
     draft: WalletEditor,
@@ -58,7 +56,6 @@ private fun WalletNameField(
     }
 }
 
-// FR-012: archive or restore, offered when an existing wallet is edited
 @Composable
 private fun ArchiveButton(
     draft: WalletEditor,
@@ -72,7 +69,6 @@ private fun ArchiveButton(
     )
 }
 
-// FR-010, FR-170: the label follows the wallet kind (Saldo awal, Modal awal or Utang saat ini)
 @Composable
 internal fun BalanceField(
     draft: WalletEditor,

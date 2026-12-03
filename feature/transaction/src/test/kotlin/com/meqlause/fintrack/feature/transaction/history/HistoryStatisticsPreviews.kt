@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import java.time.Instant
 import java.time.YearMonth
 
-// FR-060..062, S-08: light preview of the statistics view of Riwayat
 @Preview(name = "Statistics light", showBackground = true)
 @Composable
 internal fun HistoryStatisticsLightPreview() {
@@ -31,7 +30,6 @@ internal fun HistoryStatisticsLightPreview() {
     }
 }
 
-// FR-060..062, S-08: dark preview of the statistics view of Riwayat
 @Preview(name = "Statistics dark", showBackground = true)
 @Composable
 internal fun HistoryStatisticsDarkPreview() {
@@ -44,7 +42,6 @@ internal fun HistoryStatisticsDarkPreview() {
     }
 }
 
-// FR-060..062, DOC-08: the mockup breakdown of 2026-11 against October: nine expense categories and 22 days
 internal fun sampleStatisticsState(): HistoryUiState =
     HistoryUiState(
         selection =

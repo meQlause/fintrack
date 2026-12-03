@@ -1,4 +1,3 @@
-// DOC-03: feature:transaction, S-04 add/edit transaction sheet (FR-030..FR-034); depends on domain, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-101, FR-104, S-12: a settings row with a label on the left and a switch on the right
 @Composable
 internal fun SwitchRow(
     label: String,

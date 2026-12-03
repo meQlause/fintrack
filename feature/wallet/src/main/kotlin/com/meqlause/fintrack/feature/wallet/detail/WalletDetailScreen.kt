@@ -30,7 +30,6 @@ import com.meqlause.fintrack.feature.wallet.R
 import com.meqlause.fintrack.feature.wallet.WalletLabels
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-017, S-19: stateless wallet detail; header, balance, stats, Pakai and Transfer, chart, then recent transactions
 @Composable
 internal fun WalletDetailScreen(
     state: WalletDetailUiState,
@@ -61,7 +60,6 @@ internal fun WalletDetailScreen(
     }
 }
 
-// S-19: the body of an existing wallet; the recent list shows eight rows until "Lihat semua" expands it
 @Composable
 private fun WalletDetailBody(
     state: WalletDetailUiState.Success,
@@ -95,7 +93,6 @@ private fun WalletDetailBody(
     }
 }
 
-// FR-017: Pakai starts an expense from this wallet; Transfer moves money out of it
 @Composable
 private fun ActionRow(callbacks: WalletDetailCallbacks) {
     Row(
@@ -125,7 +122,6 @@ private fun ActionRow(callbacks: WalletDetailCallbacks) {
     }
 }
 
-// S-19: "Terbaru" with "Lihat semua (N)" or "Ringkas" at the right, 20 px below the chart
 @Composable
 private fun RecentHeading(
     state: WalletDetailUiState.Success,
@@ -153,7 +149,6 @@ private fun RecentHeading(
     }
 }
 
-// FR-017: "Lihat semua (N)" while the list is short, "Ringkas" once it is expanded
 @Composable
 private fun RecentToggle(
     state: WalletDetailUiState.Success,
@@ -173,7 +168,6 @@ private fun RecentToggle(
     )
 }
 
-// S-19: the recent transactions in one card, or "Belum ada transaksi" when the wallet has none
 @Composable
 private fun RecentCard(rows: List<WalletDetailRow>) {
     if (rows.isEmpty()) {
@@ -196,7 +190,6 @@ private fun RecentCard(rows: List<WalletDetailRow>) {
     )
 }
 
-// S-19: shown when the wallet has no transaction yet
 @Composable
 private fun EmptyRowsText() {
     Text(
@@ -207,7 +200,6 @@ private fun EmptyRowsText() {
     )
 }
 
-// S-19: shown when the route names a wallet that does not exist
 @Composable
 private fun MissingText() {
     Text(

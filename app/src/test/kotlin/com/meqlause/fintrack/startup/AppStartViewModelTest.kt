@@ -16,7 +16,6 @@ class AppStartViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    // FR-001 AC: a fresh install starts on onboarding
     @Test
     fun `given fresh install when started then onboarding is the start destination (FR-001)`() =
         runTest {
@@ -26,7 +25,6 @@ class AppStartViewModelTest {
             assertThat(viewModel.showOnboarding.first { it != null }).isEqualTo(true)
         }
 
-    // FR-001 AC: after onboarding the Dashboard is the start destination
     @Test
     fun `given onboarding completed when started then Beranda is the start destination (FR-001)`() =
         runTest {
@@ -37,7 +35,6 @@ class AppStartViewModelTest {
             assertThat(viewModel.showOnboarding.first { it != null }).isEqualTo(false)
         }
 
-    // FR-001: the start destination is decided once, so finishing onboarding cannot rebuild the NavHost
     @Test
     fun `given onboarding needed when the flag changes later then the start destination stays (FR-001)`() =
         runTest {

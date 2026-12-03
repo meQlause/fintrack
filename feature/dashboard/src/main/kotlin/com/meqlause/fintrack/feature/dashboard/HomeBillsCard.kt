@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// FR-137, FR-146, S-03: the Tagihan card; a bill opens its credit wallet (S-14), the footer cells open S-16 and S-17
 @Composable
 internal fun HomeBillsCard(
     state: HomeUiState.Success,
@@ -56,7 +55,6 @@ internal fun HomeBillsCard(
     }
 }
 
-// FR-146: the instalments cell and the loans cell at the foot of the Tagihan card
 @Composable
 private fun HomeBillsFooter(
     state: HomeUiState.Success,
@@ -89,7 +87,6 @@ private fun HomeBillsFooter(
     }
 }
 
-// FR-146: the instalments due this month, masked while amounts are hidden
 @Composable
 private fun InstalmentsCell(
     state: HomeUiState.Success,
@@ -114,7 +111,6 @@ private fun InstalmentsCell(
     }
 }
 
-// DOC-08: one footer cell of the Tagihan card: a caption over its value
 @Composable
 private fun HomeFooterCell(
     label: String,
@@ -137,7 +133,6 @@ private fun HomeFooterCell(
     }
 }
 
-// DOC-08: "Pinjaman" value: receivable in the income colour, a faint slash and the payable in the expense colour
 @Composable
 private fun HomeLoansText(
     receivable: Money,

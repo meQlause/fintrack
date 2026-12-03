@@ -44,7 +44,6 @@ internal class TransactionDetailViewModel
         private val closed = MutableStateFlow(false)
         private var deleteJob: Job? = null
 
-        // S-06: the detail of the route's transaction; detail is null when no stored row carries the id
         val state: StateFlow<TransactionDetailUiState> =
             combine(
                 transactions.observeAll(),
@@ -69,7 +68,6 @@ internal class TransactionDetailViewModel
                 )
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), TransactionDetailUiState())
 
-        // FR-035: the row stays visible under the Undo bar; it is removed only when the window passes untouched
         fun requestDelete() {
             if (deleteJob != null) return
             deletePending.value = true
@@ -81,14 +79,12 @@ internal class TransactionDetailViewModel
                 }
         }
 
-        // FR-035: Undo within the window keeps the transaction exactly as it was
         fun undoDelete() {
             deleteJob?.cancel()
             deleteJob = null
             deletePending.value = false
         }
 
-        // FR-038: stores a copy dated now; loan-linked rows are not copied because a copy would double the loan
         fun duplicate() {
             viewModelScope.launch {
                 val original = findRow() ?: return@launch

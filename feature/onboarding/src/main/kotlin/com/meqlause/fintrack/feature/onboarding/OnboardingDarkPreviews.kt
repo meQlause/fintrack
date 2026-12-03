@@ -4,8 +4,6 @@ import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 
-// S-01: dark-theme previews, one per onboarding state
-
 @Preview(name = "Onboarding welcome dark", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 internal fun OnboardingWelcomeDarkPreview() = OnboardingPreviewScreen(OnboardingUiState.Welcome, darkTheme = true)

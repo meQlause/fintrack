@@ -23,7 +23,6 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
-// FR-120, FR-121: SettingsViewModel against the fake repository
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -41,7 +40,6 @@ class SettingsViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // FR-120: with nothing stored, the theme follows the system and the period starts on day 1
     @Test
     fun givenNothingStoredWhenScreenOpensThenDefaultsAreShown() =
         runTest(dispatcher) {
@@ -54,7 +52,6 @@ class SettingsViewModelTest {
             collector.cancel()
         }
 
-    // FR-120: picking a theme stores it and closes the drawer
     @Test
     fun givenThemePickedWhenSavedThenSettingIsStoredAndDrawerCloses() =
         runTest(dispatcher) {
@@ -76,7 +73,6 @@ class SettingsViewModelTest {
             collector.cancel()
         }
 
-    // FR-121: picking a period start day stores it
     @Test
     fun givenPeriodDayPickedWhenSavedThenSettingIsStored() =
         runTest(dispatcher) {
@@ -96,7 +92,6 @@ class SettingsViewModelTest {
             collector.cancel()
         }
 
-    // S-12: dismissing a drawer keeps the stored value
     @Test
     fun givenDrawerOpenWhenDismissedThenNothingIsChanged() =
         runTest(dispatcher) {
@@ -118,7 +113,6 @@ class SettingsViewModelTest {
             collector.cancel()
         }
 
-    // FR-101: biometric unlock cannot be switched on while no PIN is set
     @Test
     fun givenNoPinWhenBiometricSwitchedOnThenItStaysOff() =
         runTest(dispatcher) {
@@ -137,7 +131,6 @@ class SettingsViewModelTest {
             collector.cancel()
         }
 
-    // FR-104: the recents switch stores the option and the state shows it
     @Test
     fun givenRecentsSwitchedOnWhenStateIsReadThenItIsShown() =
         runTest(dispatcher) {

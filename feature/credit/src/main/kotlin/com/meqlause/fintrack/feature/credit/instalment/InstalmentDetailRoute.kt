@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-144, FR-145, S-16: stateful entry of one plan; leaves the screen once the plan has been deleted
 @Composable
 internal fun InstalmentDetailRoute(
     onBack: () -> Unit,

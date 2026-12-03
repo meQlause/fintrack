@@ -7,7 +7,6 @@ import java.time.LocalDate
 
 private const val DEFAULT_REMINDER_DAYS = 7
 
-// FR-110, FR-111, FR-112, FR-113: the dialog the backup flow is showing; null when no backup dialog is open
 internal sealed interface BackupStep {
     data object ExportPassword : BackupStep
 
@@ -27,7 +26,6 @@ internal sealed interface BackupStep {
     data object ReminderDays : BackupStep
 }
 
-// FR-110, FR-111, FR-113: how the last backup or export ended, shown once in a result dialog
 internal sealed interface BackupOutcome {
     data object Saved : BackupOutcome
 
@@ -40,7 +38,6 @@ internal sealed interface BackupOutcome {
     ) : BackupOutcome
 }
 
-// FR-110..FR-113: what the backup rows and dialogs render; busy is true while a file is being written or read
 internal data class BackupUiState(
     val step: BackupStep? = null,
     val outcome: BackupOutcome? = null,

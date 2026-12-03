@@ -27,13 +27,11 @@ internal class InvestmentViewModel
     ) : ViewModel() {
         private val draft = MutableStateFlow<InvestmentDraft?>(null)
 
-        // S-08: Loading until the first portfolio arrives, then the accounts, the totals and the activity
         val state: StateFlow<InvestmentUiState> =
             combine(observePortfolio(), draft) { portfolio, open ->
                 InvestmentUiState(portfolio = portfolio, draft = open)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), InvestmentUiState())
 
-        // FR-170: "Tambah investasi" opens an empty creation sheet
         fun startCreate() {
             draft.value = InvestmentDraft()
         }
@@ -62,7 +60,6 @@ internal class InvestmentViewModel
             draft.update { open -> open?.let { it.copy(invested = KeypadDigits.backspace(it.invested)) } }
         }
 
-        // FR-170: the sheet closes when the account is stored; a rejected name keeps it open with a message
         fun save() {
             val open = draft.value ?: return
             val kind = open.kind ?: return

@@ -17,7 +17,6 @@ class PinLockScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // S-02, FR-100: the lock screen is screenshot-tested in light and dark (DOC-06, DOC-08)
     @Test
     fun `given lock screen in light theme when rendered then it matches the reference (FR-100)`() {
         composeRule.setContent { LockLightPreview() }
@@ -30,7 +29,6 @@ class PinLockScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/PinLock_dark.png")
     }
 
-    // S-12, FR-100: the PIN setup on the new-PIN step with its recovery warning
     @Test
     fun `given pin setup in light theme when rendered then it matches the reference (FR-100)`() {
         composeRule.setContent { PinSetupPreviewScreen(darkTheme = false) }

@@ -25,7 +25,6 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-110..FR-113: "Terakhir" with its round backup button, then restore, the reminder and the CSV export
 @Composable
 internal fun BackupRows(
     backup: BackupUiState,
@@ -52,7 +51,6 @@ internal fun BackupRows(
     )
 }
 
-// FR-110, FR-112: the time of the last backup at the right, and the round button that starts a new one
 @Composable
 private fun LastBackupRow(
     lastBackupAt: Instant?,
@@ -84,7 +82,6 @@ private fun LastBackupRow(
     }
 }
 
-// FR-110: the 34 px round button that starts a backup now
 @Composable
 private fun BackupButton(onClick: () -> Unit) {
     Box(
@@ -105,7 +102,6 @@ private fun BackupButton(onClick: () -> Unit) {
     }
 }
 
-// FR-112: "7 hari" or "Nonaktif" for the stored reminder length
 @Composable
 private fun reminderValue(days: Int): String =
     if (days == 0) {
@@ -114,7 +110,6 @@ private fun reminderValue(days: Int): String =
         pluralStringResource(R.plurals.settings_backup_reminder_value, days, days)
     }
 
-// FR-112: "3 hari", "Hari ini" or "Belum" for the age of the last export
 @Composable
 private fun lastBackupLabel(lastBackupAt: Instant?): String {
     if (lastBackupAt == null) return stringResource(R.string.settings_backup_last_never)

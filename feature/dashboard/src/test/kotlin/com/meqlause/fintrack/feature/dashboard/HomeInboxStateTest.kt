@@ -22,10 +22,8 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import java.time.Instant
 
-// FR-084, S-03: only the notices still pending count on the Beranda inbox banner and its source badges
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeInboxStateTest : HomeViewModelTestBase() {
-    // FR-084: resolved notices are left out of the count, and the badges name each distinct source once
     @Test
     fun givenPendingAndResolvedNoticesWhenOpenedThenOnlyPendingAreCounted() =
         runTest {

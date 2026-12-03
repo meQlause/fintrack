@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.credit.R
 
-// FR-142, FR-144, FR-145, S-16: one plan with its schedule, the early payoff and the delete confirmation
 @Composable
 internal fun InstalmentDetailScreen(
     state: InstalmentDetailUiState,
@@ -62,7 +61,6 @@ private fun MissingNote() {
     )
 }
 
-// S-16: the summary, the portions with their statements, then the payoff and delete actions
 @Composable
 private fun ColumnScope.InstalmentDetailBody(
     state: InstalmentDetailUiState.Success,
@@ -89,7 +87,6 @@ private fun ColumnScope.InstalmentDetailBody(
     }
 }
 
-// FR-142: title, card, monthly portion, progress "k/n" and what remains
 @Composable
 private fun InstalmentSummary(instalmentRow: InstalmentRow) {
     val colors = FintrackTheme.colors
@@ -117,7 +114,6 @@ private fun InstalmentSummary(instalmentRow: InstalmentRow) {
     }
 }
 
-// FR-144, FR-145: "Lunasi sekarang" is offered while portions remain; "Hapus" asks first
 @Composable
 private fun ActionRows(
     instalmentRow: InstalmentRow,
@@ -136,7 +132,6 @@ private fun ActionRows(
     }
 }
 
-// S-16: one portion, its statement month, amount and whether that statement has billed it
 @Composable
 private fun PortionLine(portion: InstalmentPortionRow) {
     val colors = FintrackTheme.colors
@@ -161,7 +156,6 @@ private fun PortionLine(portion: InstalmentPortionRow) {
     }
 }
 
-// S-16: the amount of one portion and whether its statement has billed it
 @Composable
 private fun PortionState(portion: InstalmentPortionRow) {
     val colors = FintrackTheme.colors

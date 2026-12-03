@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-060..064, S-08: the statistics of the picked month, scrolled as one column below the month strip
 @Composable
 internal fun ColumnScope.StatisticsContent(
     state: HistoryUiState,
@@ -55,7 +54,6 @@ internal fun ColumnScope.StatisticsContent(
     }
 }
 
-// FR-060: Pengeluaran or Pemasukan, the type the statistics total
 @Composable
 private fun StatisticsTypeSwitch(
     state: HistoryUiState,

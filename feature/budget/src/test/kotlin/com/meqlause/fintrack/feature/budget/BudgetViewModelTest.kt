@@ -37,7 +37,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 
-// FR-070..074: BudgetViewModel against the fake repositories
 @OptIn(ExperimentalCoroutinesApi::class)
 class BudgetViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -107,7 +106,6 @@ class BudgetViewModelTest {
             collector.cancel()
         }
 
-    /** FR-070: editing an existing budget opens the keypad with its limit already typed. */
     @Test
     fun `given a stored limit when it is edited then the keypad starts with its digits (FR-070)`() =
         runTest(dispatcher) {
@@ -125,7 +123,6 @@ class BudgetViewModelTest {
             collector.cancel()
         }
 
-    /** FR-070: backspace erases the last digit, and digits stop at the twelve of BR-001. */
     @Test
     fun `given the keypad when digits are erased and overflowed then the amount stays within bounds (BR-001)`() =
         runTest(dispatcher) {
@@ -142,7 +139,6 @@ class BudgetViewModelTest {
             collector.cancel()
         }
 
-    /** FR-070: digits, backspace and save do nothing before an amount keypad is open. */
     @Test
     fun `given no amount keypad when keys are pressed then nothing changes and dismiss closes the picker (FR-070)`() =
         runTest(dispatcher) {
@@ -164,7 +160,6 @@ class BudgetViewModelTest {
             collector.cancel()
         }
 
-    /** FR-072: a category limit is listed by the category name; the picker offers live expense categories only. */
     @Test
     fun `given categories when a limit is stored then rows carry names and the picker hides others (FR-072)`() =
         runTest(dispatcher) {

@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.loan.R
 
-// FR-152, S-17: the repayment sheet; a keypad amount, the wallet the money moves through, and Simpan
 @Composable
 internal fun LoanRepaymentSheet(
     state: LoanDetailUiState,
@@ -49,7 +48,6 @@ internal fun LoanRepaymentSheet(
     }
 }
 
-// FR-152: the sheet title over the amount typed so far, both on the left
 @Composable
 private fun RepaymentHeader(amount: String) {
     Column(verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small)) {
@@ -66,7 +64,6 @@ private fun RepaymentHeader(amount: String) {
     }
 }
 
-// FR-152: each rejected repayment reason as a red line, in the order of the error enum
 @Composable
 private fun RepaymentErrors(errors: Set<RepaymentError>) {
     errors.sortedBy { it.ordinal }.forEach { error ->
@@ -78,7 +75,6 @@ private fun RepaymentErrors(errors: Set<RepaymentError>) {
     }
 }
 
-// FR-152: the usable wallets as chips in one scrolling row; the chosen one is selected
 @Composable
 private fun WalletChips(
     wallets: List<Wallet>,

@@ -28,7 +28,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-084, S-03: the "N terdeteksi" banner under the hero; overlapping app badges, the count and a chevron
 @Composable
 internal fun HomeInboxBanner(
     inbox: HomeInbox,

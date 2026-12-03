@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
 private const val MIN_PASSWORD_LENGTH = 8
 
-// FR-110, FR-111: asks for the backup password; creating a backup asks twice and both entries must match
 @Composable
 internal fun BackupPasswordDialog(
     creating: Boolean,
@@ -44,7 +43,6 @@ internal fun BackupPasswordDialog(
     )
 }
 
-// FR-110: the password entries, the repeat entry and warning when a backup is created, then the blocking reason
 @Composable
 private fun PasswordFields(
     creating: Boolean,
@@ -83,7 +81,6 @@ private fun PasswordFields(
 internal fun titleRes(creating: Boolean): Int =
     if (creating) R.string.backup_password_title_create else R.string.backup_password_title_restore
 
-// FR-110: the reason a new backup password cannot be used yet, or null when it can; restores accept any entry
 internal fun passwordError(
     creating: Boolean,
     password: String,

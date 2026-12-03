@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 private const val TOP_CATEGORY_COUNT = 3
 
-// FR-060, FR-064, S-08: ranked categories, the top three first; a tap opens the list filtered to that category
 @Composable
 internal fun StatisticsCategoryList(
     statistics: PeriodStatistics,
@@ -91,7 +90,6 @@ private fun StatisticsExpandToggle(
     }
 }
 
-// S-08: the words and the chevron of the expand toggle
 @Composable
 private fun ToggleLabel(
     label: String,
@@ -110,7 +108,6 @@ private fun ToggleLabel(
     )
 }
 
-// FR-060: the category's name, or "Tanpa kategori" for spending without one
 @Composable
 private fun nameOf(
     change: CategoryChange,

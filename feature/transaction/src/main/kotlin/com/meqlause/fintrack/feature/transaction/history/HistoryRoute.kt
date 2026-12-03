@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// DOC-03, FR-036, S-05: stateful entry of Riwayat; the only composable that touches HistoryViewModel
 @Composable
 internal fun HistoryRoute(
     onOpenTransaction: (Long) -> Unit,

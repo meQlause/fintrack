@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-03, S-03: stateless Beranda; the header stays fixed while the body scrolls and the drawers sit above it
 @Composable
 internal fun HomeScreen(
     state: HomeUiState,
@@ -43,7 +42,6 @@ internal fun HomeScreen(
     }
 }
 
-// FR-040..043: the scrolling blocks in S-03 order; the end clears the floating bar (DOC-09)
 @Composable
 private fun HomeBody(
     state: HomeUiState.Success,
@@ -75,7 +73,6 @@ private fun HomeBody(
     }
 }
 
-// FR-137, FR-042: the Tagihan card and the category card, each shown only when it has rows
 @Composable
 private fun HomeCards(
     state: HomeUiState.Success,
@@ -98,7 +95,6 @@ private fun HomeCards(
     }
 }
 
-// S-03 Loading: placeholder blocks in place of the cards until the first snapshot arrives
 @Composable
 private fun HomeSkeleton(modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.medium)) {

@@ -20,7 +20,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-153, FR-154: a loan becomes one list row, with its due date and overdue flag, and rows group by person
 class LoanListMappingTest {
     private val zone = ZoneId.of("Asia/Jakarta")
     private val today = LocalDate.of(2026, 11, 23)

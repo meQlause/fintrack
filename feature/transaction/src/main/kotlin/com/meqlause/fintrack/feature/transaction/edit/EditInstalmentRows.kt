@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-140, S-04: the Cicilan switch with its tenor and admin fee rows, offered for an expense on a credit wallet
 @Composable
 internal fun EditInstalmentRows(
     state: EditTransactionUiState,
@@ -35,7 +34,6 @@ internal fun EditInstalmentRows(
     }
 }
 
-// FR-140: the Cicilan switch and its label
 @Composable
 private fun InstalmentSwitch(
     enabled: Boolean,
@@ -55,7 +53,6 @@ private fun InstalmentSwitch(
     }
 }
 
-// FR-140: the tenor row, the admin fee row and the monthly preview, shown while the switch is on
 @Composable
 private fun InstalmentDetails(
     state: EditTransactionUiState,
@@ -81,13 +78,11 @@ private fun InstalmentDetails(
     }
 }
 
-// FR-140: the typed tenor, or the words "Lainnya" while it is outside 2..36
 @Composable
 private fun tenorLabel(state: EditTransactionUiState): String =
     state.instalment.tenor?.let { pluralStringResource(R.plurals.instalment_tenor_value, it, it) }
         ?: stringResource(R.string.instalment_tenor_custom)
 
-// FR-140: "Rp500.000 × 6 bulan", the monthly portion of the amount typed so far; BR-035 rounds down
 @Composable
 private fun previewLabel(state: EditTransactionUiState): String? {
     val tenor = state.instalment.tenor ?: return null

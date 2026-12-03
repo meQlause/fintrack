@@ -54,13 +54,11 @@ internal class PinSetupViewModel
                 }
             }
 
-        // FR-100: the steps, the digits and the lockout countdown, emitted again after every change
         val state: StateFlow<PinSetupUiState> =
             combine(entry, lockedUntil, ticks) { current, until, instant ->
                 current.toUiState(mode, remainingSeconds(instant, until))
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), PinSetupUiState())
 
-        // FR-100: a digit is added; the sixth digit is handled at once and ignored during a lockout
         fun onDigit(digit: String) {
             if (state.value.remainingSeconds > 0L || entry.value.digits.length >= PinPolicy.LENGTH) return
             val digits = entry.value.digits + digit
@@ -68,7 +66,6 @@ internal class PinSetupViewModel
             if (digits.length == PinPolicy.LENGTH) submit(digits)
         }
 
-        // FR-100: the last digit is removed
         fun onBackspace() {
             entry.update { it.copy(digits = it.digits.dropLast(1), notice = PinNotice.NONE) }
         }
@@ -126,7 +123,6 @@ internal class PinSetupViewModel
                 done = done,
             )
 
-        // FR-103: the seconds left of a lockout, 0 when the PIN can be tried again
         private fun remainingSeconds(
             instant: Instant,
             until: Instant,

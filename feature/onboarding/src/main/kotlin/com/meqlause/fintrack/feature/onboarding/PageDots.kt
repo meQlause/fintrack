@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-/** S-01: the dot indicator; the current page is a wider pill in the brand colour. */
 @Composable
 internal fun PageDots(
     current: Int,

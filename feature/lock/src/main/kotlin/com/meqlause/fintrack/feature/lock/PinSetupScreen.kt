@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.lock.navigation.PinSetupMode
 
-// FR-100, DOC-10, S-12: the PIN setup; the recovery warning stays visible while a new PIN is chosen
 @Composable
 internal fun PinSetupScreen(
     state: PinSetupUiState,
@@ -43,7 +42,6 @@ internal fun PinSetupScreen(
     }
 }
 
-// FR-100: the cancel action, the title of the current step, the dots, the notice and the warning on the new-PIN step
 @Composable
 private fun SetupPrompt(
     state: PinSetupUiState,
@@ -78,7 +76,6 @@ private fun SetupPrompt(
     }
 }
 
-// FR-100: the heading of the step; a change or removal asks for the current PIN first
 @Composable
 private fun stepTitle(
     mode: PinSetupMode,

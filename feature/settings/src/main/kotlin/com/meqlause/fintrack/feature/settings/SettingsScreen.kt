@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.designsystem.component.ScreenGroup
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-120, FR-121, S-12: stateless Pengaturan screen; one page, sections in the order of the prototype
 @Composable
 internal fun SettingsScreen(
     state: SettingsUiState,
@@ -35,7 +34,6 @@ internal fun SettingsScreen(
     SettingsSheetHost(state = state, callbacks = callbacks)
 }
 
-// FR-120, FR-121: the scrolling column of sections, the last one followed by the version footer
 @Composable
 private fun SettingsSections(
     state: SettingsUiState,
@@ -70,7 +68,6 @@ private fun SettingsSections(
     }
 }
 
-// FR-120, FR-121: a grey section label above one card of rows
 @Composable
 internal fun SettingsSection(
     title: String,

@@ -40,7 +40,6 @@ internal class InstalmentListViewModel
                 InstalmentListUiState.Success(rowsOf(planRows, rows, all, selected), selected)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), InstalmentListUiState.Loading)
 
-        // S-16: the Aktif or Selesai segment; the list follows the choice at once
         fun pickFilter(selected: InstalmentFilter) {
             filter.value = selected
         }

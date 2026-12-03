@@ -26,7 +26,6 @@ import com.meqlause.fintrack.feature.credit.component.InstalmentSection
 import com.meqlause.fintrack.feature.credit.component.LimitBar
 import com.meqlause.fintrack.feature.credit.component.PayBillSheet
 
-// FR-131 to FR-138, S-14: stateless credit wallet detail; header, bill card, limit, cycle rows, then the sheets
 @Composable
 internal fun CreditDetailScreen(
     state: CreditDetailUiState,
@@ -51,7 +50,6 @@ internal fun CreditDetailScreen(
     }
 }
 
-// S-14: the back header, titled with the wallet name and badged with its type once loaded
 @Composable
 private fun CreditDetailHeader(
     state: CreditDetailUiState,
@@ -68,7 +66,6 @@ private fun CreditDetailHeader(
     )
 }
 
-// S-14: shown when the id is not a credit wallet
 @Composable
 private fun CreditMissingNotice() {
     Text(
@@ -79,7 +76,6 @@ private fun CreditMissingNotice() {
     )
 }
 
-// S-14: the header and the three cards; the day drawer and the pay sheet open over them
 @Composable
 private fun CreditDetailBody(
     state: CreditDetailUiState.Success,
@@ -100,7 +96,6 @@ private fun CreditDetailBody(
     }
 }
 
-// S-14: the bill, the limit, the cycle days and the active instalments, in one scrolling column
 @Composable
 private fun CreditDetailCards(
     state: CreditDetailUiState.Success,

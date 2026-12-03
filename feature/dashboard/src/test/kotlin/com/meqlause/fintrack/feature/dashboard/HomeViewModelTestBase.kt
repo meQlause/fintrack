@@ -43,7 +43,6 @@ import org.junit.After
 import org.junit.Before
 import java.time.Instant
 
-// FR-040..043, S-03: shared fixtures for the Beranda view model tests; the clock is pinned to 15 Nov 2026 in Jakarta
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class HomeViewModelTestBase {
     protected val dispatcher = StandardTestDispatcher()
@@ -71,7 +70,6 @@ abstract class HomeViewModelTestBase {
         )
     }
 
-    // the fakes behind the view model; a test seeds them before it builds the view model
     protected val settings = FakeSettingsRepository()
     protected val quickEntries = FakeQuickEntryRepository()
     protected val inboxItems = FakeInboxRepository()

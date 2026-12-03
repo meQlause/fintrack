@@ -4,7 +4,6 @@ import androidx.compose.ui.graphics.Color
 import com.meqlause.fintrack.core.designsystem.theme.FintrackColors
 import com.meqlause.fintrack.core.model.TransactionType
 
-// FR-062: the change label of a whole-percent change, arrow first; zero reads as "0%"
 internal fun percentText(percent: Long): String =
     when {
         percent > 0L -> "▲ $percent%"
@@ -12,7 +11,6 @@ internal fun percentText(percent: Long): String =
         else -> "0%"
     }
 
-// FR-062: a rise is red for expense and green for income; a fall is the other way round
 internal fun changeColor(
     percent: Long,
     type: TransactionType,

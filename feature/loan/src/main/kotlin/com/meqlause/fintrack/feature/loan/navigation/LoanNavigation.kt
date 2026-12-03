@@ -5,7 +5,6 @@ import androidx.navigation.compose.composable
 import com.meqlause.fintrack.feature.loan.detail.LoanDetailRoute
 import com.meqlause.fintrack.feature.loan.list.LoanListRoute
 
-// FR-150 … FR-158, S-17: registers the loan list and the loan detail; the host decides where they are opened from
 public object LoanNavigation {
     public fun register(
         builder: NavGraphBuilder,

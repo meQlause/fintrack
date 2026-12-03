@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-153, S-17: stateful entry of the loan list; the only composable that touches its view model
 @Composable
 internal fun LoanListRoute(
     onBack: () -> Unit,

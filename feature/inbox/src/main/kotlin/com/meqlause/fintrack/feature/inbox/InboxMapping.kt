@@ -18,7 +18,6 @@ import java.time.ZoneId
 private const val RESOLVED_DAYS = 7L
 private val RESOLVED_WINDOW: Duration = Duration.ofDays(RESOLVED_DAYS)
 
-// FR-084, FR-091, S-07: the stored data the screen is built from; hasAccess is the notification listener grant
 internal data class InboxSnapshot(
     val items: List<InboxItem>,
     val wallets: List<Wallet>,
@@ -26,13 +25,11 @@ internal data class InboxSnapshot(
     val hasAccess: Boolean,
 )
 
-// S-07: the display names of the wallets and the categories, looked up by id
 private data class InboxNames(
     val wallets: Map<Long, String>,
     val categories: Map<Long, String>,
 )
 
-// FR-084, FR-091, S-07: turns the stored items into the screen state; a pair shows once, from its DEBIT side
 internal fun buildInboxState(
     snapshot: InboxSnapshot,
     local: InboxLocal,
@@ -57,7 +54,6 @@ internal fun buildInboxState(
     )
 }
 
-// FR-087, FR-091: the cards that stand alone and the pairs, after the user's edits and split choices
 private fun pendingOf(
     pending: List<InboxItem>,
     names: InboxNames,
@@ -76,7 +72,6 @@ private fun pendingOf(
     )
 }
 
-// FR-091: a pair is a debit and a credit linked to each other, both still pending and not split by the user
 private fun pairsOf(
     pending: List<InboxItem>,
     separated: Set<Long>,
@@ -93,7 +88,6 @@ private fun pairsOf(
     }
 }
 
-// FR-087: the edit made on the card wins over the suggestion (FR-088, FR-082)
 private fun card(
     item: InboxItem,
     names: InboxNames,
@@ -121,7 +115,6 @@ private fun card(
     )
 }
 
-// FR-091: the wallets of a pair, with the edits the user made on either side
 private fun pairCard(
     from: InboxItem,
     toItem: InboxItem,
@@ -139,7 +132,6 @@ private fun pairCard(
     )
 }
 
-// S-07 "Selesai": confirmed and dismissed items of the last seven days, newest first
 private fun resolvedRows(
     items: List<InboxItem>,
     currentTime: Instant,
@@ -160,11 +152,9 @@ private fun resolvedRows(
         }
 }
 
-// BR-013: a DEBIT item is an expense and a CREDIT item an income
 private fun typeOf(item: InboxItem): TransactionType =
     if (item.parsed.direction == MoneyDirection.DEBIT) TransactionType.EXPENSE else TransactionType.INCOME
 
-// S-18: the wallet and category choices of the picker drawers
 private fun optionsState(snapshot: InboxSnapshot): InboxOptions =
     InboxOptions(
         wallets = snapshot.wallets.map { PickerOption(it.walletId.value.toString(), it.profile.name) },
@@ -172,7 +162,6 @@ private fun optionsState(snapshot: InboxSnapshot): InboxOptions =
         incomes = optionsOf(snapshot.categories, CategoryKind.INCOME),
     )
 
-// S-18: category choices of one kind, in the order the user keeps them
 private fun optionsOf(
     categories: List<Category>,
     kind: CategoryKind,

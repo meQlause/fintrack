@@ -38,7 +38,6 @@ import com.meqlause.fintrack.navigation.FintrackNavHost
 import com.meqlause.fintrack.navigation.MainTab
 import com.meqlause.fintrack.startup.AppStartViewModel
 
-// FR-001, FR-102, DOC-09: the app opens on onboarding when it is needed, otherwise on Beranda; the lock covers it all
 @Composable
 fun FintrackApp(
     lockGate: AppLockGate,
@@ -55,7 +54,6 @@ fun FintrackApp(
     }
 }
 
-// DOC-09: the NavHost fills the screen and the floating bottom bar sits over it, shown on the four main tabs only
 @Composable
 private fun FintrackShell(
     onboardingNeeded: Boolean,
@@ -66,7 +64,6 @@ private fun FintrackShell(
     val portal = remember { SheetPortal() }
     CompositionLocalProvider(LocalSheetCover provides cover, LocalSheetPortal provides portal) {
         Box(modifier = modifier.fillMaxSize()) {
-            // NFR-010: Android 15+ draws edge to edge, so content starts below the status bar
             FintrackNavHost(
                 navController = navController,
                 onboardingNeeded = onboardingNeeded,
@@ -78,7 +75,6 @@ private fun FintrackShell(
     }
 }
 
-// DOC-09: the bottom bar slides away on other screens and while a sheet covers the tab it floats over
 @Composable
 private fun BoxScope.ShellBar(
     navController: NavHostController,
@@ -86,7 +82,6 @@ private fun BoxScope.ShellBar(
 ) {
     val entry by navController.currentBackStackEntryAsState()
     val destination = entry?.destination
-    // DOC-09: while the bar slides out the destination has no tab, so the bubble keeps the last tab it sat on
     val lastTab = remember { mutableIntStateOf(0) }
     val tabIndex = MainTab.entries.indexOfFirst { it.isSelectedIn(destination) }
     if (tabIndex >= 0) lastTab.intValue = tabIndex
@@ -102,7 +97,6 @@ private fun BoxScope.ShellBar(
     }
 }
 
-// DOC-09: a tab tap switches the NavHost destination; the centre button opens the add sheet (S-04)
 private fun barCallbacks(navController: NavHostController): FintrackBottomBarCallbacks =
     FintrackBottomBarCallbacks(
         onSelect = { index -> MainTab.entries[index].navigateFrom(navController) },

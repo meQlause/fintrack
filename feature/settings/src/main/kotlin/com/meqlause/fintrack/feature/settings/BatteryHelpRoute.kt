@@ -11,7 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 
-// DOC-07, S-12: stateful entry of the battery help page; the status is read again whenever the page resumes
 @Composable
 internal fun BatteryHelpRoute(onBack: () -> Unit) {
     val context = LocalContext.current

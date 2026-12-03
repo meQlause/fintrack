@@ -44,7 +44,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Instant
 
-// FR-017, S-19: WalletDetailViewModel against the fake repositories
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class WalletDetailViewModelTest {
@@ -104,7 +103,6 @@ class WalletDetailViewModelTest {
             timing = Timing(occurredAt = Instant.parse("2026-11-%02dT08:00:00Z".format(dayOfMonth)), audit = audit),
         )
 
-    // FR-017: a wallet id that is not stored shows the Missing state
     @Test
     fun givenUnknownWalletWhenOpenedThenStateIsMissing() =
         runTest {
@@ -117,7 +115,6 @@ class WalletDetailViewModelTest {
             collector.cancel()
         }
 
-    // FR-017: only this wallet's transactions appear, newest first, and the list starts collapsed
     @Test
     fun givenTransactionsOfTwoWalletsWhenOpenedThenOnlyThisWalletsRowsShownNewestFirst() =
         runTest {
@@ -139,7 +136,6 @@ class WalletDetailViewModelTest {
             collector.cancel()
         }
 
-    // FR-017: "Lihat semua" toggles the expanded flag that the screen reads
     @Test
     fun givenExpandedToggledWhenCalledTwiceThenStateIsCollapsedAgain() =
         runTest {

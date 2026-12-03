@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-034, S-06: the labelled facts of one transaction, one row each; a transfer shows its route instead of a wallet
 @Composable
 internal fun DetailRows(detail: TransactionDetail) {
     val walletLabel =
@@ -40,7 +39,6 @@ internal fun DetailRows(detail: TransactionDetail) {
     DetailTrailingRows(detail = detail)
 }
 
-// FR-034: the time, the merchant (when there is one), the note and where the transaction came from
 @Composable
 private fun DetailTrailingRows(detail: TransactionDetail) {
     DetailRow(

@@ -25,7 +25,6 @@ private const val DAYS_MONTH = 30
 
 private val REMINDER_CHOICES = listOf(0, DAYS_SHORT, DAYS_WEEK, DAYS_TWO_WEEKS, DAYS_MONTH)
 
-// FR-110..FR-113: the backup dialogs of S-12, shown one at a time for the step the flow is in
 @Composable
 internal fun BackupFlow(
     state: BackupUiState,
@@ -53,7 +52,6 @@ internal fun BackupFlow(
     state.outcome?.let { outcome -> OutcomeDialog(outcome = outcome, onDismiss = onDismissOutcome) }
 }
 
-// FR-112, FR-110: the restore summary and the reminder choice, the steps that are not a plain dialog
 @Composable
 private fun BackupSheetStep(
     state: BackupUiState,
@@ -83,7 +81,6 @@ private fun BackupSheetStep(
     }
 }
 
-// FR-110..FR-113: the answers the backup dialogs give, each one passes on to the ViewModel
 internal data class BackupFlowCallbacks(
     val onPasswordForExport: (String) -> Unit,
     val onPasswordForImport: (String) -> Unit,
@@ -92,7 +89,6 @@ internal data class BackupFlowCallbacks(
     val onReminderDaysPicked: (Int) -> Unit,
 )
 
-// FR-112: the drawer that picks how many days pass between reminders
 @Composable
 private fun ReminderDrawer(
     selectedDays: Int,
@@ -106,7 +102,6 @@ private fun ReminderDrawer(
     )
 }
 
-// FR-112: the reminder choices; 0 means reminders are off
 @Composable
 private fun reminderOptions(): List<PickerOption> =
     REMINDER_CHOICES.map { days ->
@@ -119,7 +114,6 @@ private fun reminderOptions(): List<PickerOption> =
         PickerOption(optionKey = days.toString(), label = label)
     }
 
-// FR-111: the summary of a validated backup; nothing has been replaced yet
 @Composable
 private fun RestoreSummaryDialog(
     snapshot: BackupSnapshot,
@@ -150,7 +144,6 @@ private fun RestoreSummaryDialog(
     )
 }
 
-// FR-110..FR-113: the result of an export or restore, or the human reason it failed
 @Composable
 private fun OutcomeDialog(
     outcome: BackupOutcome,
@@ -173,7 +166,6 @@ internal fun outcomeRes(outcome: BackupOutcome): Int =
         is BackupOutcome.Failed -> failureRes(outcome.failure)
     }
 
-// FR-110, FR-111: Indonesian message of each failure reason
 internal fun failureRes(failure: BackupFailure): Int =
     when (failure) {
         BackupFailure.PASSWORD_TOO_SHORT -> R.string.backup_password_too_short
@@ -186,7 +178,6 @@ internal fun failureRes(failure: BackupFailure): Int =
         BackupFailure.WRITE_FAILED -> R.string.backup_error_write
     }
 
-// FR-111: the creation date of a backup as "20 Nov 2026"
 private fun formatDate(createdAt: Instant): String =
     DateTimeFormatter
         .ofPattern("d MMM yyyy", Locale.forLanguageTag("id-ID"))

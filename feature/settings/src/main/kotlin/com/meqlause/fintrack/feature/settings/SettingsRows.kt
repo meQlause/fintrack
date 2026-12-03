@@ -15,7 +15,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.ThemeMode
 
-// FR-120, S-12 "Tampilan": the theme as chips, then the first day of the period
 @Composable
 internal fun AppearanceRows(
     state: SettingsUiState,
@@ -43,7 +42,6 @@ internal fun AppearanceRows(
     )
 }
 
-// FR-020, FR-070: the screens that manage the categories and the budgets
 @Composable
 internal fun DataRows(callbacks: SettingsCallbacks) {
     SettingsRow(
@@ -59,7 +57,6 @@ internal fun DataRows(callbacks: SettingsCallbacks) {
     )
 }
 
-// FR-120: one chip per theme choice, the chosen one selected
 @Composable
 private fun ThemeChips(
     selected: ThemeMode,
@@ -76,7 +73,6 @@ private fun ThemeChips(
     }
 }
 
-// FR-081, DOC-07: the monitored apps with their diagnostics and the battery help each open their own screen
 @Composable
 internal fun DetectionRows(callbacks: SettingsCallbacks) {
     SettingsRow(

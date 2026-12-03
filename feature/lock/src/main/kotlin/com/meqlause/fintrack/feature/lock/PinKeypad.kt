@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.component.NumericKeypad
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-100: the numeric keypad of a PIN screen; a PIN has no triple zero
 @Composable
 internal fun PinKeypad(callbacks: PinKeypadCallbacks) {
     NumericKeypad(

@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// DOC-03, FR-030..FR-034, FR-039: stateful entry of S-04; the only composable that touches EditTransactionViewModel
 @Composable
 internal fun EditTransactionRoute(
     transactionId: Long?,

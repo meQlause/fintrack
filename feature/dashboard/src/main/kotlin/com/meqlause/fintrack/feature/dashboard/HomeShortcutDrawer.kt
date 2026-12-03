@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.ui.shortcut.ShortcutManageActions
 import com.meqlause.fintrack.core.ui.shortcut.ShortcutManageList
 import com.meqlause.fintrack.core.ui.R as UiR
 
-// FR-039, S-03, DOC-08: the "Atur" drawer; a row edits, the trash deletes and undo shows right under the list
 @Composable
 internal fun HomeShortcutDrawer(
     state: HomeUiState.Success,

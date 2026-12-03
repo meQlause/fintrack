@@ -6,7 +6,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-034: the stored transaction being edited (null while adding), the moment it is dated to and its label
 internal data class EditRecord(
     val existing: Transaction?,
     val occurredAt: Instant,
@@ -14,7 +13,6 @@ internal data class EditRecord(
     val today: LocalDate = LocalDate.ofEpochDay(0L),
 )
 
-// FR-034: the record of a sheet; a new sheet is dated to now, an edited one keeps its own moment
 internal fun recordFor(
     existing: Transaction?,
     clock: Clock,

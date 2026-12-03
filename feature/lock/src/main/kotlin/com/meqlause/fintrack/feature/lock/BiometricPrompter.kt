@@ -8,7 +8,6 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 
-// FR-101, S-02: shows the system biometric sheet; the PIN stays the fallback through the negative button
 internal fun showBiometricPrompt(
     activity: FragmentActivity,
     title: String,
@@ -31,7 +30,6 @@ internal fun showBiometricPrompt(
     BiometricPrompt(activity, ContextCompat.getMainExecutor(activity), callback).authenticate(info)
 }
 
-// FR-101: the hosting activity is needed by BiometricPrompt; null when the composable is not in one
 internal tailrec fun Context.findFragmentActivity(): FragmentActivity? =
     when (this) {
         is FragmentActivity -> this

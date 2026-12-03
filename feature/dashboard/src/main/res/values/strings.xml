@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08, DOC-09, FR-040..043: Indonesian copy of S-03 Beranda -->
 <resources>
     <string name="home_title">Fintrack</string>
     <string name="home_settings_description">Buka pengaturan</string>

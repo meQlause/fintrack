@@ -22,7 +22,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentLabels
 import com.meqlause.fintrack.feature.investment.KeypadDigits
 import com.meqlause.fintrack.feature.investment.R
 
-// FR-170, DOC-08: the new investment sheet, laid out like the new wallet sheet; PickerDrawer already scrolls
 @Composable
 internal fun CreateInvestmentSheet(
     draft: InvestmentDraft,
@@ -55,7 +54,6 @@ internal fun CreateInvestmentSheet(
     }
 }
 
-// FR-170: the kind of the investment, as the type row of the new wallet sheet
 @Composable
 private fun KindRow(
     draft: InvestmentDraft,
@@ -71,7 +69,6 @@ private fun KindRow(
     )
 }
 
-// FR-170: the amount put in with the keypad, shown in the card row of a sheet input
 @Composable
 private fun AmountRow(draft: InvestmentDraft) {
     SheetCardRow {
@@ -83,7 +80,6 @@ private fun AmountRow(draft: InvestmentDraft) {
     }
 }
 
-// FR-170: the warning under the name field when the name was rejected
 @Composable
 private fun RejectedName() {
     Text(

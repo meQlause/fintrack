@@ -16,7 +16,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentDates
 import com.meqlause.fintrack.feature.investment.R
 import com.meqlause.fintrack.feature.investment.component.GainText
 
-// S-20: "Nilai sekarang" (34 px), the gain line, the last update, then the Modal and Untung card
 @Composable
 internal fun ValueSummary(valuation: InvestmentValuation) {
     Column(modifier = Modifier.padding(top = FintrackTheme.spacing.small)) {
@@ -25,7 +24,6 @@ internal fun ValueSummary(valuation: InvestmentValuation) {
     }
 }
 
-// S-20: the label, the current value, the gain and the last update, one under the other
 @Composable
 private fun ValueLines(valuation: InvestmentValuation) {
     val colors = FintrackTheme.colors
@@ -44,7 +42,6 @@ private fun ValueLines(valuation: InvestmentValuation) {
     UpdateLines(valuation)
 }
 
-// S-20: the gain line under the value, then the day of the last update, or "belum diperbarui"
 @Composable
 private fun UpdateLines(valuation: InvestmentValuation) {
     val small = FintrackTheme.spacing.xSmall
@@ -67,7 +64,6 @@ private fun UpdateLines(valuation: InvestmentValuation) {
     )
 }
 
-// S-20: the Modal and the Untung stats; a loss is shown in the expense colour without a plus
 @Composable
 private fun ValueStats(valuation: InvestmentValuation) {
     val colors = FintrackTheme.colors

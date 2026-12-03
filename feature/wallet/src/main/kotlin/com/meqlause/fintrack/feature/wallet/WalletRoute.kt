@@ -8,7 +8,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.model.WalletType
 
-// DOC-03, FR-010: stateful entry of S-09; the only composable that touches WalletViewModel
 @Composable
 public fun WalletRoute(
     onOpenDetail: (WalletId, WalletType) -> Unit,
@@ -28,7 +27,6 @@ public fun WalletRoute(
     )
 }
 
-// FR-010..016: the view model's actions and the host's links gathered for the screen
 private fun walletCallbacks(
     viewModel: WalletViewModel,
     host: WalletCallbacks.ListLinks,

@@ -13,7 +13,6 @@ import org.robolectric.RobolectricTestRunner
 class NotificationAccessTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
 
-    // FR-003 AC: access counts as granted only when a listener of this app is enabled in the system settings
     @Test
     fun `given no listener enabled when checked then access is not granted (FR-003)`() {
         assertThat(NotificationAccess.isGranted(context)).isFalse()

@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.feature.credit.instalment.InstalmentRow
 import java.time.LocalDate
 
-// FR-131, FR-138, S-14: what the credit wallet detail shows; Missing when the id is not a credit wallet
 internal sealed interface CreditDetailUiState {
     data object Loading : CreditDetailUiState
 
@@ -32,13 +31,11 @@ internal sealed interface CreditDetailUiState {
     }
 }
 
-// S-14: the wallet name and whether it is a card or a paylater
 internal data class CreditIdentity(
     val name: String,
     val type: WalletType,
 )
 
-// S-14: the terms, the bill and the two money figures the limit bar shows
 internal data class CreditFigures(
     val terms: CreditTerms,
     val statement: StatementSummary,
@@ -46,7 +43,6 @@ internal data class CreditFigures(
     val availableLimit: Money,
 )
 
-// S-15: the wallets the bill can be paid from and the draft of the payment in progress
 internal data class PayState(
     val sources: List<PaySource>,
     val payDraft: PayDraft?,

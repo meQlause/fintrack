@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.budget.component.BudgetEditorSheet
 import com.meqlause.fintrack.feature.budget.component.BudgetStatusCard
 
-// FR-070..074, S-11: stateless Anggaran screen; the overall card, rows and editor come from BudgetUiState
 @Composable
 internal fun BudgetScreen(
     state: BudgetUiState,
@@ -48,7 +47,6 @@ internal fun BudgetScreen(
     }
 }
 
-// S-11: Loading shows nothing, no budget at all shows the empty state, otherwise the overall card and the rows
 @Composable
 private fun BudgetBody(
     state: BudgetUiState,
@@ -79,7 +77,6 @@ private fun BudgetBody(
     }
 }
 
-// FR-071: the overall line first, then one line per category budget
 @Composable
 private fun BudgetRows(
     state: BudgetUiState,
@@ -99,7 +96,6 @@ private fun BudgetRows(
     }
 }
 
-// FR-071: one budget line; its title is the category name, or the overall label when there is none
 @Composable
 private fun BudgetRowCard(
     budgetRow: BudgetRow,

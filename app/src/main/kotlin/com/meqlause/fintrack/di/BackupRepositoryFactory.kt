@@ -12,7 +12,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 
-/** FR-110, FR-111, DOC-11: builds the encrypted backup repository and stamps it with the installed version name. */
 internal class BackupRepositoryFactory
     @Inject
     constructor(
@@ -23,7 +22,6 @@ internal class BackupRepositoryFactory
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         @param:ApplicationContext private val context: Context,
     ) {
-        /** FR-110: the backup repository used by export and restore. */
         fun create(): BackupRepository =
             FileBackupRepository(
                 store = store,

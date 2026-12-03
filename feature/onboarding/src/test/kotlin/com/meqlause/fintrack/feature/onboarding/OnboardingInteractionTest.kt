@@ -18,7 +18,6 @@ class OnboardingInteractionTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // FR-001 AC: "Lewati" on the welcome page sends the skip action, which moves on to the required wallet step
     @Test
     fun `given welcome page when skip is tapped then the skip action is sent (FR-001)`() {
         val actions = mutableListOf<OnboardingAction>()
@@ -29,7 +28,6 @@ class OnboardingInteractionTest {
         assertThat(actions).containsExactly(OnboardingAction.SkipIntro)
     }
 
-    // FR-002: the keypad digits are sent as typed, so the balance follows the keypad
     @Test
     fun `given wallet page when a keypad digit is tapped then the digit action is sent (FR-002)`() {
         val actions = mutableListOf<OnboardingAction>()

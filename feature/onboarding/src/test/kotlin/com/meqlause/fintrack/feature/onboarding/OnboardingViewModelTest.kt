@@ -15,7 +15,6 @@ class OnboardingViewModelTest {
 
     private val fixture = OnboardingFixture()
 
-    // FR-001 AC: onboarding opens on the welcome page
     @Test
     fun `given onboarding opened when first shown then the welcome page is shown (FR-001)`() =
         runTest {
@@ -26,7 +25,6 @@ class OnboardingViewModelTest {
             }
         }
 
-    // FR-001 AC: at most four pages, in the order welcome, wallet, notification, security
     @Test
     fun `given onboarding when continued page by page then four pages are shown in order (FR-001)`() =
         runTest {
@@ -55,7 +53,6 @@ class OnboardingViewModelTest {
             }
         }
 
-    // FR-003 AC: the notification step reflects the access state checked when the user returns from settings
     @Test
     fun `given notification access not granted when checked then the step shows it as not active (FR-003)`() =
         runTest {
@@ -105,7 +102,6 @@ class OnboardingViewModelTest {
             }
         }
 
-    // FR-003 AC: skipping notification access and PIN still completes onboarding
     @Test
     fun `given notification and PIN skipped when finished then onboarding completes (FR-003)`() =
         runTest {
@@ -126,7 +122,6 @@ class OnboardingViewModelTest {
             }
         }
 
-    // FR-001 AC: after onboarding the Dashboard is shown, which the route does on the completed state
     @Test
     fun `given onboarding finished when completed then the completed state is emitted for navigation (FR-001)`() =
         runTest {

@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-030, FR-031, S-04: "Kategori" over the picked name with its tinted tile and a chevron; opens the drawer
 @Composable
 internal fun EditCategoryCard(
     state: EditTransactionUiState,

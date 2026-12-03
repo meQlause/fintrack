@@ -11,9 +11,7 @@ import com.meqlause.fintrack.core.model.WalletStatus
 import com.meqlause.fintrack.core.model.WalletTerms
 import java.time.Instant
 
-// FR-010, FR-011: turns the editor draft into the wallet model the repository stores
 internal object WalletDraftMapper {
-    // FR-010: a new wallet gets the default appearance of its type and the next place in the manual order
     fun newWallet(
         draft: WalletEditor,
         sortOrder: Int,
@@ -33,7 +31,6 @@ internal object WalletDraftMapper {
             audit = Audit(createdAt = currentTime, updatedAt = currentTime),
         )
 
-    // FR-011: an edit keeps the id, appearance, order, archive state and creation time of the stored wallet
     fun applyTo(
         wallet: Wallet,
         draft: WalletEditor,
@@ -47,11 +44,9 @@ internal object WalletDraftMapper {
             audit = wallet.audit.copy(updatedAt = currentTime),
         )
 
-    // FR-010: the next place in the manual order
     fun nextSortOrder(existingWallets: List<Wallet>): Int =
         (existingWallets.maxOfOrNull { it.profile.sortOrder } ?: -1) + 1
 
-    // FR-012: the wallet archived or restored; only the flag and the update time change
     fun archived(
         wallet: Wallet,
         archived: Boolean,
@@ -62,21 +57,18 @@ internal object WalletDraftMapper {
             audit = wallet.audit.copy(updatedAt = currentTime),
         )
 
-    // FR-170: the investment kind applies to investment wallets only
     private fun kindOf(draft: WalletEditor): WalletKind =
         WalletKind(
             type = draft.type,
             investKind = if (draft.isInvestment) draft.investKind else null,
         )
 
-    // FR-010: the opening balance (FR-011 recalculates balances from it) and the credit terms, if any
     private fun termsOf(draft: WalletEditor): WalletTerms =
         WalletTerms(
             initialBalance = Money(draft.initialBalance.toLongOrNull() ?: 0L),
             credit = creditOf(draft),
         )
 
-    // FR-139: card and paylater wallets store their limit and days; a missing limit is rejected before this point
     private fun creditOf(draft: WalletEditor): CreditTerms? {
         if (!draft.isCredit) return null
         return CreditTerms(

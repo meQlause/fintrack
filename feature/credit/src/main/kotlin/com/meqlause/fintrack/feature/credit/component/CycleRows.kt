@@ -20,7 +20,6 @@ import com.meqlause.fintrack.feature.credit.R
 import com.meqlause.fintrack.feature.credit.detail.CreditDay
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-138, S-14: the statement and due days; each row opens the day grid drawer and edits the day at any time
 @Composable
 internal fun CycleRows(
     terms: CreditTerms,
@@ -47,7 +46,6 @@ internal fun CycleRows(
     }
 }
 
-// S-14: what one cycle row shows, its label, day, note and icon
 private data class CycleInfo(
     val label: String,
     val dayNumber: Int,
@@ -55,7 +53,6 @@ private data class CycleInfo(
     val iconRes: Int,
 )
 
-// S-14: a grey icon square, the label over "Tanggal 15", the note and a chevron
 @Composable
 private fun CycleRow(
     info: CycleInfo,
@@ -79,7 +76,6 @@ private fun CycleRow(
     }
 }
 
-// S-14: the note and the chevron at the end of a cycle row
 @Composable
 private fun CycleTrailing(note: String) {
     Text(

@@ -19,7 +19,6 @@ import com.meqlause.fintrack.feature.investment.component.ActivityRow
 import com.meqlause.fintrack.feature.investment.component.AllocationCard
 import com.meqlause.fintrack.feature.investment.component.PortfolioHero
 
-// S-08: the list area; while loading it is blank, without accounts it shows the empty state
 @Composable
 internal fun InvestmentBody(
     portfolio: InvestmentPortfolio?,
@@ -33,7 +32,6 @@ internal fun InvestmentBody(
     }
 }
 
-// S-08: "Belum ada investasi" with the add action below the screen
 @Composable
 private fun EmptyBody(modifier: Modifier) {
     EmptyState(
@@ -47,7 +45,6 @@ private fun EmptyBody(modifier: Modifier) {
     )
 }
 
-// S-08: total and allocation, then the accounts and the newest activity
 @Composable
 private fun PortfolioList(
     portfolio: InvestmentPortfolio,
@@ -70,7 +67,6 @@ private fun PortfolioList(
     }
 }
 
-// S-08: every account of the portfolio, each one opens its detail
 @Composable
 private fun AccountsGroup(
     portfolio: InvestmentPortfolio,
@@ -87,7 +83,6 @@ private fun AccountsGroup(
     }
 }
 
-// S-08: the newest activity of the portfolio, named with the account it belongs to
 @Composable
 private fun RecentGroup(portfolio: InvestmentPortfolio) {
     val names = portfolio.accounts.associate { it.wallet.walletId to it.wallet.profile.name }

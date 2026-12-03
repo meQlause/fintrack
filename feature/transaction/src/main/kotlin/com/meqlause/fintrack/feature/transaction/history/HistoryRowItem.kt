@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.Appearance
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.TransactionType
 
-// FR-036: one transaction line of the list, already reduced to what the row shows
 internal data class HistoryRowItem(
     val transactionId: Long,
     val type: TransactionType,

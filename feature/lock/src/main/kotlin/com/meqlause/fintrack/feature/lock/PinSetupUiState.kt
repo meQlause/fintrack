@@ -1,6 +1,5 @@
 package com.meqlause.fintrack.feature.lock
 
-// FR-100, DOC-10: what the PIN setup screen renders; the recovery warning is shown on the new-PIN step
 internal data class PinSetupUiState(
     val prompt: PinSetupPrompt = PinSetupPrompt(),
     val digits: String = "",

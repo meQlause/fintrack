@@ -16,11 +16,9 @@ import com.meqlause.fintrack.core.ui.shortcut.ShortcutTileParams
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-040..043, FR-137: fixed Beranda states for the Compose tests, one per interesting combination
 internal object HomeFixtures {
     private val zero = Money(0L)
 
-    // a full Beranda: every bill status, a credit and a zero-balance wallet, categories, recent rows and shortcuts
     fun rich(
         hidden: Boolean = false,
         drawer: HomeDrawer? = null,
@@ -47,7 +45,6 @@ internal object HomeFixtures {
                 ),
         )
 
-    // an empty Beranda: no wallets, rows or bills, with the net given so the summary sign can be tested
     fun empty(
         hidden: Boolean = false,
         drawer: HomeDrawer? = null,
@@ -165,7 +162,6 @@ internal object HomeFixtures {
     private const val EXPENSE_RUPIAH = 400_000L
 }
 
-// the variations below change one block of a fixed Beranda state, so tests read as a single difference
 internal fun HomeUiState.Success.withRemoved(entry: QuickEntry?): HomeUiState.Success =
     copy(extras = extras.copy(removedShortcut = entry))
 

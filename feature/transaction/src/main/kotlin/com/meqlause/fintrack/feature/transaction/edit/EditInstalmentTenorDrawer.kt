@@ -15,7 +15,6 @@ private const val TENOR_HALF_YEAR = 6
 private const val TENOR_YEAR = 12
 private val TENOR_OPTIONS = listOf(TENOR_SHORT, TENOR_HALF_YEAR, TENOR_YEAR)
 
-// FR-140, S-04: the tenor drawer; 3, 6 and 12 months, or "Lainnya" to type any tenor from 2 to 36 on the keypad
 @Composable
 internal fun EditInstalmentTenorDrawer(
     state: EditTransactionUiState,
@@ -42,7 +41,6 @@ internal fun EditInstalmentTenorDrawer(
     }
 }
 
-// FR-140: the monthly portion beside each tenor, once an amount is typed
 @Composable
 private fun monthlyLabel(
     state: EditTransactionUiState,

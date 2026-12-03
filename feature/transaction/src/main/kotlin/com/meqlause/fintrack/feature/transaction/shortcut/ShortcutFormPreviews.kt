@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.QuickEntryId
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.feature.transaction.edit.sampleCatalog
 
-// FR-039, S-03: a half-filled expense shortcut on BCA, as the owner would see "Pintasan baru"
 internal fun shortcutFormSample(): ShortcutFormUiState =
     ShortcutFormUiState(
         draft =
@@ -22,7 +21,6 @@ internal fun shortcutFormSample(): ShortcutFormUiState =
         catalog = sampleCatalog(),
     )
 
-// FR-039: the same shortcut opened for editing
 internal fun shortcutFormEditSample(): ShortcutFormUiState =
     shortcutFormSample().withStatus { copy(editedId = QuickEntryId(1L)) }
 

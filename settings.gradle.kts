@@ -1,4 +1,3 @@
-// DOC-03: root settings; repositories are declared here only (FAIL_ON_PROJECT_REPOS)
 pluginManagement {
     includeBuild("build-logic")
     repositories {
@@ -18,7 +17,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "fintrack"
 
-// DOC-03: every module of the module list; dependency edges live in each module's build file
 include(":app")
 include(":baselineprofile")
 include(

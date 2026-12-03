@@ -7,7 +7,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** FR-083, DOC-07: the notification parsers; app-specific parsers are listed here as they are added (T5.3). */
 @Module
 @InstallIn(SingletonComponent::class)
 object ParserModule {

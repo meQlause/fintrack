@@ -10,7 +10,6 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 
-// FR-017, S-19: this month's Masuk, Keluar and count of one wallet plus the spending of each day for the bar chart
 internal data class WalletDetailStats(
     val inflow: Money,
     val outflow: Money,
@@ -23,7 +22,6 @@ internal data class WalletDetailStats(
         val EMPTY =
             WalletDetailStats(inflow = Money(0L), outflow = Money(0L), count = 0, perDay = emptyList(), today = 0)
 
-        // S-19: money counts as incoming when it lands on the wallet (income, borrowed, collected, transfer in)
         fun from(
             walletId: WalletId,
             related: List<Transaction>,

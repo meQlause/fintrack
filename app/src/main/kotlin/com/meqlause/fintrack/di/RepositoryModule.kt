@@ -48,7 +48,6 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** DOC-03, ADR-007: repository interfaces from core:domain, implemented by the Local repositories in core:data. */
 @Module
 @InstallIn(SingletonComponent::class)
 object RepositoryModule {
@@ -75,13 +74,11 @@ object RepositoryModule {
     fun provideSettingsRepository(dataSource: SettingsDataSource): SettingsRepository =
         LocalSettingsRepository(dataSource)
 
-    // FR-140: instalment plans, read by the credit wallet detail (FR-131)
     @Provides
     @Singleton
     fun provideInstallmentPlanRepository(installmentPlanDao: InstallmentPlanDao): InstallmentPlanRepository =
         LocalInstallmentPlanRepository(installmentPlanDao)
 
-    // FR-084 … FR-091: detection pipeline storage
     @Provides
     @Singleton
     fun provideInboxRepository(inboxItemDao: InboxItemDao): InboxRepository = LocalInboxRepository(inboxItemDao)
@@ -96,7 +93,6 @@ object RepositoryModule {
     fun provideMonitoredAppRepository(monitoredAppDao: MonitoredAppDao): MonitoredAppRepository =
         LocalMonitoredAppRepository(monitoredAppDao)
 
-    // FR-070, FR-073: budgets and their sent-alert log
     @Provides
     @Singleton
     fun provideBudgetRepository(budgetDao: BudgetDao): BudgetRepository = LocalBudgetRepository(budgetDao)
@@ -106,18 +102,15 @@ object RepositoryModule {
     fun provideBudgetAlertLogRepository(alertLogDao: BudgetAlertLogDao): BudgetAlertLogRepository =
         LocalBudgetAlertLogRepository(alertLogDao)
 
-    // FR-150 … FR-158: loans; their repayments are transactions with the loan id
     @Provides
     @Singleton
     fun provideLoanRepository(loanDao: LoanDao): LoanRepository = LocalLoanRepository(loanDao)
 
-    // FR-172, BR-054: manual valuations of investment wallets
     @Provides
     @Singleton
     fun provideValuationRepository(valuationEntryDao: ValuationEntryDao): ValuationRepository =
         LocalValuationRepository(valuationEntryDao)
 
-    // BR-011: a confirmed item writes its transaction and status in one Room transaction
     @Provides
     @Singleton
     fun provideAtomicRunner(database: FintrackDatabase): AtomicRunner = RoomAtomicRunner(database)

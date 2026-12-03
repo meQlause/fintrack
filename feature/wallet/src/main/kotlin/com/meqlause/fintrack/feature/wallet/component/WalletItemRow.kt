@@ -15,7 +15,6 @@ import com.meqlause.fintrack.core.designsystem.theme.LargeText
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.wallet.WalletItem
 
-// FR-014, FR-017, S-09: one wallet row inside its group card; a tap opens S-19, a long press opens the editor
 @Composable
 internal fun WalletItemRow(
     item: WalletItem,
@@ -48,7 +47,6 @@ internal fun WalletItemRow(
     }
 }
 
-// FR-014: the balance of a wallet, never cut
 @Composable
 private fun WalletBalance(item: WalletItem) {
     Text(

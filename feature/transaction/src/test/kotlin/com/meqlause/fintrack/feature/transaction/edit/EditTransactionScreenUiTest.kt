@@ -23,7 +23,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-033 AC, S-04: the add sheet is usable in at most four taps from the FAB — digit, category and Simpan
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h720dp")
@@ -31,7 +30,6 @@ class EditTransactionScreenUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    /** FR-033 AC: keypad digit, category drawer and Simpan save an expense; the sheet reports four events. */
     @Test
     fun givenPreselectedWalletWhenDigitCategoryAndSaveTappedThenExpenseIsSaved() {
         val events = mutableListOf<EditTransactionEvent>()
@@ -56,7 +54,6 @@ class EditTransactionScreenUiTest {
         assertTrue(events.last() == EditTransactionEvent.SaveRequested)
     }
 
-    /** S-04: validation messages are shown in Indonesian under the amount. */
     @Test
     fun givenCategoryErrorWhenSheetShownThenIndonesianMessageIsDisplayed() {
         composeRule.setContent {
@@ -71,7 +68,6 @@ class EditTransactionScreenUiTest {
         composeRule.onAllNodesWithText("Pilih kategori").assertCountEquals(2)
     }
 
-    /** BR-003: a transfer lays out Dari and Ke side by side, and the swap control is present. */
     @Test
     fun givenTransferWhenSheetShownThenSourceAndTargetCardsAreDisplayed() {
         composeRule.setContent {
@@ -92,7 +88,6 @@ class EditTransactionScreenUiTest {
         return sample.copy(form = sample.form.copy(rupiahDigits = "").withRoute { copy(categoryId = null) })
     }
 
-    // Test-only reducer: applies the events this sheet emits to a plain state, the way the ViewModel would
     private fun reduce(
         state: EditTransactionUiState,
         event: EditTransactionEvent,

@@ -5,7 +5,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.lock.navigation.PinSetupMode
 
-// S-02, FR-100: preview and screenshot host for the lock screen with a wrong PIN and six digits typed
 @Composable
 internal fun LockPreviewScreen(darkTheme: Boolean) {
     FintrackTheme(darkTheme = darkTheme) {
@@ -17,7 +16,6 @@ internal fun LockPreviewScreen(darkTheme: Boolean) {
     }
 }
 
-// S-12, FR-100: preview and screenshot host for the PIN setup on the new-PIN step
 @Composable
 internal fun PinSetupPreviewScreen(darkTheme: Boolean) {
     FintrackTheme(darkTheme = darkTheme) {

@@ -23,7 +23,6 @@ import com.meqlause.fintrack.core.designsystem.theme.LargeText
 import com.meqlause.fintrack.core.domain.networth.NetWorth
 import com.meqlause.fintrack.feature.wallet.R
 
-// BR-053, FR-161, S-09: the segmented Aset vs Utang bar and the two columns of parts (prototype .card, 16 px padding)
 @Composable
 internal fun WalletNetWorthCard(
     netWorth: NetWorth,
@@ -38,7 +37,6 @@ internal fun WalletNetWorthCard(
     }
 }
 
-// BR-053: segments sized by their share, 2 px apart, in a 10 px pill; an empty bar keeps its track
 @Composable
 private fun NetWorthBar(parts: List<NetWorthPart>) {
     Row(
@@ -62,7 +60,6 @@ private fun NetWorthBar(parts: List<NetWorthPart>) {
     }
 }
 
-// BR-053, NFR-010: the Aset and the Utang column side by side, stacked at large font sizes
 @Composable
 private fun NetWorthColumns(parts: NetWorthParts) {
     if (LargeText.isOn) {
@@ -72,7 +69,6 @@ private fun NetWorthColumns(parts: NetWorthParts) {
     }
 }
 
-// BR-053: the two columns share the width, with a hairline between
 @Composable
 private fun SideBySideNetWorthColumns(parts: NetWorthParts) {
     Row(
@@ -94,7 +90,6 @@ private fun SideBySideNetWorthColumns(parts: NetWorthParts) {
     }
 }
 
-// NFR-010: one column over the other, each with the full width, so no label is cut
 @Composable
 private fun StackedNetWorthColumns(parts: NetWorthParts) {
     Column(modifier = Modifier.fillMaxWidth().padding(top = FintrackScreenSizes.rowPaddingHorizontal)) {
@@ -108,7 +103,6 @@ private fun StackedNetWorthColumns(parts: NetWorthParts) {
     }
 }
 
-// BR-053: the Aset column, its total in the income colour
 @Composable
 private fun assetSide(parts: NetWorthParts): NetWorthSide =
     NetWorthSide(
@@ -118,7 +112,6 @@ private fun assetSide(parts: NetWorthParts): NetWorthSide =
         isDebt = false,
     )
 
-// BR-053: the Utang column, its total in the expense colour
 @Composable
 private fun debtSide(parts: NetWorthParts): NetWorthSide =
     NetWorthSide(

@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.Role
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-09, S-03: one 40 px round icon button of the Beranda header; an optional dot marks pending items
 @Composable
 internal fun HomeHeaderButton(
     iconRes: Int,

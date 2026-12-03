@@ -18,7 +18,6 @@ class AppStartViewModel
     constructor(
         shouldShowOnboarding: ShouldShowOnboardingUseCase,
     ) : ViewModel() {
-        /** FR-001: the first stored answer only; later changes must not rebuild the NavHost mid-onboarding. */
         val showOnboarding: StateFlow<Boolean?> =
             shouldShowOnboarding()
                 .take(1)

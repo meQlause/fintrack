@@ -17,7 +17,6 @@ class OnboardingRouteTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // FR-001 AC: after onboarding the Dashboard is shown, so the route reports completion once the flow ends
     @Test
     fun `given the onboarding steps tapped to the end when finished then the route reports completion (FR-001)`() {
         var finished = false

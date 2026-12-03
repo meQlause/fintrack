@@ -34,7 +34,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 import java.time.YearMonth
 
-// BR-010, FR-036, S-05: the picked year, then its twelve months in one row with a pill under the selected month
 @Composable
 internal fun HistoryMonthStrip(
     month: YearMonth,
@@ -46,7 +45,6 @@ internal fun HistoryMonthStrip(
     }
 }
 
-// BR-010: the row opens scrolled to the selected month, so the current month is on screen
 @Composable
 private fun MonthPills(
     month: YearMonth,
@@ -76,7 +74,6 @@ private fun MonthPills(
     }
 }
 
-// S-05: the dark pill that slides under the selected month
 @Composable
 private fun PillIndicator(offset: Dp) {
     Box(
@@ -89,7 +86,6 @@ private fun PillIndicator(offset: Dp) {
     )
 }
 
-// BR-010: the twelve month names; a dot marks a month that has records
 @Composable
 private fun PillRow(
     month: YearMonth,

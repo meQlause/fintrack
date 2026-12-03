@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-100: PIN is a switch, turning it on starts the setup and turning it off asks for the current PIN
 @Composable
 internal fun SecurityRows(
     state: SettingsUiState,
@@ -50,7 +49,6 @@ internal fun SecurityRows(
     )
 }
 
-// FR-100: turning the PIN on starts the setup, turning it off asks for the current PIN first
 @Composable
 private fun PinSwitch(
     enabled: Boolean,
@@ -63,7 +61,6 @@ private fun PinSwitch(
     )
 }
 
-// FR-123: "Offline · v0.1" under the last card; tapping it opens Tentang Fintrack
 @Composable
 internal fun SettingsFooter(
     version: String,

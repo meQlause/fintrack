@@ -18,7 +18,6 @@ internal class AppThemeViewModel
     constructor(
         settings: SettingsRepository,
     ) : ViewModel() {
-        // FR-120: SYSTEM until the stored choice arrives, then every change from S-12
         val themeMode: StateFlow<ThemeMode> =
             settings
                 .observe()

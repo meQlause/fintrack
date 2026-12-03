@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.model.WalletType
 import org.junit.Test
 import java.time.Instant
 
-// FR-010, FR-011, FR-139, FR-170, S-09: the pure rules of the wallet editor, its labels and its mapping
 class WalletLogicTest {
     private val stamp = Instant.parse("2026-11-23T00:00:00Z")
 
@@ -39,7 +38,6 @@ class WalletLogicTest {
             audit = Audit(Instant.EPOCH, Instant.EPOCH),
         )
 
-    /** S-09: every wallet type, group and investment kind has a label, a group and an appearance. */
     @Test
     fun `given every type when labelled and grouped then each is covered (S-09)`() {
         val labels = WalletType.entries.map { WalletLabels.type(it) }
@@ -54,7 +52,6 @@ class WalletLogicTest {
         }
     }
 
-    /** FR-011: the draft of a stored credit wallet carries its limit, days and flags. */
     @Test
     fun `given a stored credit wallet when its draft is made then it carries the stored terms (FR-011)`() {
         val credit = CreditTerms(Money(5_000_000L), statementDay = 20, dueDay = 5)
@@ -68,7 +65,6 @@ class WalletLogicTest {
         assertThat(draft.isInvestment).isFalse()
     }
 
-    /** FR-010: a new draft starts as cash with day defaults; every setter changes only its own part. */
     @Test
     fun `given a new draft when its parts are set then each setter changes its own part (FR-010)`() {
         val draft = WalletEditor.forNew()
@@ -90,7 +86,6 @@ class WalletLogicTest {
         assertThat(failed.withCreditLimit("1").limitError).isFalse()
     }
 
-    /** FR-010, FR-011: a new wallet and an edit keep the right parts of the draft and the stored wallet. */
     @Test
     fun `given drafts when mapped then new wallets and edits keep the right parts (FR-011)`() {
         val credit = CreditTerms(Money(5_000_000L), statementDay = 20, dueDay = 5)
@@ -120,7 +115,6 @@ class WalletLogicTest {
         assertThat(WalletDraftMapper.archived(stored, archived = true, currentTime = stamp).status.isArchived).isTrue()
     }
 
-    /** S-09: the callbacks of a screen without wiring do nothing and never fail. */
     @Test
     fun `given default callbacks when invoked then they do nothing (S-09)`() {
         val callbacks = WalletCallbacks()

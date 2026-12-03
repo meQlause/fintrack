@@ -18,7 +18,6 @@ import com.meqlause.fintrack.core.testing.time.FakeClock
 import org.junit.Test
 import java.time.Instant
 
-// FR-017, S-19: this month's Masuk, Keluar, count and per-day spending of one wallet
 class WalletDetailStatsTest {
     private val clock = FakeClock(Instant.parse("2026-11-22T08:00:00Z"))
     private val audit = Audit(createdAt = Instant.EPOCH, updatedAt = Instant.EPOCH)
@@ -40,7 +39,6 @@ class WalletDetailStatsTest {
             timing = Timing(occurredAt = Instant.parse("$stamp:00Z"), audit = audit),
         )
 
-    // S-19: income lands as Masuk, expense and a transfer out as Keluar; other months are ignored
     @Test
     fun givenMixedTransactionsWhenSummarisedThenOnlyThisMonthCountsByDirection() {
         val rows =

@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.designsystem.component.LocalSheetPortal
 import com.meqlause.fintrack.core.designsystem.component.UndoSlot
 import com.meqlause.fintrack.core.ui.R as UiR
 
-// FR-030..FR-034, S-04: the add or edit sheet; stateless, so previews and UI tests drive it with plain values
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun EditTransactionScreen(
@@ -25,7 +24,6 @@ internal fun EditTransactionScreen(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // DOC-08: these screens are their own modal window, so their sheets and drawers stay inside it
     CompositionLocalProvider(LocalSheetPortal provides null) {
         ModalBottomSheet(
             onDismissRequest = onDismiss,
@@ -47,7 +45,6 @@ internal fun EditTransactionScreen(
     }
 }
 
-// S-04: the form, or the wallet or shortcut drawer that replaces it while one is open
 @Composable
 private fun EditTransactionSheetContent(
     state: EditTransactionUiState,

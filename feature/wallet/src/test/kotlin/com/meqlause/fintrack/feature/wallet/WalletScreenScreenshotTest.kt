@@ -14,7 +14,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// FR-010..016, S-09: screenshot references of the Dompet previews in light and dark themes
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h844dp")
@@ -70,7 +69,6 @@ class WalletScreenScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/WalletTypePicker_dark.png")
     }
 
-    // FR-010, NFR-010: font scale 2.0 variant rendered from its own preview
     @Test
     fun `given font scale 2 when rendered then the wallet screen matches the reference (NFR-010)`() {
         composeRule.setContent { WithFontScaleTwo { WalletFontScalePreview() } }

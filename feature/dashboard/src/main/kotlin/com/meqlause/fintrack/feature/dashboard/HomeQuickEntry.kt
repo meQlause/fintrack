@@ -41,7 +41,6 @@ private const val DASH_ON = 10f
 private const val DASH_OFF = 8f
 private val DASH_INTERVALS = floatArrayOf(DASH_ON, DASH_OFF)
 
-// DOC-09, S-03, FR-039: "Catat cepat" row of shortcut tiles, a dashed "Baru" tile and "Atur" for the manager drawer
 @Composable
 internal fun HomeQuickEntry(
     shortcuts: List<ShortcutTileParams>,
@@ -73,7 +72,6 @@ internal fun HomeQuickEntry(
     }
 }
 
-// FR-039: the dashed tile that opens the "Pintasan baru" form, as tall as the shortcut tiles beside it
 @Composable
 private fun NewShortcutTile(onClick: () -> Unit) {
     val dashColor = FintrackTheme.colors.surfaces.outline
@@ -95,7 +93,6 @@ private fun NewShortcutTile(onClick: () -> Unit) {
     }
 }
 
-// FR-039: the plus icon and its caption inside the dashed tile
 @Composable
 private fun NewShortcutLabel() {
     Icon(
@@ -112,7 +109,6 @@ private fun NewShortcutLabel() {
     )
 }
 
-// FR-039: the stroke is inset by half its width so the dashes are not cut by the tile edge
 private fun DrawScope.drawDashedOutline(
     color: Color,
     strokeWidth: Float,
@@ -128,7 +124,6 @@ private fun DrawScope.drawDashedOutline(
     )
 }
 
-// DOC-08: the "Catat cepat" caption and the primary "Atur" action, inset by the screen gutter plus 2 px
 @Composable
 private fun QuickEntryHeader(onManage: () -> Unit) {
     Row(

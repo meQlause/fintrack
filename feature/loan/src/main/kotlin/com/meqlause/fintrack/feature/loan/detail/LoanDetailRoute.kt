@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-// FR-155, S-17: stateful entry of the loan detail; it leaves the screen once the loan is deleted
 @Composable
 internal fun LoanDetailRoute(
     onBack: () -> Unit,

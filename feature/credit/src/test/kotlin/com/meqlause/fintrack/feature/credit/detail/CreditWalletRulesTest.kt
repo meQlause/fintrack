@@ -16,9 +16,7 @@ import com.meqlause.fintrack.core.model.WalletType
 import org.junit.Test
 import java.time.Instant
 
-// BR-039: credit wallets are never the source of a bill payment
 class CreditWalletRulesTest {
-    /** BR-039: only credit wallets are never offered as a bill source. */
     @Test
     fun `given credit wallets when sources are listed then they are excluded (BR-039)`() {
         val profile = WalletProfile("x", Appearance("wallet", "blue"), sortOrder = 0)

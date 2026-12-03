@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.credit.R
 
-// FR-142: the card name and the monthly portion of a plan, as "BCA Visa · Rp500.000/bln"
 @Composable
 internal fun InstalmentSubtitle(
     instalmentRow: InstalmentRow,

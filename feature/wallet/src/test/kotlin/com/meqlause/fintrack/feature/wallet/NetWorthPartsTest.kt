@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.feature.wallet.component.NetWorthParts
 import org.junit.Test
 
-// BR-043, BR-053: the Aset and Utang totals of the card follow the domain sums, negative Saldo included
 class NetWorthPartsTest {
     private fun netWorth(
         saldo: Long,

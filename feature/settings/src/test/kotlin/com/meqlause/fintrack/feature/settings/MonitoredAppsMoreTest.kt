@@ -31,7 +31,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-081, FR-082, S-13: the wallet drawer, the default wallet names and the switch of MonitoredAppsViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
 class MonitoredAppsMoreTest {
     private val dispatcher = StandardTestDispatcher()
@@ -67,7 +66,6 @@ class MonitoredAppsMoreTest {
             ),
         )
 
-    /** FR-082: the drawer lists live wallets, a pick names the default wallet, and the drawer closes. */
     @Test
     fun `given wallets when one is picked then the app appRow names it and archived ones are not offered (FR-082)`() =
         runTest(dispatcher) {
@@ -88,7 +86,6 @@ class MonitoredAppsMoreTest {
             assertThat(appRow.apps.first { it.packageName == BCA_APP }.defaultWalletName).isEqualTo("BCA")
         }
 
-    /** FR-082: dismissing the drawer closes it, and a pick without a drawer stores nothing. */
     @Test
     fun `given no drawer when a wallet is picked then nothing is stored and dismiss closes the drawer (FR-082)`() =
         runTest(dispatcher) {
@@ -102,7 +99,6 @@ class MonitoredAppsMoreTest {
             assertThat(model.state.first { it.apps.isNotEmpty() }.pickingPackage).isNull()
         }
 
-    /** FR-081: an app switched on can be switched off again, keeping its record. */
     @Test
     fun `given an enabled app when it is switched off then it is stored disabled (FR-081)`() =
         runTest(dispatcher) {
@@ -114,7 +110,6 @@ class MonitoredAppsMoreTest {
             assertThat(apps.find(BCA_APP)?.isEnabled).isEqualTo(false)
         }
 
-    /** FR-085: both diagnostic counts reach the state. */
     @Test
     fun `given recorded notices when the screen opens then both counts are shown (FR-085)`() =
         runTest(dispatcher) {

@@ -15,7 +15,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-120, S-12: a prototype .row of Pengaturan, 15 px label, muted value and chevron; the divider is its top border
 @Composable
 internal fun SettingsRow(
     label: String,

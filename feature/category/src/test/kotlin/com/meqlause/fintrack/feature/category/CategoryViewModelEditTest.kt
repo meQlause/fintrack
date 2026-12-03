@@ -28,7 +28,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-021..023, BR-007, BR-008: the editing, archiving and ordering paths of CategoryViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
 class CategoryViewModelEditTest {
     private val dispatcher = StandardTestDispatcher()
@@ -59,7 +58,6 @@ class CategoryViewModelEditTest {
         return category.copy(categoryId = repository.insert(category))
     }
 
-    /** FR-021: editing an existing category changes its name, icon and colour and keeps its id. */
     @Test
     fun `given a stored category when it is edited and saved then it is updated in place (FR-021)`() =
         runTest(dispatcher) {
@@ -77,7 +75,6 @@ class CategoryViewModelEditTest {
             assertThat(updated.profile.appearance).isEqualTo(Appearance("cart", "blue"))
         }
 
-    /** S-10: switching the tab shows the other kind and closes the editor; dismissing also closes it. */
     @Test
     fun `given an open editor when the tab changes or the editor is dismissed then it closes (S-10)`() =
         runTest(dispatcher) {
@@ -97,7 +94,6 @@ class CategoryViewModelEditTest {
             collector.cancel()
         }
 
-    /** BR-007: a used category offered for archive is archived on confirm, and left alone on dismiss. */
     @Test
     fun `given a used category when the offer is confirmed or dismissed then it is archived or kept (BR-007)`() =
         runTest(dispatcher) {
@@ -130,7 +126,6 @@ class CategoryViewModelEditTest {
             viewModel.confirmArchiveOffer()
         }
 
-    /** FR-021: an archived category can be restored. */
     @Test
     fun `given an archived category when it is restored then it is active again (FR-021)`() =
         runTest(dispatcher) {
@@ -149,7 +144,6 @@ class CategoryViewModelEditTest {
             ).isFalse()
         }
 
-    /** FR-023: moving down swaps with the next one; moving past the end changes nothing. */
     @Test
     fun `given two categories when the first moves down and the last moves down then only the first swaps (FR-023)`() =
         runTest(dispatcher) {
@@ -166,7 +160,6 @@ class CategoryViewModelEditTest {
             assertThat(again).isEqualTo(orders)
         }
 
-    /** FR-020: the route callbacks reach the ViewModel actions. */
     @Test
     fun `given the route callbacks when they are invoked then the view model reacts (FR-020)`() =
         runTest(dispatcher) {
@@ -198,7 +191,6 @@ class CategoryViewModelEditTest {
             collector.cancel()
         }
 
-    /** FR-021: edits and saves do nothing while no editor is open. */
     @Test
     fun `given no editor when fields change and save is pressed then nothing is stored (FR-021)`() =
         runTest(dispatcher) {
@@ -211,7 +203,6 @@ class CategoryViewModelEditTest {
             assertThat(repository.observeAll().first().size).isEqualTo(0)
         }
 
-    /** FR-023: the sort order of a new category is one past the largest stored one, or zero when none exist. */
     @Test
     fun `given stored categories when a new one is saved then it goes after them and the first one at zero (FR-023)`() =
         runTest(dispatcher) {

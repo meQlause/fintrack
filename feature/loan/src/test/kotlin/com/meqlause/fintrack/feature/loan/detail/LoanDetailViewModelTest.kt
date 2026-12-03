@@ -22,7 +22,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.LocalDate
 
-// FR-152, FR-155, FR-158, S-17: the loan detail ViewModel handles every event and reports every outcome
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoanDetailViewModelTest {

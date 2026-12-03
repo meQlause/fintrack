@@ -25,7 +25,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-// FR-036, FR-037, BR-010, S-05: filtering and row building of the Riwayat list
 class HistoryMappingTest {
     private val stamp = Instant.parse("2026-11-18T05:30:00Z")
     private val names =
@@ -52,7 +51,6 @@ class HistoryMappingTest {
 
     private val dayOne = LocalDate.parse("2026-11-18")
 
-    /** FR-037: each part of the filter narrows the list on its own. */
     @Test
     fun `given a transaction when the filters are set then each narrows on its own (FR-037)`() {
         val sample = spent()
@@ -67,7 +65,6 @@ class HistoryMappingTest {
         assertThat(sample.matches(HistoryFilter(categoryId = CategoryId(8L)), dayOne)).isFalse()
     }
 
-    /** FR-037: the search reads the note and the merchant, ignoring case. */
     @Test
     fun `given a note and a merchant when searched then either matches ignoring case (FR-037)`() {
         val sample = spent()
@@ -77,7 +74,6 @@ class HistoryMappingTest {
         assertThat(sample.matches(HistoryFilter(query = "  "), dayOne)).isTrue()
     }
 
-    /** BR-010: both ends of the period count, and the day is read in the device zone. */
     @Test
     fun `given a period when dates are checked then both ends are inclusive (BR-010)`() {
         val period = Period(LocalDate.parse("2026-11-01"), LocalDate.parse("2026-11-30"))
@@ -87,7 +83,6 @@ class HistoryMappingTest {
         assertThat(spent().dateIn(ZoneOffset.UTC)).isEqualTo(dayOne)
     }
 
-    /** FR-036: the row title falls back from merchant to note to category; transfers name both wallets. */
     @Test
     fun `given transactions when rows are built then title subtitle and look follow (FR-036)`() {
         val withMerchant = spent().toRowItem(names, ZoneOffset.UTC)

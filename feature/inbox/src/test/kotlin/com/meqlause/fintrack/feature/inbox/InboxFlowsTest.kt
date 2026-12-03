@@ -19,7 +19,6 @@ import org.junit.Rule
 import org.junit.Test
 import java.time.Duration
 
-// FR-087, FR-091, S-07: pairs, edits and resolved rows of the Kotak Masuk
 @OptIn(ExperimentalCoroutinesApi::class)
 class InboxFlowsTest {
     @get:Rule
@@ -27,7 +26,6 @@ class InboxFlowsTest {
 
     private val fixtures = InboxTestFixtures()
 
-    /** FR-091: a debit and a credit linked to each other show as one pair and become one transfer. */
     @Test
     fun `given a linked debit and credit when the pair is confirmed then one transfer is stored (FR-091)`() =
         runBlocking {
@@ -49,7 +47,6 @@ class InboxFlowsTest {
             assertThat(stored.single().movement.type).isEqualTo(TransactionType.TRANSFER)
         }
 
-    /** FR-091: splitting a pair shows its two items as two cards; unknown ids do nothing. */
     @Test
     fun `given a pair when it is split then two cards show and unknown ids are ignored (FR-091)`() =
         runBlocking {
@@ -71,7 +68,6 @@ class InboxFlowsTest {
             assertThat(split.pending.isEmpty).isFalse()
         }
 
-    /** FR-087: the chips change a card's wallet and category, and Catat stores the card as shown. */
     @Test
     fun `given a card when its chips are chosen then Catat stores an expense with them (FR-087)`() =
         runBlocking {
@@ -96,7 +92,6 @@ class InboxFlowsTest {
             assertThat(fixtures.transactions.observeAll().first()).hasSize(1)
         }
 
-    /** S-07: dismissing everything resolves all pending items; resolved rows are newest first within a week. */
     @Test
     fun `given pending and resolved items when listed then rows, labels and window follow the rules (S-07)`() =
         runBlocking {

@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.feature.loan.R
 import com.meqlause.fintrack.feature.loan.loanDateLabel
 
-// S-17: one loan row, an initial in a round badge, the person over the due line and a bar, the amount at the right
 @Composable
 internal fun LoanRowItem(
     loanRow: LoanListRow,
@@ -52,7 +51,6 @@ internal fun LoanRowItem(
     }
 }
 
-// S-17: the person's name, then the due line in the error colour when the loan is overdue, then the repayment bar
 @Composable
 private fun LoanRowTexts(loanRow: LoanListRow) {
     val dueColor =
@@ -78,7 +76,6 @@ private fun LoanRowTexts(loanRow: LoanListRow) {
     RepaymentBar(progress = loanRow.progress, modifier = Modifier.padding(top = FintrackTheme.spacing.small))
 }
 
-// S-17: the 38 px round badge with the first letter of the person
 @Composable
 private fun LoanAvatar(name: String) {
     Box(
@@ -97,7 +94,6 @@ private fun LoanAvatar(name: String) {
     }
 }
 
-// FR-153: the progress of repayments; the track is the surface variant, the fill the brand colour
 @Composable
 internal fun RepaymentBar(
     progress: Float,
@@ -112,7 +108,6 @@ internal fun RepaymentBar(
     }
 }
 
-// FR-154, FR-158: what the row says about the due date, or about a loan that is no longer open
 @Composable
 private fun dueText(loanRow: LoanListRow): String =
     when {

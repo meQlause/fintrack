@@ -8,13 +8,11 @@ import javax.inject.Inject
 
 private const val MAX_PERSON_LENGTH = 40
 
-// FR-150, FR-151, FR-158, S-04: the Pinjaman tab; a loan is opened on the sheet instead of a plain transaction
 internal class EditLoanController
     @Inject
     constructor(
         private val saveLoan: SaveLoanUseCase,
     ) {
-        /** FR-150: the loan and its opening movement are stored together; rule errors come back as on other tabs. */
         suspend fun store(state: EditTransactionUiState): SaveTransactionResult {
             val loan = requireNotNull(state.loan) { "the Pinjaman tab is open" }
             val draft =
@@ -29,7 +27,6 @@ internal class EditLoanController
             return saveLoan(draft)
         }
 
-        // S-04: one control of the Pinjaman block changed; the errors shown so far no longer apply
         fun reduce(
             state: EditTransactionUiState,
             change: LoanChange,
@@ -58,7 +55,6 @@ internal class EditLoanController
                 }
             }
 
-        // FR-158: the picked calendar day replaces the old one; "Tidak ada" clears the date
         private fun dueChosen(
             state: EditTransactionUiState,
             change: LoanChange.DuePicked,

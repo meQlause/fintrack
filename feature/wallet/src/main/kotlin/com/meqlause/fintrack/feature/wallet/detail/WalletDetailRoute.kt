@@ -7,7 +7,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-017, S-19: stateful entry of the wallet detail; the only composable that touches WalletDetailViewModel
 @Composable
 internal fun WalletDetailRoute(
     onBack: () -> Unit,

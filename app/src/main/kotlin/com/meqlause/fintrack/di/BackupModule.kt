@@ -18,7 +18,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import javax.inject.Singleton
 
-// DOC-11, FR-110, FR-111: wires the encrypted backup service and its file, store and I/O collaborators
 @Module
 @InstallIn(SingletonComponent::class)
 internal object BackupModule {

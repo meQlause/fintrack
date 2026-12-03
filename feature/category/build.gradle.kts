@@ -1,4 +1,3 @@
-// DOC-03: feature:category, S-10 categories (FR-020..023); depends on domain and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

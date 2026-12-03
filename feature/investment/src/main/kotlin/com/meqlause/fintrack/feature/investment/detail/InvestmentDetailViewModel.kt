@@ -33,13 +33,11 @@ internal class InvestmentDetailViewModel
         private val walletId = WalletId(savedStateHandle.toRoute<InvestmentDetailDestination>().walletId)
         private val valuation = MutableStateFlow<String?>(null)
 
-        // S-20: Loading until the first emission, then Missing (detail is null) or Success
         val state: StateFlow<InvestmentDetailUiState> =
             combine(observeDetail(walletId), valuation) { detail, digits ->
                 InvestmentDetailUiState(loaded = true, detail = detail, valuation = digits)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), InvestmentDetailUiState())
 
-        // FR-172: "Update nilai" opens the keypad prefilled with the current value
         fun openValuation() {
             val current =
                 state.value.detail
@@ -62,7 +60,6 @@ internal class InvestmentDetailViewModel
             valuation.update { digits -> digits?.let { KeypadDigits.backspace(it) } }
         }
 
-        // FR-172, BR-054: the sheet closes once the value is stored
         fun save() {
             val digits = valuation.value ?: return
             viewModelScope.launch {

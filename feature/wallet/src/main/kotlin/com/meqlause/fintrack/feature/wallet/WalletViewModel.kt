@@ -35,7 +35,6 @@ internal class WalletViewModel
         private val picker = MutableStateFlow<WalletPicker?>(null)
         private val archivedExpanded = MutableStateFlow(false)
 
-        // S-09: Loading until the first list arrives, then Empty or Success with the total and the sections
         val state: StateFlow<WalletUiState> =
             combine(
                 combine(wallets.observeAll(), wallets.observeBalances(), netWorth()) { all, balances, worth ->
@@ -48,22 +47,18 @@ internal class WalletViewModel
                 buildState(all, balances, worth, SheetView(draft, open, expanded))
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), WalletUiState.Loading)
 
-        // S-09: the archived section opens and closes in place
         fun toggleArchivedSection() {
             archivedExpanded.update { !it }
         }
 
-        // FR-010: opens the editor for a new wallet
         fun startCreate() {
             editor.value = WalletEditor.forNew()
         }
 
-        // FR-011: opens the editor for an existing wallet
         fun startEdit(item: WalletItem) {
             editor.value = WalletEditor.forWallet(item)
         }
 
-        // FR-010: closes the editor and any drawer it opened
         fun dismissEditor() {
             editor.value = null
             picker.value = null
@@ -77,24 +72,20 @@ internal class WalletViewModel
             picker.value = null
         }
 
-        // FR-010, FR-139: one change of the draft; a drawer result also closes the drawer
         fun edit(change: (WalletEditor) -> WalletEditor) {
             editor.update { draft -> draft?.let(change) }
         }
 
-        // FR-010, FR-170: a drawer result changes the draft and closes the drawer
         fun pick(change: (WalletEditor) -> WalletEditor) {
             edit(change)
             picker.value = null
         }
 
-        // FR-139: the statement or due day drawer result, depending on which drawer was open
         fun pickDay(pickedDay: Int) {
             val open = picker.value
             pick { it.withDay(open, pickedDay) }
         }
 
-        // FR-010, FR-011, FR-139: saves a new or edited wallet; a rejected name or limit keeps the editor open
         fun save() {
             val draft = editor.value ?: return
             val nameError = validator.validate(draft.name)
@@ -116,7 +107,6 @@ internal class WalletViewModel
             }
         }
 
-        // FR-012: archives or restores the wallet being edited; archived wallets leave the pickers, not history
         fun setArchivedEditing(archived: Boolean) {
             val walletId = editor.value?.walletId ?: return
             viewModelScope.launch {
@@ -146,7 +136,6 @@ internal class WalletViewModel
             )
         }
 
-        // S-09: the editor draft, the open drawer and the archived section, as the screen shows them
         private data class SheetView(
             val draft: WalletEditor?,
             val open: WalletPicker?,

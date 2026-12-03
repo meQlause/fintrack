@@ -18,7 +18,6 @@ import org.robolectric.annotation.Config
 class DefaultCategoryNamesTest {
     private val names = DefaultCategoryNames(ApplicationProvider.getApplicationContext<Context>())
 
-    // FR-004 AC: the default categories are seeded with their Indonesian names from the string resources (DOC-02)
     @Test
     fun `given default categories when named then the Indonesian name is read from the resources (FR-004)`() {
         assertThat(names.nameOf(DefaultCategory.FOOD_AND_DRINK)).isEqualTo("Makanan & Minuman")

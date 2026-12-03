@@ -26,7 +26,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-020..023, BR-008: CategoryViewModel against the fake repository
 @OptIn(ExperimentalCoroutinesApi::class)
 class CategoryViewModelTest {
     private val dispatcher = StandardTestDispatcher()
@@ -41,7 +40,6 @@ class CategoryViewModelTest {
         Dispatchers.resetMain()
     }
 
-    // FR-020: with no category of the tab, the state is Empty for that kind
     @Test
     fun givenNoCategoriesWhenScreenOpensThenStateIsEmpty() =
         runTest {
@@ -54,7 +52,6 @@ class CategoryViewModelTest {
             collector.cancel()
         }
 
-    // FR-021: saving a new category with a name stores it under the selected kind
     @Test
     fun givenNewDraftWhenSavedThenCategoryIsStored() =
         runTest {
@@ -71,7 +68,6 @@ class CategoryViewModelTest {
             assertThat(stored.first().profile.kind).isEqualTo(CategoryKind.EXPENSE)
         }
 
-    // FR-021: a blank name keeps the editor open and stores nothing
     @Test
     fun givenBlankNameWhenSavedThenNothingIsStored() =
         runTest {
@@ -86,7 +82,6 @@ class CategoryViewModelTest {
             assertThat(repository.observeAll().first()).isEqualTo(emptyList())
         }
 
-    // BR-008: a category no row refers to is deleted outright
     @Test
     fun givenUnusedCategoryWhenDeleteRequestedThenItIsRemoved() =
         runTest {
@@ -100,7 +95,6 @@ class CategoryViewModelTest {
             assertThat(repository.observeAll().first()).isEqualTo(emptyList())
         }
 
-    // BR-008, FR-022: a referenced category is kept and the archive offer is raised instead
     @Test
     fun givenUsedCategoryWhenDeleteRequestedThenArchiveOfferIsRaised() =
         runTest {
@@ -129,7 +123,6 @@ class CategoryViewModelTest {
             collector.cancel()
         }
 
-    // FR-023: moving a category up swaps its sort order with the one above it
     @Test
     fun givenTwoCategoriesWhenMovedUpThenTheyAreSwapped() =
         runTest {

@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.TransactionSource
 import com.meqlause.fintrack.core.model.TransactionType
 
-// FR-034, FR-038, S-06: the facts of one transaction, already resolved to names and labels
 internal data class TransactionDetail(
     val type: TransactionType,
     val money: DetailMoney,
@@ -27,13 +26,11 @@ internal data class TransactionDetail(
     val appearance: Appearance get() = origin.appearance
 }
 
-// FR-034: the amount and the fee
 internal data class DetailMoney(
     val amount: Money,
     val feeAmount: Money,
 )
 
-// FR-034: the title, merchant, note and category name
 internal data class DetailText(
     val title: String,
     val merchant: String,
@@ -41,14 +38,12 @@ internal data class DetailText(
     val categoryName: String?,
 )
 
-// FR-034: the wallet, the date and the time as labels
 internal data class DetailPlace(
     val walletLabel: String,
     val dateLabel: String,
     val timeLabel: String,
 )
 
-// FR-038: where the transaction came from, whether a loan owns it and how its row looks
 internal data class DetailOrigin(
     val source: TransactionSource,
     val isLoanLinked: Boolean,

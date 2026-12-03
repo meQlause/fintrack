@@ -1,4 +1,3 @@
-// DOC-03: feature:investment, S-20 and the Investasi tab (FR-170..177); depends on model, domain, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

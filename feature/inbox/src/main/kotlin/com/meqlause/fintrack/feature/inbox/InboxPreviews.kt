@@ -13,8 +13,6 @@ private const val KOPI_AMOUNT = 32_000L
 private const val TRANSFER_IN_AMOUNT = 150_000L
 private const val PAIR_AMOUNT = 100_000L
 
-// S-07: sample rows for the screenshot previews; the amounts and labels follow the spec copy
-// design/screens/inbox.png: the prototype inbox seed
 private val sampleCards =
     listOf(
         InboxCardUi(
@@ -99,7 +97,6 @@ private fun InboxPreviewFrame(
     }
 }
 
-// NFR-010: font scale 2.0 variant for the screenshot tests
 @Preview(name = "Kotak masuk font 200", showBackground = true, heightDp = 1200, fontScale = 2f)
 @Composable
 internal fun InboxFontScalePreview() {

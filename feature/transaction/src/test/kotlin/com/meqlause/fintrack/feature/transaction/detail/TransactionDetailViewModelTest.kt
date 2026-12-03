@@ -33,7 +33,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 
-// FR-034, FR-035, FR-038, S-06: the detail ViewModel over fakes; the clock is fixed on 23 Nov 2026 in Jakarta
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class TransactionDetailViewModelTest {
@@ -54,7 +53,6 @@ class TransactionDetailViewModelTest {
             clock = clock,
         )
 
-    /** FR-034: the stored expense is shown with its merchant and amount. */
     @Test
     fun givenStoredExpenseWhenOpenedThenDetailShowsMerchantAndAmount() =
         runTest {
@@ -64,7 +62,6 @@ class TransactionDetailViewModelTest {
             assertEquals(Money(25_000L), state.detail?.amount)
         }
 
-    /** S-06: an id that no stored row carries leaves the detail empty. */
     @Test
     fun givenUnknownIdWhenOpenedThenDetailIsMissing() =
         runTest {
@@ -72,7 +69,6 @@ class TransactionDetailViewModelTest {
             assertNull(state.detail)
         }
 
-    /** FR-035: Undo inside the window keeps the transaction and closes nothing. */
     @Test
     fun givenDeleteRequestWhenUndoneThenTransactionIsKept() =
         runTest {
@@ -85,7 +81,6 @@ class TransactionDetailViewModelTest {
             assertTrue(!model.state.first { it.isLoaded }.isClosed)
         }
 
-    /** FR-035: once the undo window passes, the transaction is removed and the screen closes. */
     @Test
     fun givenDeleteRequestWhenWindowPassesThenTransactionIsRemovedAndClosed() =
         runTest {
@@ -97,7 +92,6 @@ class TransactionDetailViewModelTest {
             assertTrue(model.state.first { it.isLoaded }.isClosed)
         }
 
-    /** FR-038: a duplicate is a manual copy dated now; the original stays as it was. */
     @Test
     fun givenExpenseWhenDuplicatedThenCopyIsDatedNowAsManualEntry() =
         runTest {

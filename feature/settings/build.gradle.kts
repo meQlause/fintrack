@@ -1,4 +1,3 @@
-// DOC-03: feature:settings, S-12 Pengaturan (FR-120, FR-121); depends on domain, ui and designsystem only
 plugins {
     id("fintrack.android.feature")
     id("fintrack.android.hilt")

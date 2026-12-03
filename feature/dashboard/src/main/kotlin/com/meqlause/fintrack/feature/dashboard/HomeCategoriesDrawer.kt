@@ -19,7 +19,6 @@ import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.PickerDrawer
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-042, S-03: the Kategori drawer: every expense category with its share, count and amount
 @Composable
 internal fun HomeCategoriesDrawer(
     state: HomeUiState.Success,
@@ -37,7 +36,6 @@ internal fun HomeCategoriesDrawer(
     }
 }
 
-// S-03: one category line: colour dot, name with count, then amount and percent
 @Composable
 private fun CategoryLine(
     share: HomeCategoryShare,
@@ -70,7 +68,6 @@ private fun CategoryLine(
     }
 }
 
-// S-03: the category name over the count of its expenses
 @Composable
 private fun CategoryName(
     name: String,

@@ -54,7 +54,6 @@ internal class CreditDetailViewModel
         private val walletId: WalletId = WalletId(savedStateHandle.toRoute<CreditDetailDestination>().walletId)
         private val session = MutableStateFlow(Session())
 
-        // S-14: Loading until the first lists arrive, then Missing or Success
         val state: StateFlow<CreditDetailUiState> =
             combine(
                 wallets.observeAll(),
@@ -65,7 +64,6 @@ internal class CreditDetailViewModel
                 buildState(all, rows, planRows, current)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CreditDetailUiState.Loading)
 
-        // FR-132: opens the pay sheet with an empty amount; the first non-credit wallet is the default source
         fun openPay() {
             session.update { it.copy(payDraft = PayDraft(typedDigits = "", sourceId = null, failed = false)) }
         }
@@ -74,7 +72,6 @@ internal class CreditDetailViewModel
             session.update { it.copy(payDraft = null) }
         }
 
-        // FR-133: only digits are kept so the amount is always a whole rupiah value
         fun setPayAmount(text: String) {
             session.update { s -> s.withPay { it.copy(typedDigits = text.filter(Char::isDigit), failed = false) } }
         }
@@ -83,7 +80,6 @@ internal class CreditDetailViewModel
             session.update { s -> s.withPay { it.copy(sourceId = source, failed = false) } }
         }
 
-        // FR-132, FR-133: "Lunas" fills the remaining due, "Sebagian" clears the amount for a partial payment
         fun fillRemaining() {
             val remaining = (state.value as? CreditDetailUiState.Success)?.statement?.breakdown?.remainingDue
             val text = remaining?.rupiah?.toString().orEmpty()
@@ -94,7 +90,6 @@ internal class CreditDetailViewModel
             session.update { s -> s.withPay { it.copy(typedDigits = "", failed = false) } }
         }
 
-        // FR-132, BR-039: the bill is a TRANSFER from a non-credit wallet, never an EXPENSE; the save rules decide
         fun payBill() {
             val draft = session.value.payDraft ?: return
             val success = state.value as? CreditDetailUiState.Success ?: return
@@ -134,7 +129,6 @@ internal class CreditDetailViewModel
             session.update { it.copy(picker = null) }
         }
 
-        // FR-138: the new day is stored at once; the bill recalculates from the stream of wallets
         fun pickDay(pickedDay: Int) {
             val picker = session.value.picker ?: return
             viewModelScope.launch {
@@ -182,7 +176,6 @@ internal class CreditDetailViewModel
             )
         }
 
-        // S-14: the plans of this card that still have portions to bill, shown in the Cicilan aktif section
         private fun activeInstalments(
             wallet: Wallet,
             planRows: List<InstallmentPlan>,

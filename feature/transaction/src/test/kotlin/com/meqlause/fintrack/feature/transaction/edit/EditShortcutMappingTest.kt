@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import org.junit.Test
 import java.time.Instant
 
-// FR-039, BR-047: a shortcut fills the draft in editable form; only a new expense or income can become one
 class EditShortcutMappingTest {
     private val fixedNow = Instant.parse("2026-11-23T10:00:00Z")
 

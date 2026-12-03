@@ -2,7 +2,6 @@ package com.meqlause.fintrack.feature.transaction.history
 
 import com.meqlause.fintrack.core.model.HistoryView
 
-// FR-036, FR-037: applies one event to the selection; pure, so the ViewModel only wires flows
 internal fun HistorySelection.reduce(event: HistoryEvent): HistorySelection =
     when (event) {
         is HistoryEvent.MonthPicked,
@@ -28,7 +27,6 @@ internal fun HistorySelection.reduce(event: HistoryEvent): HistorySelection =
         else -> reduceStats(event)
     }
 
-// FR-036: the month in view, chosen or stepped, and the year the month picker shows
 private fun HistorySelection.reduceMonth(event: HistoryEvent): HistorySelection =
     when (event) {
         is HistoryEvent.MonthPicked -> {
@@ -57,7 +55,6 @@ private fun HistorySelection.reduceMonth(event: HistoryEvent): HistorySelection 
         }
     }
 
-// FR-037: the type, wallet, category, day and text filters; picking from a sheet closes it
 private fun HistorySelection.reduceFilter(event: HistoryEvent): HistorySelection =
     when (event) {
         is HistoryEvent.TypePicked -> {
@@ -90,7 +87,6 @@ private fun HistorySelection.reduceFilter(event: HistoryEvent): HistorySelection
         }
     }
 
-// S-05: the search field and the sheets
 private fun HistorySelection.reduceSheet(event: HistoryEvent): HistorySelection =
     when (event) {
         HistoryEvent.SearchToggled -> toggledSearch()
@@ -99,7 +95,6 @@ private fun HistorySelection.reduceSheet(event: HistoryEvent): HistorySelection 
         else -> this
     }
 
-// FR-060: the list or statistics view, the statistics type and the category drill-down
 private fun HistorySelection.reduceStats(event: HistoryEvent): HistorySelection =
     when (event) {
         is HistoryEvent.ViewPicked -> {
@@ -125,7 +120,6 @@ private fun HistorySelection.reduceStats(event: HistoryEvent): HistorySelection 
         }
     }
 
-// S-05: closing the search field also clears its text so the list is not left narrowed by a hidden field
 private fun HistorySelection.toggledSearch(): HistorySelection =
     if (isSearchOpen) {
         copy(filter = filter.copy(query = "")).withSheet { copy(isSearchOpen = false) }

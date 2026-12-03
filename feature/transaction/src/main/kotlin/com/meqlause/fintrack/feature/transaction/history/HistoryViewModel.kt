@@ -41,7 +41,6 @@ internal class HistoryViewModel
     ) : ViewModel() {
         private val selection = MutableStateFlow(HistorySelection(month = YearMonth.now(clock)))
 
-        // FR-036: the list and totals of the picked month, emitted again after every change
         val state: StateFlow<HistoryUiState> =
             combine(
                 selection,
@@ -57,7 +56,6 @@ internal class HistoryViewModel
                 initialValue = HistoryUiState(selection = HistorySelection(month = YearMonth.now(clock))),
             )
 
-        // FR-036, FR-037: every change the screen asks for is reduced into the selection
         fun onEvent(event: HistoryEvent) {
             selection.update { it.reduce(event) }
         }
@@ -90,7 +88,6 @@ internal class HistoryViewModel
             )
         }
 
-        // FR-061: the status carries the index of today within the period, null when today is outside it
         private fun statusOf(
             content: HistoryContent,
             data: HistoryData,
@@ -112,11 +109,9 @@ internal class HistoryViewModel
             date: LocalDate,
         ): Int = ChronoUnit.DAYS.between(period.startDate, date).toInt()
 
-        // FR-036: the month a transaction falls in, in the device's zone
         private fun monthOf(transaction: Transaction): YearMonth =
             YearMonth.from(transaction.timing.occurredAt.atZone(clock.zone))
 
-        // FR-036: the names and looks the rows borrow from the wallets and categories
         private fun namesOf(data: HistoryData): HistoryNames =
             HistoryNames(
                 wallets = data.wallets.associate { it.walletId to it.profile.name },
@@ -124,7 +119,6 @@ internal class HistoryViewModel
                 appearances = data.categories.associate { it.categoryId to it.profile.appearance },
             )
 
-        // FR-036: what the Riwayat joins the selection with
         private data class HistoryData(
             val transactions: List<Transaction>,
             val wallets: List<Wallet>,

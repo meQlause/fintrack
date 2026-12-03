@@ -28,7 +28,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-170, S-08: the creation sheet of InvestmentViewModel from the first key to the stored account
 @OptIn(ExperimentalCoroutinesApi::class)
 class InvestmentCreateFlowTest {
     private val dispatcher = StandardTestDispatcher()
@@ -57,7 +56,6 @@ class InvestmentCreateFlowTest {
         return model
     }
 
-    /** FR-170: a named account with a kind and an amount is stored and the sheet closes. */
     @Test
     fun `given a filled sheet when saved then the account is stored and the sheet closes (FR-170)`() =
         runTest(dispatcher) {
@@ -78,7 +76,6 @@ class InvestmentCreateFlowTest {
             ).hasSize(1)
         }
 
-    /** FR-170: without a kind nothing is stored; a blank name is rejected and keeps the sheet open. */
     @Test
     fun `given a sheet without a kind or a name when saved then nothing is stored (FR-170)`() =
         runTest(dispatcher) {
@@ -109,7 +106,6 @@ class InvestmentCreateFlowTest {
             ).hasSize(0)
         }
 
-    /** FR-170: the kind picker opens and closes, and keys do nothing while no sheet is open. */
     @Test
     fun `given no sheet when keys and pickers are used then nothing changes (FR-170)`() =
         runTest(dispatcher) {

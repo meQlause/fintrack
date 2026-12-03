@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// FR-040, BR-043: each Saldo wallet's share of the positive balances as slim rounded segments in the wallet colours
 @Composable
 internal fun HomeWalletShareBar(
     wallets: List<HomeWallet>,

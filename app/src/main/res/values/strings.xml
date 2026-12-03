@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- DOC-08: brand name, not translated -->
     <string name="app_name">Fintrack</string>
-    <!-- DOC-09: bottom-bar tab labels, in Indonesian -->
     <string name="tab_home">Beranda</string>
     <string name="tab_history">Riwayat</string>
     <string name="tab_investment">Investasi</string>
     <string name="tab_wallet">Dompet</string>
-    <!-- DOC-02, FR-004: default expense categories, seeded on first launch -->
     <string name="category_food_and_drink">Makanan &amp; Minuman</string>
     <string name="category_transport">Transportasi</string>
     <string name="category_shopping">Belanja</string>
@@ -21,7 +18,6 @@
     <string name="category_donation_and_zakat">Donasi &amp; Zakat</string>
     <string name="category_fees_and_admin">Biaya &amp; Admin</string>
     <string name="category_other_expense">Lainnya</string>
-    <!-- DOC-02, FR-004: default income categories, seeded on first launch -->
     <string name="category_salary">Gaji</string>
     <string name="category_bonus">Bonus</string>
     <string name="category_business">Usaha / Freelance</string>

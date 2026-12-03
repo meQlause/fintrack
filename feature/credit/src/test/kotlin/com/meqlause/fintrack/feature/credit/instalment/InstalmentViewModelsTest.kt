@@ -56,7 +56,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
 
-// FR-142, FR-144, FR-145, S-16: the instalment list and detail view models against the in-memory fakes
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class InstalmentViewModelsTest {
@@ -130,7 +129,6 @@ class InstalmentViewModelsTest {
         return model
     }
 
-    /** FR-142: a running plan is listed under Aktif and not under Selesai; a finished one the other way round. */
     @Test
     fun `given active and finished plans when the segments are picked then each lists its own (FR-142)`() =
         runTest {
@@ -149,7 +147,6 @@ class InstalmentViewModelsTest {
             assertThat(finished.rows.single().isFinished).isTrue()
         }
 
-    /** FR-142: plans of a missing card or a card without terms are left out. */
     @Test
     fun `given a plan on a missing card when listed then it is left out (FR-142)`() =
         runTest {
@@ -159,7 +156,6 @@ class InstalmentViewModelsTest {
             assertThat((model.state.value as InstalmentListUiState.Success).rows).isEmpty()
         }
 
-    /** FR-144: the detail shows the plan and "Lunasi sekarang" sets the early payoff month. */
     @Test
     fun `given a running plan when paid off then the payoff month is set (FR-144)`() =
         runTest {
@@ -181,7 +177,6 @@ class InstalmentViewModelsTest {
             assertThat(after.instalmentRow.canPayOff).isFalse()
         }
 
-    /** FR-145: deleting asks first, can be cancelled, and then closes the screen and removes the plan. */
     @Test
     fun `given a plan when delete is asked cancelled and confirmed then it is removed (FR-145)`() =
         runTest {
@@ -200,7 +195,6 @@ class InstalmentViewModelsTest {
             assertThat(plans.observeAll().first()).isEmpty()
         }
 
-    /** FR-144: an unknown plan id ends in the missing state. */
     @Test
     fun `given an unknown plan when the detail opens then it is missing (FR-144)`() =
         runTest {
@@ -209,7 +203,6 @@ class InstalmentViewModelsTest {
             assertThat(model.state.value).isInstanceOf(InstalmentDetailUiState.Missing::class)
         }
 
-    /** BR-035: the mapped mapping bills the portions up to the latest statement cut-off. */
     @Test
     fun `given a plan when mapped then the portions up to the cut-off count as billed (BR-035)`() =
         runTest {

@@ -13,7 +13,6 @@ import com.meqlause.fintrack.core.designsystem.component.FintrackChip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.transaction.R
 
-// FR-037, S-05: wallet, category and day chips; a chip shows the chosen value and opens its drawer
 @Composable
 internal fun HistoryFilterChips(
     state: HistoryUiState,
@@ -47,10 +46,8 @@ internal fun HistoryFilterChips(
     }
 }
 
-// FR-037: the name of the wallet the filter picked, or null while no wallet is picked
 private fun HistoryUiState.pickedWalletName(): String? =
     wallets.firstOrNull { it.walletId == filter.walletId }?.profile?.name
 
-// FR-037: the name of the category the filter picked, or null while no category is picked
 private fun HistoryUiState.pickedCategoryName(): String? =
     categories.firstOrNull { it.categoryId == filter.categoryId }?.profile?.name

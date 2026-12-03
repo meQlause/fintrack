@@ -23,7 +23,6 @@ import com.meqlause.fintrack.feature.credit.detail.CreditDetailCallbacks
 import com.meqlause.fintrack.feature.credit.detail.PayDraft
 import com.meqlause.fintrack.feature.credit.detail.PaySource
 
-// FR-132, FR-133, S-15: the bill payment sheet; saving stores a TRANSFER from a non-credit wallet (BR-039)
 @Composable
 internal fun PayBillSheet(
     draft: PayDraft,
@@ -52,7 +51,6 @@ internal fun PayBillSheet(
     }
 }
 
-// FR-133: shown when the payment could not be stored
 @Composable
 private fun PayFailedNotice() {
     Text(
@@ -62,7 +60,6 @@ private fun PayFailedNotice() {
     )
 }
 
-// FR-132: save the payment, or cancel the sheet
 @Composable
 private fun PayButtons(
     canPay: Boolean,
@@ -74,7 +71,6 @@ private fun PayButtons(
     }
 }
 
-// FR-133: fill the whole remaining bill, or clear the entry to type a part of it
 @Composable
 private fun PayAmountChips(callbacks: CreditDetailCallbacks) {
     Row(horizontalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small)) {
@@ -91,7 +87,6 @@ private fun PayAmountChips(callbacks: CreditDetailCallbacks) {
     }
 }
 
-// BR-039: only non-credit wallets are offered; the first one is selected until the user picks another
 @Composable
 private fun SourceChips(
     draft: PayDraft,

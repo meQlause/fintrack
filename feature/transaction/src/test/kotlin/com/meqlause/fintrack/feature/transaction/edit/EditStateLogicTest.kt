@@ -34,7 +34,6 @@ import com.meqlause.fintrack.core.testing.time.FakeClock
 import org.junit.Test
 import java.time.Instant
 
-// FR-030..FR-034, FR-140, S-04: the pure rules of the add and edit sheet state
 class EditStateLogicTest {
     private val stamp = Instant.parse("2026-11-23T03:00:00Z")
     private val audit = Audit(Instant.EPOCH, Instant.EPOCH)
@@ -80,7 +79,6 @@ class EditStateLogicTest {
                 ),
         )
 
-    /** S-04: the wallet row names the wallet, its compact funds and its group; an unknown wallet is blank. */
     @Test
     fun `given a catalog when wallet rows are read then name funds and group follow the wallet (S-04)`() {
         val state = EditTransactionUiState(catalog = catalog)
@@ -95,7 +93,6 @@ class EditStateLogicTest {
         assertThat(unknown.groupRes).isNull()
     }
 
-    /** BR-007: archived wallets and categories are not offered; categories come in their own order. */
     @Test
     fun `given a catalog when listed then archived rows are left out and kinds are split (BR-007)`() {
         assertThat(catalog.activeWallets().size).isEqualTo(WalletType.entries.size)
@@ -106,7 +103,6 @@ class EditStateLogicTest {
         assertThat(catalog.isCreditWallet(null)).isFalse()
     }
 
-    /** FR-140: the tenor is valid only from 2 to 36 and the fee reads digits or zero. */
     @Test
     fun `given an instalment form when the tenor and fee are typed then the ranges apply (FR-140)`() {
         assertThat(InstalmentForm().tenor).isEqualTo(6)
@@ -117,7 +113,6 @@ class EditStateLogicTest {
         assertThat(InstalmentForm().feeAmount).isEqualTo(Money(0L))
     }
 
-    /** FR-030, FR-140: the keypad edits the focused field, whichever it is, and clears the errors. */
     @Test
     fun `given each focused field when the keypad edits then only that field changes (FR-030)`() {
         val base = EditTransactionUiState()
@@ -129,7 +124,6 @@ class EditStateLogicTest {
         assertThat(edit(KeypadField.INSTALMENT_FEE).instalment.feeDigits).isEqualTo("7")
     }
 
-    /** S-04: the sheet can save only with an amount, a wallet and its route; the loan needs a person. */
     @Test
     fun `given a sheet when its parts are filled then saving follows the rules (S-04)`() {
         val empty = EditTransactionUiState(catalog = catalog)
@@ -150,7 +144,6 @@ class EditStateLogicTest {
         assertThat(loan.withExtras { copy(loan = LoanForm(personName = "Budi")) }.canSave).isTrue()
     }
 
-    /** FR-140: instalments are offered for a new expense on a credit wallet, and need a tenor when enabled. */
     @Test
     fun `given a credit wallet when an expense is drafted then the instalment block follows (FR-140)`() {
         val form =
@@ -167,7 +160,6 @@ class EditStateLogicTest {
         assertThat(state.copy(form = form.withRoute { copy(walletId = WalletId(1L)) }).offersInstalment).isFalse()
     }
 
-    /** FR-039, BR-047: the shortcut checkbox and chip are offered only on a plain new draft. */
     @Test
     fun `given drafts when shortcuts are offered then only plain new drafts qualify (BR-047)`() {
         val plain = EditTransactionUiState(catalog = catalog)
@@ -191,7 +183,6 @@ class EditStateLogicTest {
             Timing(stamp, audit),
         )
 
-    /** FR-034: a stored transaction fills the form, and the form maps back to a draft. */
     @Test
     fun `given a stored transfer when edited then the form and the draft carry its parts (FR-034)`() {
         val form = transaction().toForm()
@@ -216,7 +207,6 @@ class EditStateLogicTest {
         assertThat(TransactionType.INCOME.categoryKind()).isEqualTo(CategoryKind.INCOME)
     }
 
-    /** S-04: changing the type keeps a fitting category and drops the target wallet outside a transfer. */
     @Test
     fun `given a draft when its type changes then the category and target follow (S-04)`() {
         val form =

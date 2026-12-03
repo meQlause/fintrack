@@ -5,7 +5,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.domain.validation.WalletNameError
 
-// S-01: preview and screenshot host for one onboarding state; actions are no-ops
 @Composable
 internal fun OnboardingPreviewScreen(
     state: OnboardingUiState,
@@ -16,10 +15,8 @@ internal fun OnboardingPreviewScreen(
     }
 }
 
-// S-01: the wallet step with a typed balance, used by the wallet previews
 internal fun walletFormSample(): FirstWalletForm = FirstWalletForm.initial().withDigits("150000")
 
-// S-01, FR-002: the wallet step after "Lanjut" with a blank name
 internal fun walletFormBlankNameSample(): FirstWalletForm =
     FirstWalletForm.initial().copy(name = "", nameError = WalletNameError.BLANK)
 

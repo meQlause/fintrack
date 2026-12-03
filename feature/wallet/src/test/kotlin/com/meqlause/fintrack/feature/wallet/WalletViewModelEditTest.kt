@@ -40,7 +40,6 @@ import org.junit.Before
 import org.junit.Test
 import java.time.Instant
 
-// FR-010..FR-012, FR-139, S-09: the editor paths of WalletViewModel, from the first tap to the stored wallet
 @OptIn(ExperimentalCoroutinesApi::class)
 class WalletViewModelEditTest {
     private val dispatcher = StandardTestDispatcher()
@@ -93,7 +92,6 @@ class WalletViewModelEditTest {
             .single()
             .status.isArchived
 
-    /** FR-010: saving a credit wallet without a limit keeps the editor open with the limit error. */
     @Test
     fun `given a credit draft without a limit when saved then the limit error shows (FR-139)`() =
         runTest(dispatcher) {
@@ -108,7 +106,6 @@ class WalletViewModelEditTest {
             assertThat(repository.observeAll().first().size).isEqualTo(0)
         }
 
-    /** FR-011: an edited wallet is updated in place and a picked day lands in the draft. */
     @Test
     fun `given a stored wallet when it is edited and saved then it is updated in place (FR-011)`() =
         runTest(dispatcher) {
@@ -126,7 +123,6 @@ class WalletViewModelEditTest {
             assertThat(updated.walletId).isEqualTo(cash.walletId)
         }
 
-    /** FR-012: archiving needs an open editor of a stored wallet and a second call restores it. */
     @Test
     fun `given an open stored wallet when archived and restored then the flag follows (FR-012)`() =
         runTest(dispatcher) {
@@ -144,7 +140,6 @@ class WalletViewModelEditTest {
             assertThat(archivedNow()).isFalse()
         }
 
-    /** S-09: the archived section toggles and a picked type closes the drawer. */
     @Test
     fun `given the list when the archive section toggles and a type is picked then the state follows (S-09)`() =
         runTest(dispatcher) {
