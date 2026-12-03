@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,7 +36,8 @@ fun FintrackBottomSheet(
     ReportSheetOpen()
     val portal = LocalSheetPortal.current
     if (portal == null) {
-        SheetPanel(modifier = modifier, content = content)
+        // DOC-08: a drawer opened inside another sheet replaces its body; a second panel would add a second handle
+        if (LocalInsideSheet.current) Column(modifier = modifier, content = content) else SheetPanel(modifier, content)
         return
     }
     val entry = remember { SheetEntry(modifier, onDismiss, content) }
@@ -73,9 +76,12 @@ internal fun SheetPanel(
                 ),
     ) {
         SheetDragHandle()
-        content()
+        CompositionLocalProvider(LocalInsideSheet provides true) { content() }
     }
 }
+
+// DOC-08: true inside a sheet panel, so a nested FintrackBottomSheet draws only its content
+private val LocalInsideSheet = staticCompositionLocalOf { false }
 
 @Composable
 private fun ColumnScope.SheetDragHandle() {
