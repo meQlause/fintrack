@@ -70,6 +70,8 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.navigation.runtime)
     implementation(libs.navigation.common)
+    implementation(libs.compose.animation)
+    implementation(libs.compose.animation.core)
     implementation(libs.compose.foundation.layout)
     implementation(libs.compose.ui.graphics)
     implementation(platform(libs.compose.bom))
