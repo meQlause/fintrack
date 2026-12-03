@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.BackAction
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.HeaderTitle
@@ -24,7 +25,6 @@ import com.meqlause.fintrack.core.model.CategoryKind
 import com.meqlause.fintrack.feature.category.component.ArchiveOfferCard
 import com.meqlause.fintrack.feature.category.component.CategoryEditorSheet
 import com.meqlause.fintrack.feature.category.component.CategoryListItem
-import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 // FR-020..023, S-10: stateless Kategori screen; tabs, list, editor and archive offer come from CategoryUiState
 @Composable
@@ -79,7 +79,7 @@ private fun CategoryBody(
                         title = stringResource(R.string.category_empty_title),
                         body = stringResource(R.string.category_empty_body),
                     ),
-                iconRes = DesignR.drawable.ic_plus,
+                motif = EmptyArt.TAG,
                 modifier = modifier,
             )
         }

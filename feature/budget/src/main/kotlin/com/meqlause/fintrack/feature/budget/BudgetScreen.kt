@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.BackAction
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.HeaderTitle
@@ -21,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.feature.budget.component.BudgetEditorSheet
 import com.meqlause.fintrack.feature.budget.component.BudgetStatusCard
-import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 // FR-070..074, S-11: stateless Anggaran screen; the overall card, rows and editor come from BudgetUiState
 @Composable
@@ -68,7 +68,7 @@ private fun BudgetBody(
                         title = stringResource(R.string.budget_empty_title),
                         body = stringResource(R.string.budget_empty_body),
                     ),
-                iconRes = DesignR.drawable.ic_plus,
+                motif = EmptyArt.GAUGE,
                 modifier = modifier,
             )
         }

@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.FintrackButton
@@ -85,7 +86,7 @@ private fun WalletBody(
                             title = stringResource(R.string.wallet_empty_title),
                             body = stringResource(R.string.wallet_empty_body),
                         ),
-                    iconRes = DesignR.drawable.ic_wallet,
+                    motif = EmptyArt.WALLET,
                     modifier = Modifier.weight(1f),
                 )
                 FintrackButton(text = stringResource(R.string.wallet_add), onClick = callbacks.onAdd)

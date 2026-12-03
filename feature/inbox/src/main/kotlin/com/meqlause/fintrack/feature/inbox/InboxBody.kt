@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.FintrackButton
@@ -55,7 +56,7 @@ private fun AccessOff(actions: InboxActions) {
                 title = stringResource(R.string.inbox_access_title),
                 body = stringResource(R.string.inbox_access_body),
             ),
-        iconRes = R.drawable.ic_history,
+        motif = EmptyArt.TRAY,
         action = {
             FintrackButton(text = stringResource(R.string.inbox_access_action), onClick = actions.onEnableAccess)
         },
@@ -70,7 +71,7 @@ private fun EmptyBody() {
                 title = stringResource(R.string.inbox_empty_title),
                 body = stringResource(R.string.inbox_empty_body),
             ),
-        iconRes = R.drawable.ic_history,
+        motif = EmptyArt.TRAY,
     )
 }
 

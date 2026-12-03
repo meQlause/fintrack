@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.component.BackAction
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.HeaderTitle
@@ -27,7 +28,6 @@ import com.meqlause.fintrack.feature.investment.InvestmentLabels
 import com.meqlause.fintrack.feature.investment.R
 import com.meqlause.fintrack.feature.investment.component.ActivityRow
 import com.meqlause.fintrack.feature.investment.component.ValuationDrawer
-import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 // FR-173, S-20: the investment detail; loading is blank, a missing account shows the empty state
 @Composable
@@ -82,7 +82,7 @@ private fun MissingBody(modifier: Modifier) {
                 title = stringResource(R.string.investment_missing_title),
                 body = stringResource(R.string.investment_missing_body),
             ),
-        iconRes = DesignR.drawable.ic_trend,
+        motif = EmptyArt.CHART,
         modifier = modifier,
     )
 }

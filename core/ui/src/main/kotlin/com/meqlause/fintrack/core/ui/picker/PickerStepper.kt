@@ -24,13 +24,6 @@ import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 private const val HALF_TURN = 180f
 
-// DOC-08: the shown label of a [PickerStepper] and the spoken names of its two chevrons
-data class StepLabels(
-    val current: String,
-    val previous: String,
-    val next: String,
-)
-
 // DOC-08: a year or a month between two chevrons; each tap shifts by one step, forward may be disabled
 @Composable
 fun PickerStepper(

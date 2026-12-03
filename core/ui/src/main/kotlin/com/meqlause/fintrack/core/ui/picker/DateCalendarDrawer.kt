@@ -17,14 +17,6 @@ import java.util.Locale
 
 private val MONTH_TITLE: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.forLanguageTag("id"))
 
-// DOC-08: the title and what the calendar highlights; one picked date has first == last, a range shades between
-data class CalendarSpec(
-    val title: String,
-    val today: LocalDate,
-    val first: LocalDate?,
-    val last: LocalDate? = first,
-)
-
 // DOC-08: the standard date picker, a month with chevrons, Sen to Min, the day grid and a ring on today
 @Composable
 fun DateCalendarDrawer(

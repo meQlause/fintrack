@@ -35,7 +35,7 @@ internal fun BackupCsvSheet(
             title = stringResource(R.string.backup_csv_title),
             today = step.today,
             first = pick.start,
-            last = pick.end ?: pick.start,
+            last = pick.finish ?: pick.start,
         )
     DateCalendarDrawer(
         spec = spec,
@@ -71,5 +71,5 @@ private fun CsvFooter(
 // FR-113: "1 Nov 2026 sampai 30 Nov 2026", or the hint to pick the end once only the start is set
 @Composable
 private fun rangeSummary(pick: DateRangePick): String =
-    pick.end?.let { stringResource(R.string.backup_csv_range, pick.start.format(RANGE_DATE), it.format(RANGE_DATE)) }
+    pick.finish?.let { stringResource(R.string.backup_csv_range, pick.start.format(RANGE_DATE), it.format(RANGE_DATE)) }
         ?: stringResource(R.string.backup_csv_choose_end, pick.start.format(RANGE_DATE))

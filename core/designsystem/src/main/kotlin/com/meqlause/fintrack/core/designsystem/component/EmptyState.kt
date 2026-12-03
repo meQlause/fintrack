@@ -5,24 +5,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: icon, title, body and an optional action for a list or screen with no data (S-03, S-05)
+// DOC-08: illustration, title, body and an optional action for a list or screen with no data (S-03, S-05)
 @Composable
 fun EmptyState(
     copy: EmptyStateCopy,
-    iconRes: Int,
+    motif: EmptyArt,
     modifier: Modifier = Modifier,
     action: (@Composable () -> Unit)? = null,
 ) {
@@ -34,20 +31,10 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small),
     ) {
-        EmptyStateIcon(iconRes = iconRes)
+        EmptyIllustration(motif = motif)
         EmptyStateText(copy = copy)
         action?.invoke()
     }
-}
-
-@Composable
-private fun ColumnScope.EmptyStateIcon(iconRes: Int) {
-    Icon(
-        painter = painterResource(iconRes),
-        contentDescription = null,
-        tint = FintrackTheme.colors.texts.faint,
-        modifier = Modifier.size(FintrackTheme.sizes.iconLarge),
-    )
 }
 
 @Composable
@@ -75,7 +62,7 @@ internal fun EmptyStateSample() {
                 title = stringResource(R.string.sample_empty_title),
                 body = stringResource(R.string.sample_empty_body),
             ),
-        iconRes = R.drawable.ic_wallet,
+        motif = EmptyArt.WALLET,
     )
 }
 

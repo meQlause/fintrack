@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.meqlause.fintrack.core.designsystem.component.EmptyArt
 import com.meqlause.fintrack.core.designsystem.component.EmptyState
 import com.meqlause.fintrack.core.designsystem.component.EmptyStateCopy
 import com.meqlause.fintrack.core.designsystem.component.ScreenGroup
@@ -17,7 +18,6 @@ import com.meqlause.fintrack.feature.investment.component.AccountRow
 import com.meqlause.fintrack.feature.investment.component.ActivityRow
 import com.meqlause.fintrack.feature.investment.component.AllocationCard
 import com.meqlause.fintrack.feature.investment.component.PortfolioHero
-import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 // S-08: the list area; while loading it is blank, without accounts it shows the empty state
 @Composable
@@ -42,7 +42,7 @@ private fun EmptyBody(modifier: Modifier) {
                 title = stringResource(R.string.investment_empty_title),
                 body = stringResource(R.string.investment_empty_body),
             ),
-        iconRes = DesignR.drawable.ic_trend,
+        motif = EmptyArt.CHART,
         modifier = modifier,
     )
 }
