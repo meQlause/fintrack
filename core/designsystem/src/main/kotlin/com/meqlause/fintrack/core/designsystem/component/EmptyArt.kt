@@ -1,6 +1,5 @@
 package com.meqlause.fintrack.core.designsystem.component
 
-// DOC-08: the centrepiece of an empty-state illustration; [body] is filled and outlined, [detail] is drawn as lines
 enum class EmptyArt(
     val body: String,
     val detail: String,

@@ -26,7 +26,6 @@ import java.time.Instant
 
 private val EPOCH_AUDIT = Audit(Instant.EPOCH, Instant.EPOCH)
 
-/** FR-173: a wallet for the investment and observe use case tests; the fake repository assigns its id. */
 internal fun walletOf(
     type: WalletType,
     investKind: InvestKind? = null,
@@ -42,7 +41,6 @@ internal fun walletOf(
         audit = EPOCH_AUDIT,
     )
 
-/** FR-173: a TRANSFER row from one wallet to another, occurring at the given ISO instant. */
 internal fun transferRow(
     from: WalletId,
     target: WalletId,
@@ -58,7 +56,6 @@ internal fun transferRow(
         timing = Timing(Instant.parse(atText), EPOCH_AUDIT),
     )
 
-/** FR-172: a manual valuation row of one investment wallet. */
 internal fun valuationRow(
     wallet: WalletId,
     value: Long,

@@ -9,11 +9,9 @@ public data class BudgetStatus(
     public val budget: Budget,
     public val spent: Money,
 ) {
-    /** BR-020: spent as a whole percent of the limit. */
     public val percent: Long
         get() = BudgetRules.percentOf(spent, budget.limitAmount)
 
-    /** BR-020: the colour band of this budget. */
     public val state: BudgetState
         get() = BudgetRules.stateOf(percent)
 }

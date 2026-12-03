@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype .lbl heading over one ScreenCard; the group sits 20 px below the block above
 @Composable
 fun ScreenGroup(
     label: String,

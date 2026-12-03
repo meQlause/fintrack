@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.model.Security
 import com.meqlause.fintrack.core.model.Settings
 import androidx.datastore.preferences.core.Preferences as StoredPreferences
 
-// DOC-02: stores every Settings value; enums by name, instants as epoch milliseconds, absent nullables removed
 internal fun MutablePreferences.writeSettings(settings: Settings) {
     writePreferences(settings.preferences)
     writeLastUsed(settings.lastUsed)

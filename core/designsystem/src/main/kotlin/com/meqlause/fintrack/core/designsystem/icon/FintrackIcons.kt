@@ -3,7 +3,6 @@ package com.meqlause.fintrack.core.designsystem.icon
 import androidx.annotation.DrawableRes
 import com.meqlause.fintrack.core.designsystem.R
 
-// DOC-08: maps each iconKey of categories, wallets and features to a stroke drawable; unknown keys fall back
 object FintrackIcons {
     private val drawables: Map<String, Int> =
         mapOf(
@@ -39,7 +38,6 @@ object FintrackIcons {
             "other" to R.drawable.ic_other,
         )
 
-    // DOC-08: the icons a category can wear, in picker order
     val categoryKeys: List<String> =
         listOf(
             "food",

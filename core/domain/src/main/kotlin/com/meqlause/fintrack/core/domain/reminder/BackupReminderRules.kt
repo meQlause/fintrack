@@ -5,10 +5,7 @@ import java.time.Instant
 
 /** FR-112: when the backup reminder is due */
 public object BackupReminderRules {
-    /**
-     * FR-112: off when [reminderDays] is 0; otherwise due when data exists without a backup, or the last
-     * backup is old enough.
-     */
+    /** FR-112: off when [reminderDays] is 0; otherwise due when data exists without a backup, or the last */
     public fun isDue(
         currentTime: Instant,
         lastBackupAt: Instant?,

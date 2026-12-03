@@ -23,7 +23,6 @@ class TokenSwatchScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-06 screenshot tests: each state is captured in light and dark
     @Test
     fun `given light theme when rendered then the token swatch matches the reference (DOC-08)`() {
         composeRule.setContent { FintrackTheme(darkTheme = false) { TokenSwatch() } }
@@ -38,7 +37,6 @@ class TokenSwatchScreenshotTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/TokenSwatch_dark.png")
     }
 
-    // NFR-010: the swatch stays legible when the user's font scale is doubled
     @Test
     fun `given font scale 2 when rendered then the token swatch matches the reference (NFR-010)`() {
         composeRule.setContent {

@@ -8,12 +8,7 @@ public object PeriodCalculator {
     private const val MIN_START_DAY = 1
     private const val MAX_START_DAY = 28
 
-    /**
-     * BR-010: the period that contains [date] when periods begin on [startDay].
-     * A date on or after [startDay] starts a period in its own month; an earlier date belongs to the
-     * period that began on [startDay] of the previous month. Start days are 1..28 (FR-050), so every
-     * month has that day and no clamping is needed.
-     */
+    /** BR-010: the period that contains [date] when periods begin on [startDay]. */
     public fun periodContaining(
         date: LocalDate,
         startDay: Int,

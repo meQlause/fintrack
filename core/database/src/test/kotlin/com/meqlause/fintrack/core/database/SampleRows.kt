@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.model.TransactionSource
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletType
 
-// DOC-02: minimal valid rows for the DAO tests; ids of 0 let Room assign them
 private const val SAMPLE_TIME = 1_700_000_000_000L
 
 internal fun sampleWallet(

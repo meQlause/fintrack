@@ -9,7 +9,6 @@ public data class CategoryChange(
     public val amount: Money,
     public val previousAmount: Money,
 ) {
-    /** FR-062: change against the previous period in whole percent; null when the previous amount is zero. */
     public val percentChange: Long?
         get() = percentChangeOf(amount, previousAmount)
 }

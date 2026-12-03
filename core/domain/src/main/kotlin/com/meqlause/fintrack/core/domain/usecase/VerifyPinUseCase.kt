@@ -10,10 +10,7 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 
-/**
- * FR-100, FR-103: checks an entered PIN. Wrong entries are counted in a row and the failures are stored,
- * so killing the app does not reset them. While locked out, entries are refused without being counted.
- */
+/** FR-100, FR-103: checks an entered PIN. Wrong entries are counted in a row and the failures are stored, */
 public class VerifyPinUseCase
     @Inject
     constructor(

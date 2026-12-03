@@ -20,7 +20,6 @@ private const val DAYS_IN_GRID = 28
 private const val DAYS_PER_ROW = 7
 private val DAY_WEEKS: List<List<Int>> = (1..DAYS_IN_GRID).chunked(DAYS_PER_ROW)
 
-// S-18, DOC-08: 1-28 day grid of the standard picker cells for a day of the month (FR-138); the caller closes it
 @Composable
 fun DayGridDrawer(
     title: String,

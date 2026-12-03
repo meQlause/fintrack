@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.model.TransactionSource
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletId
 
-/** DOC-02, FR-004: a sample category; the kind is fixed at creation (BR-006). */
 internal fun aCategory(
     name: String = "Makanan",
     kind: CategoryKind = CategoryKind.EXPENSE,
@@ -39,7 +38,6 @@ internal fun aCategory(
         audit = anAudit(),
     )
 
-/** BR-002, FR-030: a sample transaction of [type] on [walletId]; a note and merchant are always filled. */
 internal fun aTransaction(
     type: TransactionType,
     walletId: WalletId,
@@ -55,7 +53,6 @@ internal fun aTransaction(
         timing = Timing(occurredAt = anInstant(), audit = anAudit()),
     )
 
-/** DOC-02, FR-074: a sample budget for [categoryId]; null means the overall budget. */
 internal fun aBudget(
     categoryId: CategoryId?,
     limit: Long = 1_000_000L,

@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.domain.backup.BackupException
 import com.meqlause.fintrack.core.domain.backup.BackupFailure
 import com.meqlause.fintrack.core.model.BackupSnapshot
 
-// DOC-11: the whole .fintrack file: header, then AES-GCM over GZIP over JSON
 internal object BackupCodec {
     fun encode(
         snapshot: BackupSnapshot,

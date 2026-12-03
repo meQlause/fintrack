@@ -6,8 +6,6 @@ import assertk.assertions.isTrue
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-112: the backup reminder is due only when enabled and a backup is missing or old enough
-
 /** Backup reminder rules tests. */
 class BackupReminderRulesTest {
     private val currentTime = Instant.parse("2026-11-23T09:00:00Z")

@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.ui.UiPreviewCanvas
 import com.meqlause.fintrack.core.ui.format.AmountSign
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// NFR-010: the sign is spoken ("minus Rp25.000") instead of read as a symbol
 @Composable
 fun MoneyText(
     money: Money,
@@ -51,7 +50,6 @@ private fun spokenAmount(
         AmountSign.PLUS -> stringResource(R.string.money_spoken_plus, amount)
     }
 
-// DOC-08: expense and lent or repaid money show −; income and borrowed or collected money show +
 private fun signOf(type: TransactionType): AmountSign =
     when (type) {
         TransactionType.EXPENSE, TransactionType.LEND, TransactionType.REPAY -> AmountSign.MINUS

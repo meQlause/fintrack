@@ -15,7 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: illustration, title, body and an optional action for a list or screen with no data (S-03, S-05)
 @Composable
 fun EmptyState(
     copy: EmptyStateCopy,

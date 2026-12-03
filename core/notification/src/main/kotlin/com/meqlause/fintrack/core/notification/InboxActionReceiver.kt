@@ -14,8 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// FR-089: handles Konfirmasi and Abaikan of the heads-up prompt without opening the app
-
 /** FR-087: handles the confirm and dismiss actions of inbox notifications. */
 @AndroidEntryPoint
 public class InboxActionReceiver : BroadcastReceiver() {

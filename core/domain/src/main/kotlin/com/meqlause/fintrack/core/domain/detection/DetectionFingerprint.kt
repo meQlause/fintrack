@@ -28,7 +28,6 @@ public object DetectionFingerprint {
         return sha256(source.joinToString("|"))
     }
 
-    // DOC-07: lowercase, reference digits removed, whitespace collapsed
     private fun normalizedText(rawNotification: RawNotification): String =
         rawNotification.bigText
             .ifEmpty { rawNotification.text }

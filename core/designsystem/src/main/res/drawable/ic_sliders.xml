@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08, S-12: sliders stroke icon from design/project/Main.dc.html (icon set I, settings); tinted by the caller -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

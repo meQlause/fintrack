@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.LargeText
 
-// DOC-08: prototype .row, leading mark, a growing text column and trailing content; the divider is its border-top
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ScreenRow(
@@ -51,7 +50,6 @@ fun ScreenRow(
     }
 }
 
-// NFR-010: at large font sizes the trailing content moves under the text so the text keeps the full width
 @Composable
 private fun StackedRowBody(
     slots: RowSlots,

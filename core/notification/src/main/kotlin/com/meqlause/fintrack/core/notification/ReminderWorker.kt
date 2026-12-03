@@ -20,7 +20,6 @@ public class ReminderWorker
         private val todayReminders: TodayRemindersUseCase,
         private val notifier: ReminderNotifier,
     ) : CoroutineWorker(context, params) {
-        /** BR-045: a repeated run posts the same reminder ids, so one item never shows twice for a day. */
         override suspend fun doWork(): Result {
             val zone = ZoneId.systemDefault()
             todayReminders(LocalDate.now(zone), zone).forEach(notifier::show)

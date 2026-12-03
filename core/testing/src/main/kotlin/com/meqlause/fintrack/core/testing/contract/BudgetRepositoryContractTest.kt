@@ -12,27 +12,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-074: the contract of BudgetRepository, run against the fake and the Local implementation. */
 abstract class BudgetRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no budgets. */
     @Test
     fun givenNoBudgetsWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.budgets.observeAll().first()).isEmpty()
         }
 
-    /** FR-074: a category budget comes back unchanged except for its generated id. */
     @Test
     fun givenCategoryBudgetWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -44,7 +39,6 @@ abstract class BudgetRepositoryContractTest {
             assertThat(fixture.budgets.observeAll().first()).isEqualTo(listOf(budget.copy(budgetId = budgetId)))
         }
 
-    /** FR-074: several overall budgets (no category) are allowed, because a unique index ignores nulls. */
     @Test
     fun givenTwoOverallBudgetsWhenObservedThenBothAreKept() =
         runTest {
@@ -54,7 +48,6 @@ abstract class BudgetRepositoryContractTest {
             assertThat(fixture.budgets.observeAll().first()).hasSize(2)
         }
 
-    /** FR-074: a second budget for the same category is rejected and the stored list stays the same. */
     @Test
     fun givenBudgetForACategoryWhenASecondOneIsInsertedThenItIsRejected() =
         runTest {

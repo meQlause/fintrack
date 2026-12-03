@@ -17,8 +17,6 @@ import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.LocalDate
 
-// BR-055: the monthly investment reminder is off by default and fires on day 1 only
-
 /** Investment reminders tests. */
 class InvestmentRemindersTest {
     private val firstOfMonth = LocalDate.parse("2026-12-01")

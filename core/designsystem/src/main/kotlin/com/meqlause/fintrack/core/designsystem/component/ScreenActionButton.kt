@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype .card button, 56 px tall, a coloured 18 px glyph and a 13.5 px bold label side by side
 @Composable
 fun ScreenActionButton(
     action: ScreenAction,

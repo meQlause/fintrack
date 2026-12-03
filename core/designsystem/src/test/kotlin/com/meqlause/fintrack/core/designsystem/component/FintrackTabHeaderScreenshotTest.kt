@@ -17,7 +17,6 @@ class FintrackTabHeaderScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-09: the shared tab header (32 dp tile, 20 sp title) is screenshot-tested in both themes
     @Test
     fun `given light theme when rendered then the tab header matches the reference (DOC-09)`() {
         composeRule.setContent { TabHeaderLightPreview() }

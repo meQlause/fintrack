@@ -49,7 +49,6 @@ public object BillsCardBuilder {
         today: LocalDate,
     ): CreditBill = CreditBill(wallet.walletId, wallet.profile.name, StatementCalculator.current(account, today))
 
-    // FR-146: a portion counts when the statement that bills it has its due date inside the period
     private fun instalmentsDueIn(
         account: CreditAccount,
         period: Period,
@@ -63,7 +62,6 @@ public object BillsCardBuilder {
         }
     }
 
-    // BR-034: overdue first, then due, paid and not yet issued
     private fun rankOf(status: StatementStatus): Int =
         when (status) {
             StatementStatus.OVERDUE -> 0

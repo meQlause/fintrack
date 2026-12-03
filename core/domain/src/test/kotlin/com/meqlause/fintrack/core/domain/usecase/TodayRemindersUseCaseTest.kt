@@ -28,8 +28,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// BR-045, BR-055: the daily job gathers loan and investment reminders for today and stores nothing
-
 /** Today reminders use case tests. */
 class TodayRemindersUseCaseTest {
     private val zone = ZoneId.of("Asia/Jakarta")

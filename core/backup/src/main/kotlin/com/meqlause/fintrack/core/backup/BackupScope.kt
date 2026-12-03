@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.BackupSnapshot
 import com.meqlause.fintrack.core.model.InboxItem
 import com.meqlause.fintrack.core.model.Transaction
 
-// DOC-11: a backup holds only pending inbox items, so links to inbox items that are not in it are dropped on export
 internal object BackupScope {
     fun scope(snapshot: BackupSnapshot): BackupSnapshot {
         val pending =

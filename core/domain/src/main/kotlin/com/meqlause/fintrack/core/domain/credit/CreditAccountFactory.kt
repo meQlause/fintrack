@@ -32,7 +32,6 @@ public object CreditAccountFactory {
         )
     }
 
-    // BR-031: the signed effect of one transaction on this wallet, the same rule the balance query uses
     private fun entryOf(
         transaction: Transaction,
         walletId: WalletId,
@@ -54,7 +53,6 @@ public object CreditAccountFactory {
         }
     }
 
-    // BR-004, BR-031: money leaving the wallet is negative; a transfer also pays its fee from the source
     private fun outgoingDelta(movement: Movement): Long {
         val amount = movement.amount.rupiah
         return when (movement.type) {

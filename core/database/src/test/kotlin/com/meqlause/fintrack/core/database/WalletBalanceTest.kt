@@ -147,7 +147,6 @@ class WalletBalanceTest {
         }
     }
 
-    /** DOC-02: reads the balance of every wallet from the single query, keyed by wallet id. */
     private suspend fun balancesById(): Map<Long, Long> =
         database
             .walletDao()
@@ -155,16 +154,13 @@ class WalletBalanceTest {
             .first()
             .associate { it.walletId to it.balance }
 
-    /** DOC-02: inserts a wallet with the given opening balance and returns its id. */
     private suspend fun insertWallet(
         name: String = "Dompet",
         initialBalance: Long,
     ): Long = database.walletDao().insert(sampleWallet(name, initialBalance))
 
-    /** FR-150: inserts an open loan and returns its id. */
     private suspend fun insertLoan(): Long = database.loanDao().insert(sampleLoan())
 
-    /** DOC-02: inserts one transaction of the given type. */
     private suspend fun insertMovement(
         type: TransactionType,
         accounts: TransactionEntity.Accounts,
@@ -173,7 +169,6 @@ class WalletBalanceTest {
         database.transactionDao().insert(sampleMovement(type, accounts, figures))
     }
 
-    /** DOC-02: the wallets a movement touches, with optional transfer target and loan. */
     private fun accounts(
         walletId: Long,
         targetWalletId: Long? = null,
@@ -181,7 +176,6 @@ class WalletBalanceTest {
     ): TransactionEntity.Accounts =
         TransactionEntity.Accounts(walletId = walletId, targetWalletId = targetWalletId, loanId = loanId)
 
-    /** BR-004: the amount and the transfer fee of a movement. */
     private fun amounts(
         amount: Long,
         feeAmount: Long = 0L,

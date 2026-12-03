@@ -9,10 +9,7 @@ import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
-/**
- * ADR-007, FR-010: in-memory wallets. Balances are computed from the transactions of [transactions],
- * the same way the database computes them (BR-004, BR-040).
- */
+/** ADR-007, FR-010: in-memory wallets. Balances are computed from the transactions of [transactions], */
 public class FakeWalletRepository(
     private val transactions: FakeTransactionRepository = FakeTransactionRepository(),
 ) : WalletRepository {
@@ -45,7 +42,6 @@ public class FakeWalletRepository(
         allTransactions: List<Transaction>,
     ): Money = Money(wallet.terms.initialBalance.rupiah + allTransactions.sumOf { it.effectOn(wallet.walletId) })
 
-    // DOC-02, BR-004, BR-040: the signed effect of one transaction on the balance of one wallet
     private fun Transaction.effectOn(walletId: WalletId): Long {
         val amount = movement.amount.rupiah
         val isSource = routing.walletId == walletId
@@ -57,7 +53,6 @@ public class FakeWalletRepository(
         }
     }
 
-    // BR-004: the source pays amount plus fee, the target receives amount
     private fun Transaction.transferEffect(
         amount: Long,
         isSource: Boolean,

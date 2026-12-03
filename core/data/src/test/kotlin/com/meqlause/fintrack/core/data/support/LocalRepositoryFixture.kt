@@ -28,7 +28,6 @@ import com.meqlause.fintrack.core.domain.repository.ValuationRepository
 import com.meqlause.fintrack.core.domain.repository.WalletRepository
 import com.meqlause.fintrack.core.testing.contract.RepositoryFixture
 
-/** ADR-007, DOC-06: the Local repositories wired to one in-memory database, so foreign keys are enforced. */
 internal class LocalRepositoryFixture(
     private val database: FintrackDatabase,
 ) : RepositoryFixture {

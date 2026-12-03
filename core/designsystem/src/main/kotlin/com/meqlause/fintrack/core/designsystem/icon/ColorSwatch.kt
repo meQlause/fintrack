@@ -12,7 +12,6 @@ import androidx.compose.ui.semantics.Role
 import com.meqlause.fintrack.core.designsystem.theme.CategoryPalette
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: a choosable category colour, a solid disc with a ring when it is the chosen one
 @Composable
 fun ColorSwatch(
     colorKey: String,

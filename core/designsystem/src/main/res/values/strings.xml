@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08: component copy; the brand name is not translated -->
 <resources>
     <string name="token_sample_amount">Rp1.250.000</string>
     <string name="token_sample_brand">Fintrack</string>
@@ -11,7 +10,6 @@
     <string name="component_close">Tutup</string>
     <string name="component_keypad_backspace">Hapus angka</string>
     <string name="component_undo">Urungkan</string>
-    <!-- DOC-08: sample copy used only by @Preview and screenshot tests -->
     <string name="sample_balance_label">Total Saldo</string>
     <string name="sample_wallet_label">Dompet</string>
     <string name="sample_wallet_value">Tunai</string>

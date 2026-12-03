@@ -11,8 +11,6 @@ import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.LocalDate
 
-// FR-150, FR-151: the checks a loan draft passes before anything is stored
-
 /** FR-150, FR-151: loan rules tests. */
 class LoanRulesTest {
     /** FR-150: a complete draft passes every check. */

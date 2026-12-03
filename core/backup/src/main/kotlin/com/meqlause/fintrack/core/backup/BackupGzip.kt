@@ -7,7 +7,6 @@ import java.io.IOException
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
-// DOC-11: the payload is GZIP-compressed before encryption; decompression is capped against oversized payloads
 internal object BackupGzip {
     fun compress(bytes: ByteArray): ByteArray {
         val output = ByteArrayOutputStream()

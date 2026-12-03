@@ -10,8 +10,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-// FR-080, FR-090: access is granted only while a listener of this package is enabled in the system settings
-
 /** FR-080, FR-090: notification access is granted only for an enabled listener of this package. */
 @RunWith(RobolectricTestRunner::class)
 class NotificationAccessCheckerTest {

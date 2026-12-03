@@ -6,7 +6,6 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.meqlause.fintrack.core.designsystem.R
 
-// DOC-08: Plus Jakarta Sans is bundled as one variable font (OFL, assets/licenses)
 internal object FintrackFont {
     val family: FontFamily =
         FontFamily(

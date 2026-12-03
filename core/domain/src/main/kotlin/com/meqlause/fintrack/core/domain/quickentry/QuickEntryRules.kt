@@ -11,14 +11,12 @@ import com.meqlause.fintrack.core.model.WalletType
 private const val MAX_TITLE_LENGTH = 24
 private const val MAX_NOTE_LENGTH = 120
 
-// FR-039, BR-047: a shortcut is an expense or income with a 1 to 24 character name and a valid amount
 internal object QuickEntryRules {
     private val shortcutTypes = setOf(TransactionType.EXPENSE, TransactionType.INCOME)
     private val creditTypes = setOf(WalletType.CREDIT_CARD, WalletType.PAYLATER)
     private val kindOf =
         mapOf(TransactionType.EXPENSE to CategoryKind.EXPENSE, TransactionType.INCOME to CategoryKind.INCOME)
 
-    // FR-039: every rule the draft breaks; an empty set means the shortcut may be stored
     fun check(
         draft: QuickEntry,
         category: Category?,
@@ -36,13 +34,11 @@ internal object QuickEntryRules {
             if (isCreditIncome(draft.template.type, wallet)) add(QuickEntryError.WALLET_NOT_ALLOWED)
         }
 
-    // BR-006: an expense needs an expense category and an income an income category; an unknown one is left to the FK
     private fun isKindMismatch(
         type: TransactionType,
         category: Category?,
     ): Boolean = category != null && kindOf[type] != category.profile.kind
 
-    // FR-039: income can only land in a non-credit wallet (BR-039)
     private fun isCreditIncome(
         type: TransactionType,
         wallet: Wallet?,

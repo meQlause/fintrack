@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.backup
 
 import com.meqlause.fintrack.core.model.DatabaseVersion
 
-// DOC-11: fixed parts of the .fintrack file: magic, versions, key derivation, cipher and size limits
 internal object BackupFormat {
     const val MAGIC = "FINTRACK"
     const val CONTAINER_VERSION = 1

@@ -24,7 +24,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08 principle 6: one compact `Label ……… Value ›` row that opens a picker drawer (S-18)
 @Composable
 fun FormRow(
     label: String,

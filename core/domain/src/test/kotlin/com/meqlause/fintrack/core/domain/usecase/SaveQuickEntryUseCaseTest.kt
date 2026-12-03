@@ -30,8 +30,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-039, BR-047: a shortcut is stored with a trimmed name, or not at all when a rule breaks
-
 /** Save quick entry use case tests. */
 class SaveQuickEntryUseCaseTest {
     private val repository = InMemoryQuickEntryRepository()

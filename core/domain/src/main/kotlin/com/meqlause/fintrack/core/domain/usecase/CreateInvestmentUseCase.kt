@@ -24,10 +24,7 @@ public class CreateInvestmentUseCase
         private val wallets: WalletRepository,
         private val validator: WalletNameValidator,
     ) {
-        /**
-         * FR-170: returns the new id, or null when the name is invalid or used by an active wallet, or the
-         * amount is negative.
-         */
+        /** FR-170: returns the new id, or null when the name is invalid or used by an active wallet, or the */
         public suspend operator fun invoke(
             name: String,
             investKind: InvestKind,
@@ -60,7 +57,6 @@ public class CreateInvestmentUseCase
                 invested.rupiah >= 0L &&
                 allWallets.none { !it.status.isArchived && it.profile.name.equals(trimmed, ignoreCase = true) }
 
-        // FR-170: the default icon and colour of an investment wallet, as the Dompet editor gives them
         private fun newWallet(
             kind: WalletKind,
             terms: WalletTerms,

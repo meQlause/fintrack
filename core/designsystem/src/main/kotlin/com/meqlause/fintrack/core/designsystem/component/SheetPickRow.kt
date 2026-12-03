@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the prototype .pickrow, a card with an icon tile, a label over a bold name, a balance and a chevron
 @Composable
 fun SheetPickRow(
     text: PickRowText,
@@ -58,7 +57,6 @@ fun SheetPickRow(
     }
 }
 
-// DOC-08: the icon tile of a pick row, a rounded square
 private fun pickRowBox(): IconBox =
     IconBox(
         size = FintrackScreenSizes.pickRowIcon,

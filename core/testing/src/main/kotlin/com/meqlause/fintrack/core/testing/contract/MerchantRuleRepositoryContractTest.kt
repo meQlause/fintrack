@@ -13,27 +13,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-088: the contract of MerchantRuleRepository, run against the fake and the Local implementation. */
 abstract class MerchantRuleRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no merchant rules. */
     @Test
     fun givenNoMerchantRulesWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.merchantRules.observeAll().first()).isEmpty()
         }
 
-    /** FR-088: a rule with a wallet comes back unchanged except for its generated id. */
     @Test
     fun givenRuleWithAWalletWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -48,7 +43,6 @@ abstract class MerchantRuleRepositoryContractTest {
             ).isEqualTo(listOf(rule.copy(merchantRuleId = merchantRuleId)))
         }
 
-    /** FR-088: a rule without a wallet keeps the wallet empty. */
     @Test
     fun givenRuleWithoutAWalletWhenObservedThenTheWalletStaysEmpty() =
         runTest {
@@ -62,7 +56,6 @@ abstract class MerchantRuleRepositoryContractTest {
             ).isEqualTo(listOf(rule.copy(merchantRuleId = merchantRuleId)))
         }
 
-    /** FR-088: one rule per normalized merchant key; a second rule for the same key is rejected. */
     @Test
     fun givenRuleForAMerchantKeyWhenASecondOneIsInsertedThenItIsRejected() =
         runTest {
@@ -77,7 +70,6 @@ abstract class MerchantRuleRepositoryContractTest {
             assertThat(fixture.merchantRules.observeAll().first()).hasSize(1)
         }
 
-    /** DOC-02: rules come back ordered by their normalized key. */
     @Test
     fun givenRulesInsertedOutOfOrderWhenObservedThenMerchantKeyDecides() =
         runTest {

@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: a single-line borderless input with a faint placeholder; the text lives in the caller, the state mirrors it
 @Composable
 fun ScreenInput(
     value: String,

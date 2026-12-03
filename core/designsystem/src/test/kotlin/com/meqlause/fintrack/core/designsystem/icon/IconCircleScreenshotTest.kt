@@ -17,7 +17,6 @@ class IconCircleScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08 principle 4: the category tile is screenshot-tested in light and dark
     @Test
     fun `given light theme when rendered then the icon circle matches the reference (DOC-08)`() {
         composeRule.setContent { IconCircleLightPreview() }

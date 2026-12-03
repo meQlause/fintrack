@@ -17,7 +17,6 @@ class FormRowScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08 principle 4: every core component is designed and screenshot-tested in light and dark
     @Test
     fun `given light theme when rendered then the form row matches the reference (DOC-08)`() {
         composeRule.setContent { FormRowLightPreview() }

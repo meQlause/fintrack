@@ -9,8 +9,6 @@ import assertk.assertions.isTrue
 import org.junit.Test
 import java.util.Base64
 
-// DOC-10: a PIN is stored only as a salted PBKDF2-HMAC-SHA256 hash, Base64 encoded
-
 /** DOC-10: PBKDF2 PIN hasher tests. */
 class Pbkdf2PinHasherTest {
     private val hasher = Pbkdf2PinHasher()

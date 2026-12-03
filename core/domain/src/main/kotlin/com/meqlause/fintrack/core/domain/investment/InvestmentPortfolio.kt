@@ -8,7 +8,6 @@ public data class InvestmentPortfolio(
     public val accounts: List<InvestmentAccount>,
     public val recent: List<InvestmentActivity>,
 ) {
-    /** FR-173: total modal and total value over all accounts, without a last valuation date. */
     public val total: InvestmentValuation
         get() =
             InvestmentValuation(
@@ -17,7 +16,6 @@ public data class InvestmentPortfolio(
                 lastValuedAt = null,
             )
 
-    /** FR-173: current value per investment kind, largest first. */
     public val allocation: Map<InvestKind, Money>
         get() =
             accounts

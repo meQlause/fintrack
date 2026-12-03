@@ -18,27 +18,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, DOC-02: the contract of SettingsRepository, run against the fake and the DataStore implementation. */
 abstract class SettingsRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh store with no stored values for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a store with no stored values reads every setting as its DOC-02 default. */
     @Test
     fun givenFreshStoreWhenObservedThenEverySettingHasItsDOC02Default() =
         runTest {
             assertThat(fixture.settings.observe().first()).isEqualTo(Settings())
         }
 
-    /** DOC-02: a fully populated value is stored and read back unchanged. */
     @Test
     fun givenPopulatedSettingsWhenUpdatedThenObservedUnchanged() =
         runTest {
@@ -49,7 +44,6 @@ abstract class SettingsRepositoryContractTest {
             assertThat(fixture.settings.observe().first()).isEqualTo(populated)
         }
 
-    /** DOC-02: an update changes only what its transform changes. */
     @Test
     fun givenOnePreferenceUpdatedWhenObservedThenOtherSettingsKeepTheirValues() =
         runTest {

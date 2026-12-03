@@ -5,7 +5,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
-/** DOC-02: the DataStore key of every setting; key names are the storage contract and must not change. */
 internal object SettingsKeys {
     val onboardingCompleted = booleanPreferencesKey("onboardingCompleted")
     val themeMode = stringPreferencesKey("themeMode")

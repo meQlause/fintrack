@@ -6,7 +6,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.em
 
-// DOC-08: prototype font sizes that the shared typography table has no entry for (px = sp)
 object FintrackScreenText {
     fun label(): TextStyle = style(size = 12f, weight = 600, spacing = 0.02f)
 
@@ -28,7 +27,6 @@ object FintrackScreenText {
 
     fun button(): TextStyle = style(size = 14f, weight = 600)
 
-    // prototype .num: tabular figures and -0.02em tracking
     fun number(
         size: Float,
         weight: Int,

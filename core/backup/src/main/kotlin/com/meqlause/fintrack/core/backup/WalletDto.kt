@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 import kotlinx.serialization.Serializable
 
-// DOC-11: one wallet row in the backup; nested groups mirror the domain model
 @Serializable
 internal data class WalletDto(
     val walletId: Long,

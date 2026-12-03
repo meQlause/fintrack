@@ -11,7 +11,6 @@ import androidx.datastore.preferences.core.Preferences as StoredPreferences
 public class SettingsDataSource(
     private val dataStore: DataStore<StoredPreferences>,
 ) {
-    /** DOC-02: the current settings, emitted again after every change. */
     public val settings: Flow<Settings> = dataStore.data.map { it.toSettings() }
 
     /** DOC-02: reads the stored settings, applies [transform] and stores the result in one edit. */

@@ -17,27 +17,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-090: the contract of InboxRepository, run against the fake and the Local implementation. */
 abstract class InboxRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no inbox items. */
     @Test
     fun givenNoInboxItemsWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.inbox.observeAll().first()).isEmpty()
         }
 
-    /** FR-090, FR-091: suggestions and the review state of an item are kept. */
     @Test
     fun givenItemWithSuggestionsAndResolutionWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -61,7 +56,6 @@ abstract class InboxRepositoryContractTest {
             assertThat(fixture.inbox.observeAll().first()).isEqualTo(listOf(item.copy(inboxItemId = inboxItemId)))
         }
 
-    /** FR-092: a fingerprint is the dedup key, so a second item with the same fingerprint is rejected. */
     @Test
     fun givenItemWithAKnownFingerprintWhenInsertedAgainThenItIsRejected() =
         runTest {
@@ -73,7 +67,6 @@ abstract class InboxRepositoryContractTest {
             assertThat(fixture.inbox.observeAll().first()).hasSize(1)
         }
 
-    /** DOC-02: items come back oldest notification first. */
     @Test
     fun givenItemsInsertedOutOfOrderWhenObservedThenPostedAtDecides() =
         runTest {

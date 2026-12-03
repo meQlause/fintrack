@@ -1,6 +1,5 @@
 package com.meqlause.fintrack.core.ui.inbox
 
-// S-07, S-03: the source app label of a detected notice, from the package names of the monitored apps
 object InboxSourceLabel {
     fun forPackage(packageName: String): String =
         when {

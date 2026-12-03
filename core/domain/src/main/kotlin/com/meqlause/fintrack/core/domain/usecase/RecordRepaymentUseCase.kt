@@ -25,10 +25,7 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 
-/**
- * FR-152, FR-155, BR-011, BR-041: a repayment is stored, and the loan settles in the same write when
- * it reaches zero
- */
+/** FR-152, FR-155, BR-011, BR-041: a repayment is stored, and the loan settles in the same write when */
 public class RecordRepaymentUseCase
     @Inject
     constructor(
@@ -74,7 +71,6 @@ public class RecordRepaymentUseCase
             return RepaymentResult.Saved(newId)
         }
 
-        // BR-041: outstanding 0 → SETTLED with closedAt = now
         private suspend fun settle(
             loan: Loan,
             currentTime: Instant,

@@ -1,10 +1,6 @@
 package com.meqlause.fintrack.core.common.logging
 
-/**
- * DOC-10: a fixed, non-sensitive event name such as `parser.match`. Only lowercase letters, underscores and
- * dots are accepted, so digits (amounts), spaces (free text) and capitals (names) cannot be logged by accident.
- * Event names are constants written in code, never runtime values.
- */
+/** DOC-10: a fixed, non-sensitive event name such as `parser.match`. Only lowercase letters, underscores and */
 @JvmInline
 public value class LogEvent(
     public val name: String,

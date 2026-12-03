@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.BudgetId
 import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.Money
 
-// DOC-02, FR-074: maps a budget row to the domain model; a null category means the overall budget
 internal fun BudgetEntity.toBudget(): Budget =
     Budget(
         budgetId = BudgetId(budgetId),
@@ -18,7 +17,6 @@ internal fun BudgetEntity.toBudget(): Budget =
         updatedAt = audit.updatedAt.toInstant(),
     )
 
-// DOC-02, FR-074: maps a budget to its row
 internal fun Budget.toEntity(): BudgetEntity =
     BudgetEntity(
         budgetId = budgetId.value,

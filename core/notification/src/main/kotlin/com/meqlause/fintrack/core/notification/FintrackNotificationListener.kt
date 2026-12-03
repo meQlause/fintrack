@@ -19,8 +19,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-// FR-080 … FR-083: reads notifications of enabled monitored apps on-device; nothing is sent anywhere
-
 /** FR-080: reads monitored app notifications on-device and hands them to the inbox pipeline. */
 @AndroidEntryPoint
 public class FintrackNotificationListener : NotificationListenerService() {
@@ -50,7 +48,6 @@ public class FintrackNotificationListener : NotificationListenerService() {
         requestRebind(ComponentName(this, FintrackNotificationListener::class.java))
     }
 
-    // FR-080, DOC-07 step 1: an app that is not monitored and enabled is never read beyond its package name
     private suspend fun detect(posted: StatusBarNotification) {
         val monitored = monitoredApps.find(posted.packageName)
         if (monitored == null || !monitored.isEnabled) return
@@ -63,7 +60,6 @@ public class FintrackNotificationListener : NotificationListenerService() {
         }
     }
 
-    // FR-089: the heads-up prompt is optional and only announces an item that was really stored
     private suspend fun promptIfStored(result: ProcessNotificationResult) {
         if (result !is ProcessNotificationResult.Stored) return
         if (!settings

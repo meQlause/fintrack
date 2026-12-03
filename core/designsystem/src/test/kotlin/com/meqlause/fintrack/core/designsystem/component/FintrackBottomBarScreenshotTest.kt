@@ -17,7 +17,6 @@ class FintrackBottomBarScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-09: the liquid bar is screenshot-tested for each selected tab, in light and dark
     @Test
     fun `given beranda selected in light theme when rendered then the bar matches the reference (DOC-09)`() {
         composeRule.setContent { BottomBarHomeLightPreview() }

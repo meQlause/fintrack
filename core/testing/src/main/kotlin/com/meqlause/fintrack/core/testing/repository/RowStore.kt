@@ -5,7 +5,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
-// ADR-007: rows held in a MutableStateFlow; ids grow like SQLite AUTOINCREMENT and are never reused
 internal class RowStore<T : Any>(
     private val idOf: (T) -> Long,
     private val withId: (T, Long) -> T,
@@ -18,7 +17,6 @@ internal class RowStore<T : Any>(
 
     fun snapshot(): List<T> = rows.value
 
-    // DOC-02: a row that conflicts with an existing one is rejected, as the unique index rejects it
     fun append(
         record: T,
         conflictsWith: (T) -> Boolean = { false },
@@ -29,7 +27,6 @@ internal class RowStore<T : Any>(
         return lastId
     }
 
-    // FR-021: replaces the row with the same id; an unknown id is ignored
     fun replace(record: T) {
         rows.update { list -> list.map { if (idOf(it) == idOf(record)) record else it } }
     }

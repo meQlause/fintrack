@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.CategoryProfile
 import com.meqlause.fintrack.core.model.CategoryState
 import kotlinx.serialization.Serializable
 
-// DOC-11: one category row in the backup
 @Serializable
 internal data class CategoryDto(
     val categoryId: Long,

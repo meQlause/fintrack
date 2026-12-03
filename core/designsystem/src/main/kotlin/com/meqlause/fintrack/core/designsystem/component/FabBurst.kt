@@ -15,7 +15,6 @@ private const val DOT_COUNT = 6
 private const val ANGLE_STEP_DEGREES = 60.0
 private const val BURST_DONE = 1f
 
-// DOC-09: six primary dots fly out of the add button while progress runs from 0 to 1, then vanish
 @Composable
 internal fun FabBurst(
     progress: Float,

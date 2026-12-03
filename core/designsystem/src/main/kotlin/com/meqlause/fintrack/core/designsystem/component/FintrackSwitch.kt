@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.IntOffset
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.toSpec
 
-// DOC-08 principle 6: on/off setting; the knob slides with the quick motion token
 @Composable
 fun FintrackSwitch(
     checked: Boolean,
@@ -33,7 +32,6 @@ fun FintrackSwitch(
         targetValue = if (checked) 1f else 0f,
         animationSpec = FintrackTheme.motion.quick.toSpec(),
     )
-    // NFR-010: the touch target is at least 48 dp; the visible track stays 44 x 26 dp
     Box(
         modifier =
             modifier

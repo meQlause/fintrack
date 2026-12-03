@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: primary action button of the prototype: full width, 52 px tall, 16 px radius, 15 px bold label
 @Composable
 fun FintrackButton(
     text: String,

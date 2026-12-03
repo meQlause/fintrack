@@ -20,7 +20,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: pill filter chip; the selected chip takes the primary container colours
 @Composable
 fun FintrackChip(
     label: String,

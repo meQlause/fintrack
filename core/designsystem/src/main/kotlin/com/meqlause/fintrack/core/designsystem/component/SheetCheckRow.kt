@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the prototype .cbox row, a 20 px rounded checkbox with a 13 px bold label
 @Composable
 fun SheetCheckRow(
     label: String,

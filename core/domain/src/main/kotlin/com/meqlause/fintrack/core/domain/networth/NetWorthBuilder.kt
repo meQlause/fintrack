@@ -13,9 +13,7 @@ import com.meqlause.fintrack.core.model.WalletType
 import java.time.LocalDate
 import java.time.ZoneId
 
-// BR-043, BR-053: builds the net worth of one moment; pure, callers pass the date and the investment total
 internal object NetWorthBuilder {
-    /** BR-043, BR-053: [investments] is the summed current value of the active investment accounts. */
     fun build(
         ledger: NetWorthLedger,
         loans: List<LoanEntry>,
@@ -34,7 +32,6 @@ internal object NetWorthBuilder {
         )
     }
 
-    // BR-043, BR-053: Saldo counts non-credit, non-investment wallets that are included in the total
     private fun saldoOf(
         active: List<Wallet>,
         balances: Map<WalletId, Money>,
@@ -43,7 +40,6 @@ internal object NetWorthBuilder {
             .filter { it.status.isIncludedInTotal && !it.isCredit() && it.kind.type != WalletType.INVESTMENT }
             .fold(Money(0L)) { sum, wallet -> sum + (balances[wallet.walletId] ?: wallet.terms.initialBalance) }
 
-    // BR-043, BR-031: Utang kartu is the outstanding of every non-archived credit wallet on [today]
     private fun cardDebtOf(
         active: List<Wallet>,
         ledger: NetWorthLedger,
@@ -57,7 +53,6 @@ internal object NetWorthBuilder {
                 sum + StatementCalculator.outstandingOn(account, today)
             }
 
-    // BR-043, BR-041: Piutang and Hutang are the outstanding amounts of OPEN loans in one direction
     private fun outstandingOf(
         loans: List<LoanEntry>,
         direction: LoanDirection,

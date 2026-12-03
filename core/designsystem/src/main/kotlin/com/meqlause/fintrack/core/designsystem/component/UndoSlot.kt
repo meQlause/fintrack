@@ -10,8 +10,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.toSpec
 
-// DOC-08, DOC-09: the bar shows while [removed] is not null and a new value restarts its countdown; it grows in and
-// fades with a delete and shrinks away when the window ends
 @Composable
 fun UndoSlot(
     removed: Any?,

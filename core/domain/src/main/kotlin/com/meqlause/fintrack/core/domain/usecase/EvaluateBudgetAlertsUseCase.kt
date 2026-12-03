@@ -49,7 +49,6 @@ public class EvaluateBudgetAlertsUseCase
             }
         }
 
-        // FR-073: records every newly crossed threshold, then notifies once for the highest one
         private suspend fun checkBudget(
             status: BudgetStatus,
             period: Period,

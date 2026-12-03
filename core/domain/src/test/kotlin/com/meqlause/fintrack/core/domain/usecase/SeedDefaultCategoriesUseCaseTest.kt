@@ -89,7 +89,6 @@ class SeedDefaultCategoriesUseCaseTest {
     )
 
     private companion object {
-        // DOC-02, FR-004: the default categories table, in manual order
         val TABLE: List<Pair<DefaultCategory, Row>> =
             listOf(
                 DefaultCategory.FOOD_AND_DRINK to Row("Makanan & Minuman", CategoryKind.EXPENSE, "food", "orange"),

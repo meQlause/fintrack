@@ -17,8 +17,6 @@ import javax.inject.Singleton
 internal const val BUDGET_NOTIFICATION_TAG = "budget"
 private const val BUDGET_CHANNEL_ID = "budget_alert"
 
-// FR-073: local alert when a budget crosses 80 or 100 percent; the channel is default importance (docs/07)
-
 /** FR-073: posts the local notification when a budget crosses 80 % or 100 %. */
 @Singleton
 public class BudgetNotifier
@@ -26,7 +24,6 @@ public class BudgetNotifier
     constructor(
         @param:ApplicationContext private val context: Context,
     ) : BudgetAlertNotifier {
-        /** FR-073: posts one notification per budget, replacing its earlier alert; nothing without permission. */
         override fun show(alert: BudgetAlert) {
             if (!mayPost()) return
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -43,7 +40,6 @@ public class BudgetNotifier
             manager.notify(BUDGET_NOTIFICATION_TAG, alert.budgetId.value.toInt(), notification)
         }
 
-        // FR-073: the permission is a runtime grant on Android 13 and later
         private fun mayPost(): Boolean =
             Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

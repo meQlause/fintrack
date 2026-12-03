@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.BudgetState
 import com.meqlause.fintrack.core.model.Money
 import org.junit.jupiter.api.Test
 
-// BR-020, BR-021: percent, band and threshold crossings of a budget
 internal class BudgetRulesTest {
     @Test
     fun `given spent 799 of 1000 when percent is computed then it is 79 (BR-020)`() {

@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
-// FR-173: the investment detail screen shows one active investment account with its timeline
-
 /** FR-173: observe investment detail use case tests. */
 class ObserveInvestmentDetailUseCaseTest {
     private val wallets = InMemoryWalletRepository()

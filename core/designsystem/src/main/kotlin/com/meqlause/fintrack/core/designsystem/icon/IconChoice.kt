@@ -9,7 +9,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: a choosable category icon; the chosen one gets a ring in its colour
 @Composable
 fun IconChoice(
     look: IconLook,

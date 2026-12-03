@@ -12,19 +12,13 @@ import kotlinx.coroutines.flow.first
 import java.time.Clock
 import java.time.Instant
 
-/**
- * DOC-02, FR-004: seeds the default categories on first launch, exactly once. [nameOf] supplies the Indonesian
- * display names, which the platform reads from string resources (core:domain cannot read Android resources).
- */
+/** DOC-02, FR-004: seeds the default categories on first launch, exactly once. [nameOf] supplies the Indonesian */
 public class SeedDefaultCategoriesUseCase(
     private val categories: CategoryRepository,
     private val nameOf: (DefaultCategory) -> String,
     private val clock: Clock,
 ) {
-    /**
-     * FR-004: inserts every [DefaultCategory] when no category exists yet. When the table already has
-     * categories, which is every run after the first, this does nothing.
-     */
+    /** FR-004: inserts every [DefaultCategory] when no category exists yet. When the table already has */
     public suspend operator fun invoke() {
         if (categories.observeAll().first().isNotEmpty()) return
         val timestamp = clock.instant()

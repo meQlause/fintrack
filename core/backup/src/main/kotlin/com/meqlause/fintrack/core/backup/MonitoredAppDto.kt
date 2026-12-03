@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.MonitoredApp
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one monitored app in the backup; packageName is its key
 @Serializable
 internal data class MonitoredAppDto(
     val packageName: String,

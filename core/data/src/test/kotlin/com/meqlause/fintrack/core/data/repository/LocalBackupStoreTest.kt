@@ -25,8 +25,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.time.Instant
 
-// DOC-11, FR-111: a backup replaces every table, and reading it back returns what was written
-
 /** DOC-11, FR-111: local backup store tests against in-memory Room. */
 @RunWith(RobolectricTestRunner::class)
 class LocalBackupStoreTest {

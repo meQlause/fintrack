@@ -3,7 +3,6 @@ package com.meqlause.fintrack.core.designsystem.theme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
-// DOC-08: category colour keys with their light and dark values (prototype this.COLORS, first = light, second = dark)
 internal object CategoryPalette {
     private val light: Map<String, Color> =
         mapOf(
@@ -44,7 +43,6 @@ internal object CategoryPalette {
     private val fallback: Color = Color(color = 0xFF9CA3AF)
     private const val DARK_LUMINANCE = 0.5f
 
-    // the surface decides the column: a dark surface reads the second value; unknown keys fall back to gray
     fun isDarkSurface(surface: Color): Boolean = surface.luminance() < DARK_LUMINANCE
 
     fun colorFor(

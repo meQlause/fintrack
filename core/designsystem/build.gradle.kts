@@ -1,4 +1,3 @@
-// DOC-03: core:designsystem, theme and base components; depends on no other project module
 plugins {
     id("fintrack.android.library")
     id("fintrack.android.compose")

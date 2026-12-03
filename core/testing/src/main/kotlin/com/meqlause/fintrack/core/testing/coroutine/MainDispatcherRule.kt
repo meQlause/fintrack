@@ -9,7 +9,6 @@ import kotlinx.coroutines.test.setMain
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-// DOC-06: JUnit 4 rule that replaces Dispatchers.Main with a test dispatcher for each test
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(
     private val dispatcher: CoroutineDispatcher = StandardTestDispatcher(),

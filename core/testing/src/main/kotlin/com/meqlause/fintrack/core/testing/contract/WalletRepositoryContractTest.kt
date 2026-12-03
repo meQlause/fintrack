@@ -20,27 +20,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-010: the contract of WalletRepository, run against the fake and the Local implementation. */
 abstract class WalletRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** FR-010: a fresh store has no wallets. */
     @Test
     fun givenNoWalletsWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.wallets.observeAll().first()).isEmpty()
         }
 
-    /** FR-010: an inserted wallet comes back unchanged except for its generated id. */
     @Test
     fun givenInsertedWalletWhenObservedThenItIsReturnedWithItsGeneratedId() =
         runTest {
@@ -51,7 +46,6 @@ abstract class WalletRepositoryContractTest {
             assertThat(fixture.wallets.observeAll().first()).isEqualTo(listOf(wallet.copy(walletId = walletId)))
         }
 
-    /** BR-031, BR-032: credit terms and statement days survive the round trip. */
     @Test
     fun givenCreditWalletWhenObservedThenCreditTermsAreKept() =
         runTest {
@@ -63,7 +57,6 @@ abstract class WalletRepositoryContractTest {
             assertThat(fixture.wallets.observeAll().first()).isEqualTo(listOf(wallet.copy(walletId = walletId)))
         }
 
-    /** FR-010: wallets come back in manual order, and later inserts get larger ids. */
     @Test
     fun givenWalletsInsertedOutOfOrderWhenObservedThenManualOrderDecides() =
         runTest {
@@ -80,7 +73,6 @@ abstract class WalletRepositoryContractTest {
             assertThat(first.value).isGreaterThan(second.value)
         }
 
-    /** BR-008: a deleted wallet disappears and its id is never handed out again. */
     @Test
     fun givenWalletDeletedWhenObservedThenItIsGoneAndItsIdIsNotReused() =
         runTest {
@@ -99,7 +91,6 @@ abstract class WalletRepositoryContractTest {
             assertThat(newId.value).isGreaterThan(oldId.value)
         }
 
-    /** BR-043: a wallet without transactions shows its opening balance. */
     @Test
     fun givenWalletWithoutTransactionsWhenBalancesObservedThenItShowsItsOpeningBalance() =
         runTest {
@@ -108,7 +99,6 @@ abstract class WalletRepositoryContractTest {
             assertThat(fixture.wallets.observeBalances().first()).isEqualTo(mapOf(walletId to Money(rupiah = 40_000L)))
         }
 
-    /** BR-004, BR-040: each transaction type moves the balances of its wallets exactly once. */
     @Test
     fun givenTransactionsOfEveryTypeWhenBalancesObservedThenEachMovesItsWalletsOnce() =
         runTest {

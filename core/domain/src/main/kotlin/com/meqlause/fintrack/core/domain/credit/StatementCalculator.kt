@@ -75,7 +75,6 @@ public object StatementCalculator {
         return summary(account, month, today)
     }
 
-    /** BR-034: NOT_ISSUED before the first cut-off, then PAID, DUE up to the due date, OVERDUE after it. */
     private fun statusOf(
         period: StatementPeriod,
         breakdown: StatementAmounts,
@@ -89,7 +88,6 @@ public object StatementCalculator {
             else -> StatementStatus.OVERDUE
         }
 
-    /** BR-033: transfers into the wallet after the cut-off and up to today. */
     private fun paidSince(
         account: CreditAccount,
         cutOff: LocalDate,

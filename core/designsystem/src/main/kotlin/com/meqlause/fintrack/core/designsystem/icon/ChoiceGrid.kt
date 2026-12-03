@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
 private const val DEFAULT_COLUMNS = 8
 
-// DOC-08, FR-021: the icon or colour choices of a category in rows of [columns], each cell drawn by the caller
 @Composable
 fun ChoiceGrid(
     keys: List<String>,

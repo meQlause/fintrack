@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one pending inbox item in the backup, raw notification text included
 @Serializable
 internal data class InboxItemDto(
     val inboxItemId: Long,

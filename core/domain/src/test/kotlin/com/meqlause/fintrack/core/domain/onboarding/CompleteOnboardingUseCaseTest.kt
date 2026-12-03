@@ -35,8 +35,6 @@ class CompleteOnboardingUseCaseTest {
             clock = clock,
         )
 
-    // FR-002 AC: the first wallet is created with the name, type and initial balance the user entered
-
     /** Given valid first wallet when completed then wallet is stored with type and initial balance (FR-002). */
     @Test
     fun `given valid first wallet when completed then wallet is stored with type and initial balance (FR-002)`() =
@@ -90,8 +88,6 @@ class CompleteOnboardingUseCaseTest {
             assertThat(result).isEqualTo(CompleteOnboardingResult.NameRejected(WalletNameError.TOO_LONG))
         }
 
-    // FR-004 AC: the default categories are seeded on first launch
-
     /** Given onboarding finished when completed then every default category is seeded (FR-004). */
     @Test
     fun `given onboarding finished when completed then every default category is seeded (FR-004)`() =
@@ -114,8 +110,6 @@ class CompleteOnboardingUseCaseTest {
 
             assertThat(categories.observeAll().first()).hasSize(seededCount)
         }
-
-    // FR-001 AC: after onboarding the flag is set, so the Dashboard is shown on the next launch
 
     /** Given onboarding finished when completed then onboarding is marked completed (FR-001). */
     @Test
@@ -147,8 +141,6 @@ class CompleteOnboardingUseCaseTest {
             assertThat(audit.createdAt).isEqualTo(clock.instant())
             assertThat(audit.updatedAt).isEqualTo(clock.instant())
         }
-
-    // FR-002: each onboarding wallet type starts with its own icon and colour
 
     /** Given e-wallet when completed then the wallet starts with the teal e-wallet appearance (FR-002). */
     @Test

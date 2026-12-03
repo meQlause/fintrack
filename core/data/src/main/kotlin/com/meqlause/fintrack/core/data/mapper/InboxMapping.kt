@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.model.Suggestion
 import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.WalletId
 
-// DOC-02, FR-090, FR-091: maps an inbox row to the domain model
 internal fun InboxItemEntity.toInboxItem(): InboxItem =
     InboxItem(
         inboxItemId = InboxItemId(inboxItemId),
@@ -28,7 +27,6 @@ internal fun InboxItemEntity.toInboxItem(): InboxItem =
         audit = audit.toAudit(),
     )
 
-// DOC-02, FR-090: the notification as received, with its fingerprint (FR-092)
 private fun InboxItemEntity.toNotice(): RawNotice =
     RawNotice(
         packageName = source.packageName,
@@ -39,7 +37,6 @@ private fun InboxItemEntity.toNotice(): RawNotice =
         fingerprint = lifecycle.fingerprint,
     )
 
-// DOC-02, FR-091: the wallet and category suggested for the item, and its possible pair
 private fun InboxItemEntity.toSuggestion(): Suggestion =
     Suggestion(
         suggestedWalletId = suggestion.suggestedWalletId?.let(::WalletId),
@@ -47,7 +44,6 @@ private fun InboxItemEntity.toSuggestion(): Suggestion =
         relatedInboxItemId = lifecycle.relatedInboxItemId?.let(::InboxItemId),
     )
 
-// DOC-02, FR-090, FR-091: maps an inbox item to its row
 internal fun InboxItem.toEntity(): InboxItemEntity =
     InboxItemEntity(
         inboxItemId = inboxItemId.value,
@@ -70,14 +66,12 @@ internal fun InboxItem.toEntity(): InboxItemEntity =
         audit = audit.toColumns(),
     )
 
-// DOC-02, FR-091: suggestion columns of an inbox row
 private fun InboxItem.toSuggestionColumns(): InboxItemEntity.Suggestion =
     InboxItemEntity.Suggestion(
         suggestedWalletId = suggestion.suggestedWalletId?.value,
         suggestedCategoryId = suggestion.suggestedCategoryId?.value,
     )
 
-// DOC-02, FR-092: review state, dedup key and the transaction created from the item
 private fun InboxItem.toLifecycleColumns(): InboxItemEntity.Lifecycle =
     InboxItemEntity.Lifecycle(
         status = resolution.status,

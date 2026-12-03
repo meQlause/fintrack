@@ -14,7 +14,6 @@ import androidx.compose.ui.platform.LocalContext
 
 private const val DEFAULT_ANIMATOR_SCALE = 1f
 
-// DOC-08: FintrackTheme { } provides every token and wraps Material3; FintrackTheme.colors reads them back
 object FintrackTheme {
     internal val localColors = staticCompositionLocalOf { lightFintrackColors }
     internal val localTypography = staticCompositionLocalOf { FintrackTypography() }
@@ -25,7 +24,6 @@ object FintrackTheme {
     internal val localAlphas = staticCompositionLocalOf { FintrackAlphas() }
     internal val localDark = staticCompositionLocalOf { false }
 
-    // FR-120: whether the theme being shown is the dark one, whatever the night mode of the device says
     val isDark: Boolean
         @Composable
         @ReadOnlyComposable
@@ -66,7 +64,6 @@ object FintrackTheme {
         @ReadOnlyComposable
         get() = localAlphas.current
 
-    // DOC-08: the theme entry point; the operator keeps the FintrackTheme(darkTheme) { } call shape
     @Composable
     operator fun invoke(
         darkTheme: Boolean = isSystemInDarkTheme(),
@@ -100,7 +97,6 @@ object FintrackTheme {
     }
 }
 
-// DOC-08 / NFR-010: "remove animations" in system settings sets the animator scale to 0, so durations drop to 0
 @Composable
 private fun systemAnimatorScale(): Float {
     val context = LocalContext.current

@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.Transaction
 import com.meqlause.fintrack.core.model.ValuationEntry
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-173: the timeline of one investment wallet, transfers and valuations, newest first
 internal object InvestmentActivityBuilder {
     fun activityOf(
         walletId: WalletId,

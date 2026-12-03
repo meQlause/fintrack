@@ -15,27 +15,22 @@ import org.junit.After
 import org.junit.Test
 import java.time.YearMonth
 
-/** DOC-03, FR-140: the contract of InstallmentPlanRepository, run against the fake and the Local implementation. */
 abstract class InstallmentPlanRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no instalment plans. */
     @Test
     fun givenNoInstalmentPlansWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.installmentPlans.observeAll().first()).isEmpty()
         }
 
-    /** FR-140, BR-038: a plan with an admin fee keeps its purchase, schedule and fee. */
     @Test
     fun givenPlanWithAdminFeeWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -57,7 +52,6 @@ abstract class InstallmentPlanRepositoryContractTest {
                 .isEqualTo(listOf(plan.copy(installmentPlanId = installmentPlanId)))
         }
 
-    /** BR-037: an early payoff keeps its payoff month and the paid-off status. */
     @Test
     fun givenEarlyPayoffWhenObservedThenThePayoffMonthAndStatusAreKept() =
         runTest {

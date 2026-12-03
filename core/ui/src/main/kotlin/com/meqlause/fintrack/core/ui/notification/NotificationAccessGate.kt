@@ -11,10 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 
-/**
- * DOC-10: hands [content] a request function; calling it shows the disclosure first, and only "Setuju" opens the
- * system notification-access settings, "Tidak sekarang" opens nothing.
- */
 @Composable
 fun NotificationAccessGate(
     modifier: Modifier = Modifier,
@@ -27,7 +23,6 @@ fun NotificationAccessGate(
         NotificationDisclosureDialog(
             onAgree = {
                 isDisclosing = false
-                // DOC-10: the caller may hold an application context, so the settings page opens in a new task
                 val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                 context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             },

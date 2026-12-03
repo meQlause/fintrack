@@ -11,7 +11,6 @@ import com.meqlause.fintrack.core.model.WalletStatus
 import com.meqlause.fintrack.core.model.WalletTerms
 import com.meqlause.fintrack.core.model.WalletType
 
-/** DOC-02, FR-010: a sample wallet; a credit wallet when [credit] is given. */
 internal fun aWallet(
     name: String = "Dompet",
     initialBalance: Long = 0L,

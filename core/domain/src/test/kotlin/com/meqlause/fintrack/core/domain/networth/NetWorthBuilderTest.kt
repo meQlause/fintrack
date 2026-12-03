@@ -34,8 +34,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-// BR-043, BR-053: Saldo, Investasi, Piutang, Utang kartu and Hutang are summed by their own rules
-
 /** Net worth builder tests. */
 class NetWorthBuilderTest {
     private val cash = WalletId(1L)
@@ -47,16 +45,12 @@ class NetWorthBuilderTest {
     private val today = LocalDate.of(2026, 11, 23)
     private val isoTimestamp = "2026-11-01T10:00:00Z"
 
-    // BR-043, BR-053: Saldo leaves out credit and investment wallets, archived wallets and wallets not in the total
-
     /** Given mixed wallets when built then saldo counts only cash like wallets. */
     @Test
     fun givenMixedWalletsWhenBuiltThenSaldoCountsOnlyCashLikeWallets() {
         val result = NetWorthBuilder.build(ledger(), emptyList(), Money(900_000L), DayContext(today, ZoneOffset.UTC))
         assertThat(result.saldo).isEqualTo(Money(150_000L))
     }
-
-    // BR-053: Investasi is the investment total given by the caller and Aset adds Piutang
 
     /** Given lent loan and investment when built then assets include both. */
     @Test
@@ -67,16 +61,12 @@ class NetWorthBuilderTest {
         assertThat(result.assets).isEqualTo(Money(150_000L + 900_000L + 200_000L))
     }
 
-    // BR-043: Utang kartu is the outstanding of the credit wallet, which is the negative of its balance
-
     /** Given credit wallet with spending when built then card debt is outstanding. */
     @Test
     fun givenCreditWalletWithSpendingWhenBuiltThenCardDebtIsOutstanding() {
         val result = NetWorthBuilder.build(ledger(), emptyList(), Money(0L), DayContext(today, ZoneOffset.UTC))
         assertThat(result.utangKartu).isEqualTo(Money(400_000L))
     }
-
-    // BR-043, BR-041: only OPEN loans count; a settled loan adds nothing and BORROWED loans are Hutang
 
     /** Given settled and borrowed loans when built then only open ones count. */
     @Test
@@ -90,8 +80,6 @@ class NetWorthBuilderTest {
         assertThat(result.piutang).isEqualTo(Money(0L))
         assertThat(result.hutang).isEqualTo(Money(500_000L))
     }
-
-    // BR-053: Kekayaan bersih is Aset minus Utang
 
     /** Given parts when built then net worth is assets minus debts. */
     @Test

@@ -11,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08, FR-071: rounded usage bar; the fraction is clamped to 0..1 and the colour carries the budget band
 @Composable
 fun ProgressBar(
     fraction: Float,

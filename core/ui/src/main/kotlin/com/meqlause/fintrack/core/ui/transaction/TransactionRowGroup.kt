@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.component.FintrackCard
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-09: the prototype .card holding .row lines, each line after the first starts with a 1 px outline divider
 @Composable
 fun TransactionRowGroup(
     rows: List<TransactionRowParams>,

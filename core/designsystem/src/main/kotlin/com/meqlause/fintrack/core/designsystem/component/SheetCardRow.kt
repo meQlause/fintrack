@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.Role
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the white rounded row of a sheet form, with a hairline border; it is tappable when onClick is given
 @Composable
 fun SheetCardRow(
     modifier: Modifier = Modifier,

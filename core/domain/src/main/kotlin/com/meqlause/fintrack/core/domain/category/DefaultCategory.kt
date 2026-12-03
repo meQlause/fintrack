@@ -4,10 +4,7 @@ import com.meqlause.fintrack.core.model.CategoryKind
 import com.meqlause.fintrack.core.model.CategoryKind.EXPENSE
 import com.meqlause.fintrack.core.model.CategoryKind.INCOME
 
-/**
- * DOC-02, FR-004: the seeded categories with their kind and catalog keys.
- * Declaration order is the manual sort order; names come from SeedDefaultCategoriesUseCase.nameOf.
- */
+/** DOC-02, FR-004: the seeded categories with their kind and catalog keys. */
 public enum class DefaultCategory(
     public val kind: CategoryKind,
     public val iconKey: String,

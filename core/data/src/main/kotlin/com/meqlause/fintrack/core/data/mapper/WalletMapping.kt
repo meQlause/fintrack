@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.WalletProfile
 import com.meqlause.fintrack.core.model.WalletStatus
 import com.meqlause.fintrack.core.model.WalletTerms
 
-// DOC-02: maps a wallet row to the domain model
 internal fun WalletEntity.toWallet(): Wallet =
     Wallet(
         walletId = WalletId(walletId),
@@ -26,7 +25,6 @@ internal fun WalletEntity.toWallet(): Wallet =
         audit = audit.toAudit(),
     )
 
-// DOC-02: maps a wallet to its row; absent credit terms are stored as null (BR-031)
 internal fun Wallet.toEntity(): WalletEntity =
     WalletEntity(
         walletId = walletId.value,
@@ -53,7 +51,6 @@ internal fun Wallet.toEntity(): WalletEntity =
         audit = audit.toColumns(),
     )
 
-// DOC-02, BR-032: credit terms exist only when all three of their columns are set
 private fun WalletEntity.creditTerms(): CreditTerms? {
     val limit = terms.creditLimit ?: return null
     val statement = terms.statementDay ?: return null

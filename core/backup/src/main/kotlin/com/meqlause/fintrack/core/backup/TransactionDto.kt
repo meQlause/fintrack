@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one transaction row in the backup; nested groups mirror the domain model
 @Serializable
 internal data class TransactionDto(
     val transactionId: Long,

@@ -16,8 +16,6 @@ import com.meqlause.fintrack.core.model.Suggestion
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-091, BR-013: a new payment pairs with the oldest pending opposite payment of another app within 10 minutes
-
 /** FR-091: transfer pair finder tests. */
 class TransferPairFinderTest {
     private val base = Instant.parse("2026-11-23T07:00:00Z")

@@ -37,7 +37,6 @@ class UndoSlotTest {
         }
     }
 
-    // DOC-09: the undo bar grows in with the delete and tapping Urungkan reports the undo
     @Test
     fun `given a delete when the bar appears then Urungkan reports the undo (DOC-09)`() {
         show()
@@ -51,7 +50,6 @@ class UndoSlotTest {
         assertEquals(1, undone)
     }
 
-    // DOC-09: the bar is still drawn while it animates out and gone once the animation ends
     @Test
     fun `given a shown bar when it hides then it animates out before leaving (DOC-09)`() {
         show()
@@ -70,7 +68,6 @@ class UndoSlotTest {
         composeRule.onNodeWithText("Bar").assertDoesNotExist()
     }
 
-    // FR-035: every undo bar waits the same short window, not the long default
     @Test
     fun `given the shared undo window then it is a few seconds (FR-035)`() {
         assertTrue(UndoWindow.MILLIS in MIN_WINDOW..MAX_WINDOW)

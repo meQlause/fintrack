@@ -22,7 +22,6 @@ import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import kotlinx.coroutines.launch
 
-// DOC-09: centre add button of the bottom bar; press squishes, the plus spins and dots burst out
 @Composable
 fun FintrackFab(
     onClick: () -> Unit,
@@ -51,7 +50,6 @@ fun FintrackFab(
     }
 }
 
-// DOC-09: the plus icon, spinning on press, with the burst of dots drawn over it
 @Composable
 private fun FabGlyph(feel: FabFeel) {
     Icon(

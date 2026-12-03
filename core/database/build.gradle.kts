@@ -1,4 +1,3 @@
-// DOC-03: core:database, Room with SQLCipher
 plugins {
     id("fintrack.android.library")
     id("fintrack.android.room")
@@ -21,7 +20,6 @@ dependencies {
     testImplementation(libs.room.testing)
 }
 
-// NFR-009: the migration test reads the exported schemas as assets
 extensions.configure<com.android.build.api.dsl.LibraryExtension>("android") {
     sourceSets
         .getByName("test")

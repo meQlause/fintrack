@@ -25,7 +25,6 @@ private const val SLOT_COUNT = 5
 private const val CENTRE_OF_SLOT = 0.5f
 private const val TABS_BEFORE_FAB = 2
 
-// DOC-09: floating liquid bottom bar: two tabs, the centre add button, two tabs; stateless, selection is hoisted
 @Composable
 fun FintrackBottomBar(
     items: List<FintrackBarItem>,
@@ -61,7 +60,6 @@ fun FintrackBottomBar(
     }
 }
 
-// DOC-09: slot 2 of 5 is the add button; tabs 0-1 sit left of it and tabs 2-3 right of it
 private fun slotOf(index: Int): Float = if (index < TABS_BEFORE_FAB) index.toFloat() else (index + 1).toFloat()
 
 @Composable

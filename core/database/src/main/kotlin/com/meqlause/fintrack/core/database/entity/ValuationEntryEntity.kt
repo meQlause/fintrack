@@ -13,7 +13,6 @@ import androidx.room.PrimaryKey
             entity = WalletEntity::class,
             parentColumns = ["walletId"],
             childColumns = ["walletId"],
-            // DOC-02: valuation history belongs to its investment wallet and is deleted with it
             onDelete = ForeignKey.CASCADE,
         ),
     ],

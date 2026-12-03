@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.domain.detection
 
 /** FR-081, DOC-07: the apps whose notifications can be read, by package name; verify each on a device. */
 public object SupportedApps {
-    /** FR-081: package name to the name shown in the monitored apps list, in display order. */
     public val displayNames: Map<String, String> =
         linkedMapOf(
             "com.bca.mybca.omni.android" to "myBCA",

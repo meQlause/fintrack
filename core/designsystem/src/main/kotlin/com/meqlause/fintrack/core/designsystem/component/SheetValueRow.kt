@@ -16,7 +16,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: a card row that opens a picker, an optional tinted tile, the grey label, the bold value and a chevron
 @Composable
 fun SheetValueRow(
     text: SheetValueText,

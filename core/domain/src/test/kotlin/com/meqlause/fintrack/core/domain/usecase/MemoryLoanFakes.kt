@@ -31,7 +31,6 @@ internal class MemoryLoanRepository : LoanRepository {
     }
 }
 
-// FR-150: an in-memory transaction table, so the tests can see the movements a loan writes
 internal class MemoryTransactionRepository : TransactionRepository {
     private val rows = MutableStateFlow<List<Transaction>>(emptyList())
     private var lastId = 0L

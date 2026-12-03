@@ -34,8 +34,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-140, BR-038: the admin fee is an EXPENSE on the card, booked to the seeded fee category and never a decoy
-
 /** FR-140, BR-038: instalment admin fee category tests. */
 class SaveInstalmentFeeTest {
     private val currentTime = Instant.parse("2026-11-23T10:00:00Z")

@@ -18,10 +18,7 @@ import java.time.Clock
 import java.time.Instant
 import javax.inject.Inject
 
-/**
- * FR-002, FR-004: finishes onboarding. Stores the first wallet, seeds the default categories and sets
- * onboardingCompleted (FR-001). Nothing is stored when the wallet name is rejected.
- */
+/** FR-002, FR-004: finishes onboarding. Stores the first wallet, seeds the default categories and sets */
 public class CompleteOnboardingUseCase
     @Inject
     constructor(
@@ -42,7 +39,6 @@ public class CompleteOnboardingUseCase
             return CompleteOnboardingResult.Completed
         }
 
-        // FR-002: the first wallet is the sort-order zero wallet, named as entered without surrounding spaces
         private fun FirstWalletDraft.toWallet(instant: Instant): Wallet {
             val appearance = type.defaultAppearance()
             return Wallet(
@@ -55,8 +51,6 @@ public class CompleteOnboardingUseCase
             )
         }
 
-        // FR-002: icon and colour of the onboarding wallet types, copied from the prototype; other types get
-        // a neutral default
         private fun WalletType.defaultAppearance(): Appearance =
             when (this) {
                 WalletType.CASH -> {

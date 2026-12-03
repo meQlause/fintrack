@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.testing.security
 
 import com.meqlause.fintrack.core.domain.security.PinHasher
 
-// DOC-10: readable hashing for ViewModel tests; the real PBKDF2 hasher lives in core:security
 public class FakePinHasher : PinHasher {
     private var counter = 0
 

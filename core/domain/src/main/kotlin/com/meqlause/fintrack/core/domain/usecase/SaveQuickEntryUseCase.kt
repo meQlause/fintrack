@@ -34,7 +34,6 @@ public class SaveQuickEntryUseCase
             stored: List<QuickEntry>,
         ) = quickEntries.insert(draft.copy(sortOrder = (stored.maxOfOrNull { it.sortOrder } ?: -1) + 1))
 
-        // FR-039: editing keeps the position and the creation time of the stored shortcut
         private suspend fun edit(
             draft: QuickEntry,
             existing: QuickEntry,

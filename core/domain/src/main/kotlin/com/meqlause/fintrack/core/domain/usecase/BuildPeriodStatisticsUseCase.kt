@@ -37,7 +37,6 @@ public class BuildPeriodStatisticsUseCase
             )
         }
 
-        // FR-060: categories with money in the period, largest first; each carries its previous-period amount
         private fun rankCategories(
             current: List<Transaction>,
             before: List<Transaction>,
@@ -49,7 +48,6 @@ public class BuildPeriodStatisticsUseCase
                 }.sortedByDescending { it.amount.rupiah }
         }
 
-        // FR-061: the sum of each day of the period, the first day of the period at index 0
         private fun dailyTotals(
             current: List<Transaction>,
             period: Period,

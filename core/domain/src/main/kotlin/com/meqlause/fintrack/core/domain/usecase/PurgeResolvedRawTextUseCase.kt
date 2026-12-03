@@ -6,7 +6,6 @@ import java.time.Duration
 import java.time.Instant
 import javax.inject.Inject
 
-// FR-092: the raw notification text of a resolved inbox item is kept for 30 days only
 private const val RAW_TEXT_RETENTION_DAYS = 30L
 
 /** FR-092: clears the raw notification text of inbox items resolved more than 30 days ago. */

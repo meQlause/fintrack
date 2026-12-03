@@ -27,8 +27,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-154, BR-045: a loan reminder is posted on D-3 and D-1 of an open loan that still has money outstanding
-
 /** Loan reminders tests. */
 class LoanRemindersTest {
     private val zone = ZoneId.of("Asia/Jakarta")

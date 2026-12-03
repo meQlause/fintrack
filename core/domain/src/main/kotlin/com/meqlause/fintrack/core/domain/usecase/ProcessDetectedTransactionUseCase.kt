@@ -20,10 +20,7 @@ public class ProcessDetectedTransactionUseCase
         private val inbox: InboxRepository,
         private val factory: DetectedItemFactory,
     ) {
-        /**
-         * FR-084, FR-090: stores a detected payment as PENDING; an app that is not monitored and enabled
-         * stores nothing.
-         */
+        /** FR-084, FR-090: stores a detected payment as PENDING; an app that is not monitored and enabled */
         public suspend operator fun invoke(
             rawNotification: RawNotification,
             parsed: ParsedTransaction,
@@ -33,7 +30,6 @@ public class ProcessDetectedTransactionUseCase
             return store(rawNotification, parsed, monitored)
         }
 
-        // FR-086: a known fingerprint is a repost; FR-091: a matching pending item becomes the pair partner
         private suspend fun store(
             rawNotification: RawNotification,
             parsed: ParsedTransaction,

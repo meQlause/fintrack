@@ -17,7 +17,6 @@ private fun DateCalendarSample(spec: CalendarSpec) {
     )
 }
 
-// DOC-08: a single picked date, light and dark
 @Preview(name = "DateCalendarDrawer light", showBackground = true)
 @Composable
 internal fun DateCalendarLightPreview() {
@@ -38,7 +37,6 @@ internal fun DateCalendarDarkPreview() {
     }
 }
 
-// DOC-08, FR-113: a range with its two ends dark and the days between lighter
 @Preview(name = "DateCalendarDrawer range", showBackground = true)
 @Composable
 internal fun DateCalendarRangePreview() {

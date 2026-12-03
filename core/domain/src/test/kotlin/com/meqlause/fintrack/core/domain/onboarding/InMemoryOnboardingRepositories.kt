@@ -36,7 +36,6 @@ internal class InMemoryWalletRepository : WalletRepository {
     }
 }
 
-/** FR-001: in-memory settings starting at the given values (DOC-02 defaults unless stated). */
 internal class InMemorySettingsRepository(
     initial: Settings = Settings(),
 ) : SettingsRepository {

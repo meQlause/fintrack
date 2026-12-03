@@ -70,7 +70,6 @@ public class FakeInboxRepository : InboxRepository {
         }
     }
 
-    // FR-092: only resolved items whose resolution is older than the cutoff lose their raw text
     private fun purgeable(
         item: InboxItem,
         cutoff: Instant,

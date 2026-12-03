@@ -11,27 +11,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-172: the contract of ValuationRepository, run against the fake and the Local implementation. */
 abstract class ValuationRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no valuations. */
     @Test
     fun givenNoValuationsWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.valuations.observeAll().first()).isEmpty()
         }
 
-    /** FR-172: a valuation comes back unchanged except for its generated id. */
     @Test
     fun givenValuationOfAnInvestmentWalletWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -45,7 +40,6 @@ abstract class ValuationRepositoryContractTest {
             ).isEqualTo(listOf(valuation.copy(valuationId = valuationId)))
         }
 
-    /** DOC-02: valuations come back in the order they were valued. */
     @Test
     fun givenValuationsInsertedOutOfOrderWhenObservedThenValuedAtDecides() =
         runTest {

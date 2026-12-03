@@ -11,8 +11,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// BR-051, BR-054: the worked example of 19-investments.md and the same-day withdrawal rule
-
 /** Investment calculator tests. */
 class InvestmentCalculatorTest {
     private val oct2 = Instant.parse("2026-10-02T08:00:00Z")
@@ -20,8 +18,6 @@ class InvestmentCalculatorTest {
     private val nov20Morning = Instant.parse("2026-11-20T02:00:00Z")
     private val nov20Noon = Instant.parse("2026-11-20T05:00:00Z")
     private val nov21 = Instant.parse("2026-11-21T02:00:00Z")
-
-    // BR-051: the worked example, two top-ups of 1.000.000 and a value of 2.080.000 on 20 Nov
 
     /** Given two top ups and an update when valuated then gain is eighty thousand at four point zero percent. */
     @Test
@@ -38,8 +34,6 @@ class InvestmentCalculatorTest {
         assertThat(result.gainTenthPercent).isEqualTo(40L)
     }
 
-    // BR-051: a withdrawal after the update reduces modal and value alike, so the gain is kept
-
     /** Given withdrawal after update when valuated then gain is still eighty thousand. */
     @Test
     fun givenWithdrawalAfterUpdateWhenValuatedThenGainIsStillEightyThousand() {
@@ -55,8 +49,6 @@ class InvestmentCalculatorTest {
         assertThat(result.gain).isEqualTo(Money(80_000L))
     }
 
-    // BR-051: a same-day withdrawal after the update counts, because the comparison uses full timestamps
-
     /** Given same day withdrawal after update when valuated then it counts after the update. */
     @Test
     fun givenSameDayWithdrawalAfterUpdateWhenValuatedThenItCountsAfterTheUpdate() {
@@ -65,8 +57,6 @@ class InvestmentCalculatorTest {
         assertThat(result.modal).isEqualTo(Money(1_500_000L))
         assertThat(result.currentValue).isEqualTo(Money(1_580_000L))
     }
-
-    // BR-051: without any valuation the current value is the modal
 
     /** Given no valuation when valuated then current value equals modal. */
     @Test

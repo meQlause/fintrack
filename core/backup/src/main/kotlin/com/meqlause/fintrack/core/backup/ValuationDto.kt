@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.ValuationEntryId
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one investment valuation row in the backup
 @Serializable
 internal data class ValuationDto(
     val valuationId: Long,

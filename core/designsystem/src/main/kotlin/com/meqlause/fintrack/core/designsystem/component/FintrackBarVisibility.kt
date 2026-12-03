@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.toSpec
 
-// DOC-09, DOC-08: the bottom bar slides down and fades when it hides and rises back when it returns
 @Composable
 fun FintrackBarVisibility(
     visible: Boolean,

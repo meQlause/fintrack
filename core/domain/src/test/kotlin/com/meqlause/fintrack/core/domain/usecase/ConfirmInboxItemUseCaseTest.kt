@@ -25,8 +25,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-087, FR-091, BR-011 … BR-013: confirming creates one transaction and remembers the merchant
-
 /** Confirm inbox item use case tests. */
 class ConfirmInboxItemUseCaseTest {
     private val currentTime: Instant = Instant.parse("2026-11-23T07:05:00Z")

@@ -17,7 +17,6 @@ class EmptyIllustratedScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08: the illustrated empty state of the mockup, in light and dark
     @Test
     fun `given light theme when rendered then the illustrated empty state matches the reference (DOC-08)`() {
         composeRule.setContent { EmptyIllustratedLightPreview() }

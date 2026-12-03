@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DOC-08 / NFR-011: copy for previews and screenshot tests only; production rows receive their text from the caller -->
 <resources>
     <string name="sample_row_expense_title">Makan siang</string>
     <string name="sample_row_expense_subtitle">Tunai  ·  12:40</string>
     <string name="row_auto_description">Dicatat otomatis</string>
     <string name="sample_row_income_title">Gaji</string>
     <string name="sample_row_income_subtitle">BCA  ·  08:03</string>
-    <!-- S-18: picker drawers (shared, core:ui) -->
     <string name="picker_group_cash">Tunai</string>
     <string name="picker_group_debit">Debit · bank &amp; e-wallet</string>
     <string name="picker_group_credit">Kartu kredit</string>
@@ -41,14 +39,12 @@
     <string name="picker_sample_option_none">Tanpa jatuh tempo</string>
     <string name="picker_sample_option_week">1 minggu</string>
     <string name="picker_sample_option_month">1 bulan</string>
-    <!-- FR-039: shortcut copy shared by the add sheet and Beranda (core:ui) -->
     <string name="shortcut_empty">Belum ada pintasan</string>
     <string name="shortcut_delete_description">Hapus pintasan</string>
     <string name="shortcut_deleted">Pintasan dihapus</string>
     <string name="shortcut_drawer_title">⚡ Pintasan</string>
     <string name="shortcut_manage_title">Atur pintasan</string>
     <string name="shortcut_new">Pintasan baru</string>
-    <!-- DOC-10: prominent disclosure before notification access (shared, core:ui) -->
     <string name="disclosure_title">Izinkan Fintrack membaca notifikasi?</string>
     <string name="disclosure_what_is_read">Agar transaksi tercatat otomatis, Fintrack perlu membaca notifikasi dari aplikasi bank dan e-wallet yang kamu pilih (judul dan isi pesan: jumlah, pengirim atau penerima, waktu).</string>
     <string name="disclosure_what_is_ignored">Notifikasi dari aplikasi lain tidak diproses.</string>
@@ -57,7 +53,6 @@
     <string name="disclosure_turn_off">Kamu bisa mematikan akses ini kapan saja di Pengaturan Android.</string>
     <string name="disclosure_agree">Setuju</string>
     <string name="disclosure_decline">Tidak sekarang</string>
-    <!-- NFR-010: spoken form of a signed amount for TalkBack -->
     <string name="money_spoken_minus">minus %1$s</string>
     <string name="money_spoken_plus">plus %1$s</string>
 </resources>

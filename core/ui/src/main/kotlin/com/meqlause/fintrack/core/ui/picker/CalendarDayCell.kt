@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackCalendarSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the one rounded day cell of every picker; [extra] draws under the number (e.g. a data dot)
 @Composable
 fun CalendarDayCell(
     mark: DayMark,

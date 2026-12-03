@@ -62,7 +62,6 @@ import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
 import java.time.YearMonth
 
-// DOC-11: a snapshot where every table holds one valid row with every foreign reference filled in
 internal object SampleSnapshot {
     val fixedTime: Instant = Instant.parse("2026-11-22T08:00:00Z")
     private val audit = Audit(fixedTime, fixedTime)

@@ -27,8 +27,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// BR-039, BR-040, BR-052: bill payments, loan movements and investment flows never reach statistics or budgets
-
 /** Statistics exclusions tests. */
 class StatisticsExclusionsTest {
     private val zone: ZoneId = ZoneId.of("Asia/Jakarta")
@@ -74,10 +72,7 @@ class StatisticsExclusionsTest {
         assertNothingCounted(investmentFlows)
     }
 
-    /**
-     * BR-052: investment gains are InvestmentValuation values, not Transactions, so they cannot reach
-     * this input; a real expense next to every excluded movement must be the only amount counted
-     */
+    /** BR-052: investment gains are InvestmentValuation values, not Transactions, so they cannot reach */
     @Test
     fun `given one expense among all excluded movements when built then only that expense is counted`() {
         val mixed =

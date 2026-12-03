@@ -25,7 +25,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the mockup empty state, the receipt art, a bold title, an optional hint and an optional white "+ Catat" pill
 @Composable
 fun EmptyIllustrated(
     title: String,

@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08, DOC-09: a column whose rows fade and shrink away when they leave the list and grow in when they return
 @Composable
 fun <T : Any> AnimatedRows(
     items: List<T>,
@@ -48,7 +47,6 @@ fun <T : Any> AnimatedRows(
     }
 }
 
-// DOC-08: the rows to draw, the live ones in order with each row that just left kept at its old place
 private fun <T : Any> withLeavers(
     items: List<T>,
     kept: List<T>,
@@ -62,7 +60,6 @@ private fun <T : Any> withLeavers(
     return merged
 }
 
-// DOC-08: rows present on the first frame are shown at once; later ones grow in, and a leaver reports when it is gone
 @Composable
 private fun AnimatedRow(
     visible: Boolean,

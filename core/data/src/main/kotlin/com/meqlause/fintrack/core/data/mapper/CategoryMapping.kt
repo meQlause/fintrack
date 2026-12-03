@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.CategoryProfile
 import com.meqlause.fintrack.core.model.CategoryState
 
-// DOC-02, FR-004: maps a category row to the domain model
 internal fun CategoryEntity.toCategory(): Category =
     Category(
         categoryId = CategoryId(categoryId),
@@ -21,7 +20,6 @@ internal fun CategoryEntity.toCategory(): Category =
         audit = audit.toAudit(),
     )
 
-// DOC-02, FR-004: maps a category to its row; the kind is stored and never changed (BR-006)
 internal fun Category.toEntity(): CategoryEntity =
     CategoryEntity(
         categoryId = categoryId.value,

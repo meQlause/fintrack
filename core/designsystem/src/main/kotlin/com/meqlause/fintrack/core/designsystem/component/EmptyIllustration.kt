@@ -33,7 +33,6 @@ private const val COIN_GLYPH = "M79 72v-8h3a2.5 2.5 0 0 1 0 5h-3M82 69l3 3"
 private const val SPARKLE_BIG = "M28 24l1.6 4.4L34 30l-4.4 1.6L28 36l-1.6-4.4L22 30l4.4-1.6z"
 private const val SPARKLE_SMALL = "M95 20l1 2.8L99 24l-3 1.2L95 28l-1-2.8L91 24l3-1.2z"
 
-// DOC-08: the mockup empty-state art, [motif] with an R coin and two sparkles on a soft disc
 @Composable
 fun EmptyIllustration(
     modifier: Modifier = Modifier,

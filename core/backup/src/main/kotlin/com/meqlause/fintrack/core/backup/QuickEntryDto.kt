@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one quick entry row in the backup
 @Serializable
 internal data class QuickEntryDto(
     val quickEntryId: Long,
@@ -46,7 +45,6 @@ internal data class QuickEntryDto(
         val title: String,
         val type: String,
         val amount: Long,
-        // FR-039: backups written before database version 2 have no note, which reads as empty
         val note: String = "",
     ) {
         fun toModel(): QuickTemplate =

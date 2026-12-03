@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.MerchantRuleId
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one merchant memory row in the backup; merchantKey is unique
 @Serializable
 internal data class MerchantRuleDto(
     val merchantRuleId: Long,

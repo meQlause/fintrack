@@ -42,11 +42,9 @@ public class DetectedItemFactory
             )
         }
 
-        // FR-088: merchant memory is consulted only for a merchant that has a usable key
         private suspend fun suggestedRule(merchantKey: String) =
             merchantKey.takeIf { it.isNotEmpty() }?.let { merchantRules.findByKey(it) }
 
-        // FR-082: the rule's wallet wins over the monitored app's default wallet
         private fun suggestion(
             rule: MerchantRule?,
             monitored: MonitoredApp,

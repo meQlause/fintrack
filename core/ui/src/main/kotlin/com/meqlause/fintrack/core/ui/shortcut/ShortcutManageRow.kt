@@ -30,7 +30,6 @@ import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// FR-039, DOC-08: one shortcut row; a tap edits it when the host offers a form, the trash button deletes it
 @Composable
 internal fun ShortcutManageRow(
     params: ShortcutTileParams,
@@ -58,7 +57,6 @@ internal fun ShortcutManageRow(
     }
 }
 
-// FR-039: the shortcut name over its wallet
 @Composable
 private fun ShortcutRowLabels(params: ShortcutTileParams) {
     Text(
@@ -77,7 +75,6 @@ private fun ShortcutRowLabels(params: ShortcutTileParams) {
     )
 }
 
-// FR-039: the category icon in its own colour, as the option rows of the pickers
 @Composable
 private fun ShortcutRowIcon(params: ShortcutTileParams) {
     TintedIconBox(
@@ -91,7 +88,6 @@ private fun ShortcutRowIcon(params: ShortcutTileParams) {
     )
 }
 
-// FR-039: the amount and the delete button at the end of a row
 @Composable
 private fun ShortcutRowTrailing(
     params: ShortcutTileParams,

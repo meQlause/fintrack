@@ -14,8 +14,6 @@ import org.junit.jupiter.api.Test
 import java.time.Clock
 import java.time.ZoneOffset
 
-// FR-089: the heads-up prompt confirms an item with the wallet and category it was suggested
-
 /** FR-089: confirm suggested inbox item use case tests. */
 class ConfirmSuggestedInboxItemUseCaseTest {
     private val inbox = InMemoryInboxRepository()

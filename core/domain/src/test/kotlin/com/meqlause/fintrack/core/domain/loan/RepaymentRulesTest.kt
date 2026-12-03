@@ -14,8 +14,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-152, BR-041, BR-042: the checks a repayment passes before it is stored
-
 /** FR-152, BR-041: repayment rules tests. */
 class RepaymentRulesTest {
     private val open = entry(LoanStatus.OPEN, principal = 100_000L)

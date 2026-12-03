@@ -29,7 +29,6 @@ import java.time.ZoneOffset
 
 /** FR-144, BR-037: early payoff bills the remaining portions on the next statement. */
 class PayOffInstalmentUseCaseTest {
-    // 2026-11-26 is after the cut-off of the 25th, so the next statement is December
     private val currentTime = Instant.parse("2026-11-26T10:00:00Z")
     private val clock = Clock.fixed(currentTime, ZoneOffset.UTC)
     private val wallets = InMemoryWalletRepository()

@@ -24,8 +24,6 @@ public object IndonesianAmountParser {
         return groups.joinToString("").toLongOrNull()?.let { Money(it) }
     }
 
-    // DOC-07: a last separator followed by exactly 2 digits is decimal when the other separator is not before it;
-    // otherwise every separator is a thousands separator. The decimal part is dropped (BR-001).
     private fun integerPart(fragment: String): String {
         val lastIndex = fragment.indexOfLast { it == '.' || it == ',' }
         if (lastIndex < 0) return fragment
@@ -34,7 +32,6 @@ public object IndonesianAmountParser {
         return if (isDecimal) head else fragment
     }
 
-    // DOC-07: thousands groups are exactly 3 digits; the first group is 1 to 3 digits
     private fun hasValidGrouping(groups: List<String>): Boolean {
         if (groups.size == 1) return true
         val firstGroup = groups.first()

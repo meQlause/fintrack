@@ -3,9 +3,7 @@ package com.meqlause.fintrack.core.domain.loan
 import com.meqlause.fintrack.core.domain.transaction.TransactionError
 import com.meqlause.fintrack.core.model.Money
 
-// FR-150, FR-151: the checks a loan draft passes before anything is stored
 internal object LoanRules {
-    /** Every broken rule; an empty set means the loan may be stored. */
     fun check(draft: LoanDraft): Set<TransactionError> =
         buildSet {
             val amount = draft.principal.rupiah

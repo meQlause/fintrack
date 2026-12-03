@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 
-// DOC-08: the sheet input of an amount, the same field as SheetTextField with the number keyboard
 @Composable
 fun SheetNumberField(
     value: String,

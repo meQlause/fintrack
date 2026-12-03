@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the small grey label above a sheet input, as the prototype .flabel
 @Composable
 fun SheetFieldLabel(
     text: String,

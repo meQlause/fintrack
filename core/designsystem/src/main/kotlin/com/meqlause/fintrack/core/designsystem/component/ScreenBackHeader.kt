@@ -25,7 +25,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: header of a pushed screen, a 40 px back button, an 18 px bold title and an optional grey badge
 @Composable
 fun ScreenBackHeader(
     title: HeaderTitle,

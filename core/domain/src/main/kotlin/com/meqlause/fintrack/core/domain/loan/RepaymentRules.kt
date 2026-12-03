@@ -4,9 +4,7 @@ import com.meqlause.fintrack.core.model.LoanStatus
 import com.meqlause.fintrack.core.model.Money
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-152, BR-041, BR-042: the checks a repayment passes before it is stored
 internal object RepaymentRules {
-    /** Every broken rule; an empty set means the repayment may be stored. */
     fun check(
         amount: Money,
         walletId: WalletId?,

@@ -1,4 +1,3 @@
-// DOC-03: core:ui, shared feature UI (money and date formatters, MoneyText, TransactionRow); depends on model and designsystem only
 plugins {
     id("fintrack.android.library")
     id("fintrack.android.compose")

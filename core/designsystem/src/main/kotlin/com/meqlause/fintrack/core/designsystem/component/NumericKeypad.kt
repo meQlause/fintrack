@@ -37,8 +37,6 @@ private val KEYPAD_ROWS =
         listOf("000", "0", BACKSPACE_KEY),
     )
 
-// DOC-08: 4x3 keypad for amounts; digit keys emit their text, the backspace key emits onBackspace
-// S-02: showTripleZero false leaves the 000 corner empty for the PIN lock
 @Composable
 fun NumericKeypad(
     onDigit: (String) -> Unit,

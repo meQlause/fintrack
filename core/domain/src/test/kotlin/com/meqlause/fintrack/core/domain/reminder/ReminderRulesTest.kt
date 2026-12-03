@@ -6,8 +6,6 @@ import assertk.assertions.isNull
 import org.junit.jupiter.api.Test
 import java.time.LocalDate
 
-// BR-045: reminders fire only on D-3 and D-1 of a due date
-
 /** Reminder rules tests. */
 class ReminderRulesTest {
     private val today = LocalDate.parse("2026-11-20")

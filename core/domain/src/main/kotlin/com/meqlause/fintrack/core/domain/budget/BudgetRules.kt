@@ -5,10 +5,8 @@ import com.meqlause.fintrack.core.model.Money
 
 /** BR-020, FR-072: budget usage percent and band, computed with integer math only. */
 public object BudgetRules {
-    /** BR-020: the warning band starts at 80 percent. */
     public const val WARNING_PERCENT: Long = 80L
 
-    /** BR-020: the exceeded band starts at 100 percent. */
     public const val EXCEEDED_PERCENT: Long = 100L
 
     private const val PERCENT_SCALE: Long = 100L

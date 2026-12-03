@@ -5,7 +5,6 @@ import java.time.temporal.ChronoUnit
 
 /** BR-045: lead times and run hour of the reminder job */
 public object ReminderRules {
-    /** BR-045: the job runs at 09:00 local time. */
     public const val RUN_HOUR: Int = 9
     private const val FAR_LEAD_DAYS = 3
     private const val NEAR_LEAD_DAYS = 1

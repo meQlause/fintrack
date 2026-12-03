@@ -24,7 +24,6 @@ private const val COIN_X = 21f
 private const val COIN_Y = 21.5f
 private const val COIN_RADIUS = 2.3f
 
-// DOC-09: the Fintrack mark drawn on a 32 grid from design/assets/fintrack-logo.svg, scaled to its box
 @Composable
 fun FintrackLogo(modifier: Modifier = Modifier) {
     val brands = FintrackTheme.colors.brands

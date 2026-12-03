@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.Loan
 import com.meqlause.fintrack.core.model.LoanId
 import com.meqlause.fintrack.core.model.Money
 
-// DOC-02, FR-150: maps a loan row to the domain model
 internal fun LoanEntity.toLoan(): Loan =
     Loan(
         loanId = LoanId(loanId),
@@ -24,7 +23,6 @@ internal fun LoanEntity.toLoan(): Loan =
         audit = audit.toAudit(),
     )
 
-// DOC-02, FR-150: maps a loan to its row
 internal fun Loan.toEntity(): LoanEntity =
     LoanEntity(
         loanId = loanId.value,

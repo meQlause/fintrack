@@ -13,7 +13,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-09: 32 dp soft-teal tile with a tinted icon, the tab header mark next to 20 sp titles
 @Composable
 fun IconTile(
     iconRes: Int,

@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.TransactionType
 import org.junit.jupiter.api.Test
 import java.time.LocalDate
 
-// BR-040, FR-074: which transactions count toward a budget in its period
 internal class BudgetSpendingTest {
     private val november = Period(LocalDate.of(2026, 11, 1), LocalDate.of(2026, 11, 30))
 

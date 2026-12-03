@@ -26,7 +26,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.toSpec
 import kotlin.math.roundToInt
 
-// DOC-09: one tab of the bottom bar; the selected icon lifts into the bubble and turns onPrimary
 @Composable
 internal fun RowScope.BarTabButton(
     item: FintrackBarItem,

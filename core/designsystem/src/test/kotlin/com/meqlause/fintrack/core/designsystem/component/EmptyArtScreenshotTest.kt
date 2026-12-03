@@ -17,14 +17,12 @@ class EmptyArtScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08: all empty-state illustrations in light theme
     @Test
     fun `given light theme when rendered then the art gallery matches the reference (DOC-08)`() {
         composeRule.setContent { EmptyArtGalleryLightPreview() }
         composeRule.onRoot().captureRoboImage("src/test/screenshots/EmptyArt_light.png")
     }
 
-    // DOC-08: all empty-state illustrations in dark theme
     @Test
     fun `given dark theme when rendered then the art gallery matches the reference (DOC-08)`() {
         composeRule.setContent { EmptyArtGalleryDarkPreview() }

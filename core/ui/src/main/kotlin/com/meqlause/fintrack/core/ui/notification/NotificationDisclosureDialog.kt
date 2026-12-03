@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.R
 
-// DOC-10: prominent disclosure shown before the notification-access settings open (Play User Data policy)
 @Composable
 fun NotificationDisclosureDialog(
     onAgree: () -> Unit,
@@ -34,7 +33,6 @@ fun NotificationDisclosureDialog(
     )
 }
 
-// DOC-10: what is read, what is ignored, where it stays, how long and how to turn it off
 @Composable
 private fun DisclosureBody() {
     val paragraphs =

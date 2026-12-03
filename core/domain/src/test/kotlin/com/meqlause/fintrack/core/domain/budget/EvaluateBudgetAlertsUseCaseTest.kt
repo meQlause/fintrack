@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
-// FR-073, BR-020, BR-021: alerts once per budget, period and threshold
 internal class EvaluateBudgetAlertsUseCaseTest {
     private val budgets = InMemoryBudgetRepository()
     private val transactions = InMemoryTransactionRepository()

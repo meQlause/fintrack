@@ -30,7 +30,6 @@ import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 private const val LARGE_TEXT_LINES = 3
 
-// DOC-08 / DOC-09: icon circle, title and wallet · time, then the signed amount; one tappable row in a list
 @Composable
 fun TransactionRow(
     params: TransactionRowParams,
@@ -57,7 +56,6 @@ fun TransactionRow(
     }
 }
 
-// NFR-010: at large font sizes the amount sits under the titles, so neither is cut
 @Composable
 private fun StackedTransaction(
     params: TransactionRowParams,

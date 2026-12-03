@@ -26,8 +26,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-084, FR-086, FR-088, FR-091: detected payments are stored as PENDING, deduplicated and paired
-
 /** Process detected transaction use case tests. */
 class ProcessDetectedTransactionUseCaseTest {
     private val start: Instant = Instant.parse("2026-11-23T10:00:00Z")

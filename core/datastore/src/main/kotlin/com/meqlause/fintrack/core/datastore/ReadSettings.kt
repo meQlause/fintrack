@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import java.time.Instant
 import androidx.datastore.preferences.core.Preferences as StoredPreferences
 
-// DOC-02: maps stored values to Settings; every absent or unreadable value falls back to the DOC-02 default
 internal fun StoredPreferences.toSettings(): Settings =
     Settings(
         preferences = readPreferences(),

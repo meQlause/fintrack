@@ -19,8 +19,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-092: raw notification text is purged 30 days after an item is resolved; parsed data is kept
-
 /** Purge resolved raw text use case tests. */
 class PurgeResolvedRawTextUseCaseTest {
     private val currentTime: Instant = Instant.parse("2026-11-23T00:00:00Z")

@@ -2,10 +2,8 @@ package com.meqlause.fintrack.core.domain.security
 
 /** FR-100, FR-103: the PIN format and the lockout schedule after wrong attempts */
 public object PinPolicy {
-    /** FR-100: a PIN is exactly six digits (Q-008). */
     public const val LENGTH: Int = 6
 
-    /** FR-103: wrong attempts that are free before the first lockout. */
     public const val FREE_ATTEMPTS: Int = 5
 
     private const val FIRST_LOCK_SECONDS = 30L

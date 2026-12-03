@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.Money
 import kotlinx.serialization.Serializable
 
-// DOC-11: one budget row in the backup
 @Serializable
 internal data class BudgetDto(
     val budgetId: Long,

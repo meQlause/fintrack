@@ -17,7 +17,6 @@ class NestedSheetTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08: a drawer opened inside a modal-window sheet (no portal) keeps a single panel and a single handle
     @Test
     fun `given a sheet inside a sheet without a portal when shown then one handle is drawn (DOC-08)`() {
         composeRule.setContent {

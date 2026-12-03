@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 
-// FR-070, FR-074: one budget per target; a second limit for the same target updates it
 internal class SetBudgetLimitUseCaseTest {
     private val budgets = InMemoryBudgetRepository()
     private val useCase = SetBudgetLimitUseCase(budgets, clockAt("2026-11-15T10:00:00Z"))

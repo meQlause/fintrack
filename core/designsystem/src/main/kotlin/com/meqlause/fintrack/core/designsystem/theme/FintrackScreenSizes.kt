@@ -3,9 +3,7 @@ package com.meqlause.fintrack.core.designsystem.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.Dp
 
-// DOC-08: prototype (Main.dc.html) metrics of the list screens that FintrackSizes does not carry
 object FintrackScreenSizes {
-    // prototype .app .card radius is 18 px
     val cardCorner: RoundedCornerShape = RoundedCornerShape(size = Dp(value = 18f))
     val buttonCorner: RoundedCornerShape = RoundedCornerShape(size = Dp(value = 14f))
     val dashedRadius: Dp = Dp(value = 16f)
@@ -49,7 +47,6 @@ object FintrackScreenSizes {
     val roundActionGlyph: Dp = Dp(value = 15f)
     val footerTop: Dp = Dp(value = 28f)
 
-    // the switch already has a 48 px touch target, so the 50 px prototype row only needs a hairline of inset
     val rowSwitchInset: Dp = Dp(value = 1f)
     val actionTall: Dp = Dp(value = 64f)
     val actionTallGlyph: Dp = Dp(value = 19f)

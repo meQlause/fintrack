@@ -14,8 +14,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.list.AnimatedRows
 
-// FR-039, DOC-08: the "Atur pintasan" body, one card of shortcut rows over the dashed "Pintasan baru";
-// a deleted row shrinks away at once and the host offers undo
 @Composable
 fun ShortcutManageList(
     items: List<ShortcutTileParams>,

@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.CategoryId
 import com.meqlause.fintrack.core.model.QuickEntry
 import com.meqlause.fintrack.core.model.WalletId
 
-// FR-039, S-03, S-04: turns shortcuts into tile rows; a shortcut whose wallet is unknown shows an empty name
 public object ShortcutTileMapping {
     public fun toTileParams(
         entries: List<QuickEntry>,

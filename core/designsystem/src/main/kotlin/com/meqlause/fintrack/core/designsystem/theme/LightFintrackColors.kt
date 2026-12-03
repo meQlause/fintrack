@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// DOC-08: light column of the colour table (design/project/Main.dc.html, .app.light)
 internal val lightFintrackColors =
     FintrackColors(
         surfaces =

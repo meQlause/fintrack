@@ -13,8 +13,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-173, FR-174: the Investasi tab lists active investment accounts, their totals, allocation and newest activity
-
 /** FR-173, FR-174: observe investment portfolio use case tests. */
 class ObserveInvestmentPortfolioUseCaseTest {
     private val wallets = InMemoryWalletRepository()

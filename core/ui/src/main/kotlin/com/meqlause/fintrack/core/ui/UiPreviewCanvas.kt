@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: themed backdrop for previews and screenshots of shared UI, with the screen gutter around the content
 @Composable
 internal fun UiPreviewCanvas(
     darkTheme: Boolean,

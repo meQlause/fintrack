@@ -9,7 +9,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
 
-// FR-100: in-memory settings for PIN tests; starts at the DOC-02 defaults
 internal class InMemoryPinSettings : SettingsRepository {
     private val settings = MutableStateFlow(Settings())
 
@@ -20,7 +19,6 @@ internal class InMemoryPinSettings : SettingsRepository {
     }
 }
 
-// DOC-10: a hasher that is easy to read in assertions; the real PBKDF2 lives in core:security
 internal class ReadablePinHasher : PinHasher {
     private var counter = 0
 
@@ -41,7 +39,6 @@ internal class ReadablePinHasher : PinHasher {
     ): Boolean = hash(digits, salt) == expectedHash
 }
 
-// FR-103: a clock that only moves when a test moves it
 internal class MovableClock(
     var instant: Instant,
 ) : Clock() {

@@ -17,14 +17,12 @@ class WalletPickerDrawerScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // S-18: wallet picker in light theme, sections in order with radio rows and "Sudah dipilih"
     @Test
     fun `given light theme when rendered then the wallet picker matches the reference (S-18)`() {
         composeRule.setContent { WalletPickerDrawerLightPreview() }
         composeRule.onRoot().captureRoboImage("src/test/screenshots/WalletPickerDrawer_light.png")
     }
 
-    // S-18: wallet picker in dark theme
     @Test
     fun `given dark theme when rendered then the wallet picker matches the reference (S-18)`() {
         composeRule.setContent { WalletPickerDrawerDarkPreview() }

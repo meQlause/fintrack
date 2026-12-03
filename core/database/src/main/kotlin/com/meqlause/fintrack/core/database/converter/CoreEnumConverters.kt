@@ -9,7 +9,6 @@ import com.meqlause.fintrack.core.model.TransactionSource
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.WalletType
 
-// DOC-02: enums are stored in the database as their name, never as their ordinal
 internal class CoreEnumConverters {
     @TypeConverter
     fun walletTypeToName(value: WalletType): String = value.name

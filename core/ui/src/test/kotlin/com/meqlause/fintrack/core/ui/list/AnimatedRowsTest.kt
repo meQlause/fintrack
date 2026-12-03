@@ -34,7 +34,6 @@ class AnimatedRowsTest {
         composeRule.mainClock.advanceTimeBy(SETTLE_MILLIS)
     }
 
-    // DOC-08, FR-039: a removed row is still drawn while it animates out, then it is gone
     @Test
     fun `given a removed row when time passes then it leaves after its exit animation (DOC-08)`() {
         show()
@@ -49,7 +48,6 @@ class AnimatedRowsTest {
         composeRule.onNodeWithText("Bensin").assertIsDisplayed()
     }
 
-    // DOC-08, FR-039: Urungkan puts the row back and it animates in again
     @Test
     fun `given a removed row when it is restored then it is shown again (FR-039)`() {
         show()

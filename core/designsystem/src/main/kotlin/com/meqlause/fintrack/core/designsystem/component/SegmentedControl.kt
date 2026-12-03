@@ -31,7 +31,6 @@ import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.designsystem.theme.toSpec
 
-// DOC-08 principle 6: 2-4 mutually exclusive modes; the pill slides to the selected segment
 @Composable
 fun SegmentedControl(
     options: List<String>,
@@ -58,7 +57,6 @@ fun SegmentedControl(
     }
 }
 
-// DOC-08: the row takes its segments' height, so the control never claims the space below it
 @Composable
 private fun SegmentRow(
     options: List<String>,

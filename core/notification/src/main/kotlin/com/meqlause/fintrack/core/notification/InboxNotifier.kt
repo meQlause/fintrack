@@ -19,8 +19,6 @@ internal const val INBOX_NOTIFICATION_TAG = "inbox"
 private const val INBOX_CHANNEL_ID = "inbox"
 private const val FLAGS = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 
-// FR-089: optional heads-up prompt from our app with Konfirmasi and Abaikan actions; nothing leaves the device
-
 /** FR-089: posts the optional heads-up prompt for a pending inbox item. */
 @Singleton
 public class InboxNotifier
@@ -48,7 +46,6 @@ public class InboxNotifier
             manager.notify(INBOX_NOTIFICATION_TAG, item.inboxItemId.value.toInt(), builder.build())
         }
 
-        // FR-089: the permission is a runtime grant on Android 13 and later
         private fun mayPost(): Boolean =
             Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

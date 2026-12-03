@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.BudgetAlertLog
 import com.meqlause.fintrack.core.model.BudgetId
 import java.time.Instant
 
-// DOC-02, FR-073: maps a sent-alert row to the domain model
 internal fun BudgetAlertLogEntity.toLog(): BudgetAlertLog =
     BudgetAlertLog(
         budgetId = BudgetId(budgetId),
@@ -14,7 +13,6 @@ internal fun BudgetAlertLogEntity.toLog(): BudgetAlertLog =
         notifiedAt = Instant.ofEpochMilli(notifiedAt),
     )
 
-// DOC-02, FR-073: maps a sent alert to its row
 internal fun BudgetAlertLog.toEntity(): BudgetAlertLogEntity =
     BudgetAlertLogEntity(
         budgetId = budgetId.value,

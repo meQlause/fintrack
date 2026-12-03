@@ -5,7 +5,6 @@ import java.time.Instant
 import java.time.ZoneId
 import kotlin.time.Duration
 
-// DOC-06: settable clock; time only moves when a test advances it, so tests are deterministic
 class FakeClock(
     private var currentInstant: Instant,
     private val zoneId: ZoneId = ZoneId.of("Asia/Jakarta"),

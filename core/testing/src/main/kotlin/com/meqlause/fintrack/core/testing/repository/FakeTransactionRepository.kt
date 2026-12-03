@@ -16,7 +16,6 @@ public class FakeTransactionRepository : TransactionRepository {
 
     override fun observeAll(): Flow<List<Transaction>> = store.observe()
 
-    // DOC-02: like Room's @Insert, a non-zero id that already exists is rejected
     override suspend fun insert(transaction: Transaction): TransactionId =
         TransactionId(
             store.append(transaction) { stored ->

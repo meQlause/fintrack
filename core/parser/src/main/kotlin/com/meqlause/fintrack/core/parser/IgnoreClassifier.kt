@@ -34,7 +34,6 @@ public object IgnoreClassifier {
         text: String,
     ): Boolean {
         if (!PATTERNS.getValue(reason).containsMatchIn(text)) return false
-        // DOC-07: a balance phrase is only info when no transaction verb is present
         return reason != IgnoreReason.BALANCE_INFO || DirectionClassifier.classify(text) == null
     }
 }

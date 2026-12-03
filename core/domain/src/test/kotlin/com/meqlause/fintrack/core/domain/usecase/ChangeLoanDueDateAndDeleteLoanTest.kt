@@ -31,8 +31,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-158, BR-046: an open loan can get a new due date, and deleting a loan removes its own movements only
-
 /** FR-158, BR-046: change loan due date and delete loan use case tests. */
 class ChangeLoanDueDateAndDeleteLoanTest {
     private val zone = ZoneId.of("Asia/Jakarta")

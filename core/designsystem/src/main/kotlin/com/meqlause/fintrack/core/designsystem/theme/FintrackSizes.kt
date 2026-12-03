@@ -3,7 +3,6 @@ package com.meqlause.fintrack.core.designsystem.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 
-// DOC-08: component sizes that are not spacing steps; components never hold a raw dp
 @Immutable
 class FintrackSizes {
     val hairline: Dp = Dp(value = 1f)
@@ -12,18 +11,15 @@ class FintrackSizes {
     val iconMedium: Dp = Dp(value = 22f)
     val iconLarge: Dp = Dp(value = 40f)
 
-    // DOC-09: category icon box and glyph from the prototype .row icon (38 px box, 18 px glyph)
     val categoryIcon: Dp = Dp(value = 38f)
     val categoryGlyph: Dp = Dp(value = 18f)
     val rowInset: Dp = Dp(value = 14f)
 
-    // DOC-09: prototype .hero wallet chip icon box (26 px) and glyph (14 px)
     val walletChipIcon: Dp = Dp(value = 26f)
     val walletChipGlyph: Dp = Dp(value = 14f)
     val selectionRing: Dp = Dp(value = 2f)
     val iconTile: Dp = Dp(value = 32f)
 
-    // DOC-08: mockup Beranda measures: wallet tile, summary pill, share bars, eye button, shortcut icon
     val walletTileWidth: Dp = Dp(value = 112f)
     val summaryPillHeight: Dp = Dp(value = 32f)
     val heroBarHeight: Dp = Dp(value = 6f)
@@ -70,7 +66,6 @@ class FintrackSizes {
     val donutStrokeWidth: Dp = Dp(value = 14f)
     val netWorthBarHeight: Dp = Dp(value = 10f)
 
-    // DOC-09: floating bottom bar geometry (prototype .navbar, .navblob, .fab)
     val navBarHeight: Dp = Dp(value = 76f)
     val navBarInset: Dp = Dp(value = 12f)
     val navBarBottom: Dp = Dp(value = 14f)

@@ -12,7 +12,6 @@ import androidx.compose.ui.unit.IntOffset
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import kotlin.math.roundToInt
 
-// DOC-09: the primary bubble that sits in the notch and slides to the selected tab on a spring
 @Composable
 internal fun BarBubble(centreX: () -> Float) {
     val sizes = FintrackTheme.sizes
@@ -21,7 +20,6 @@ internal fun BarBubble(centreX: () -> Float) {
             Modifier
                 .size(sizes.navBarBubble)
                 .offset {
-                    // DOC-09: centred on the capsule's top edge, half above it, half in the notch
                     val half = sizes.navBarBubble.toPx() / 2f
                     IntOffset((centreX() - half).roundToInt(), (sizes.navBarCapsuleTop.toPx() - half).roundToInt())
                 }.clip(CircleShape)

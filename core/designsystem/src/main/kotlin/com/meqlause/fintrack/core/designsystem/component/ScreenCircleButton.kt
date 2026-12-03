@@ -16,7 +16,6 @@ import androidx.compose.ui.res.painterResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype 36 px round action; filled primary with a check, or outlined and muted for dismiss
 @Composable
 fun ScreenCircleButton(
     icon: CircleIcon,

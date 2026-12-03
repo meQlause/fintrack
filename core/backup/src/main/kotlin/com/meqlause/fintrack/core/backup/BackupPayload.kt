@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.model.BackupLedger
 import com.meqlause.fintrack.core.model.BackupSnapshot
 import kotlinx.serialization.Serializable
 
-// DOC-11: the JSON root of a backup, schema version 1; body properties keep the flat layout of the spec
 @Serializable
 internal class BackupPayload {
     var schemaVersion: Int = BackupFormat.SCHEMA_VERSION

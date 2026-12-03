@@ -5,10 +5,7 @@ import com.meqlause.fintrack.core.model.WalletType
 import java.time.LocalDate
 import java.time.YearMonth
 
-/**
- * FR-176, BR-055: the monthly update reminder, on day 1, only when the setting is on and an
- * investment wallet exists
- */
+/** FR-176, BR-055: the monthly update reminder, on day 1, only when the setting is on and an */
 public object InvestmentReminders {
     private const val FIRST_DAY = 1
 

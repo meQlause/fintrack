@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype filled primary button, 48 px tall, 14 px radius and a 14.5 px bold label
 @Composable
 fun ScreenPrimaryButton(
     text: String,

@@ -31,7 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.meqlause.fintrack.core.designsystem.R
 
-// DOC-08: visual check of every token; recorded in light, dark and font scale 2.0 (NFR-010)
 @Composable
 fun TokenSwatch(modifier: Modifier = Modifier) {
     val spacing = FintrackTheme.spacing

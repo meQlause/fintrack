@@ -11,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the round mark at the end of an option row; the chosen one is ringed and dotted in the primary colour
 @Composable
 internal fun OptionRadio(
     isSelected: Boolean,

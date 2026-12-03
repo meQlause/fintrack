@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the sheet title row of the prototype: a 16 px bold title, optional actions and the round close button
 @Composable
 fun SheetHeader(
     title: String,

@@ -8,7 +8,6 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-// DOC-11: UTF-8 JSON of the payload; the schema version is checked before the full payload is read
 internal object BackupJson {
     private val json = Json { encodeDefaults = true }
 
@@ -19,7 +18,6 @@ internal object BackupJson {
         val root = parseRoot(String(bytes, Charsets.UTF_8))
         if (schemaVersion(root) > BackupFormat.SCHEMA_VERSION) throw BackupException(BackupFailure.UNSUPPORTED_VERSION)
         val payload = decodePayload(root)
-        // DOC-11: rows of a newer database version cannot be stored by this app, so the user must update it
         if (payload.databaseVersion > BackupFormat.DATABASE_VERSION) {
             throw BackupException(BackupFailure.UNSUPPORTED_VERSION)
         }

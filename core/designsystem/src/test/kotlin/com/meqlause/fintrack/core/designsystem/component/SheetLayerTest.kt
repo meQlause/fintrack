@@ -42,7 +42,6 @@ class SheetLayerTest {
         }
     }
 
-    // DOC-08: a picker opened over a sheet leaves exactly one panel, so one drag handle, on screen
     @Test
     fun `given a drawer over a sheet when both are open then one panel shows (DOC-08)`() {
         show {
@@ -54,14 +53,12 @@ class SheetLayerTest {
         composeRule.onNodeWithText("Bawah").assertDoesNotExist()
     }
 
-    // DOC-08: a sheet carries exactly one drag handle
     @Test
     fun `given one sheet when it opens then it has a single drag handle (DOC-08)`() {
         show { PickerDrawer(title = "Satu", onClose = {}) { Text(text = "Isi") } }
         composeRule.onAllNodesWithTag(SHEET_HANDLE_TAG, useUnmergedTree = true).assertCountEquals(1)
     }
 
-    // DOC-08: a drawer with a long list is capped below the full screen height
     @Test
     fun `given a long list when the drawer opens then it stays under the maximum height (DOC-08)`() {
         show {

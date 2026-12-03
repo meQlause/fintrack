@@ -16,8 +16,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-021, DOC-02: a new category is stored trimmed and appended, or not at all when a name rule breaks
-
 /** Create category use case tests. */
 class CreateCategoryUseCaseTest {
     private val repository = InMemoryCategoryRepository()

@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.WalletId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one instalment plan row in the backup; portions are recomputed, never stored
 @Serializable
 internal data class InstallmentPlanDto(
     val installmentPlanId: Long,

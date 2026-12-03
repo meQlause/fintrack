@@ -8,8 +8,6 @@ import assertk.assertions.isInstanceOf
 import com.meqlause.fintrack.core.model.Money
 import org.junit.jupiter.api.Test
 
-// FR-140: an instalment plan runs from two to thirty-six months
-
 /** FR-140: instalment request tests. */
 class InstalmentRequestTest {
     /** FR-140: the shortest and longest tenor are both accepted. */

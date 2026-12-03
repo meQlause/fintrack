@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.Transaction
 import com.meqlause.fintrack.core.model.TransactionType
 import com.meqlause.fintrack.core.model.Wallet
 
-// DOC-11, BR-001, BR-002, BR-044: ledger rules a crafted or damaged backup must not break
 internal object LedgerRules {
     private const val MAX_NAME_LENGTH = 30
     private const val MAX_DAY = 28

@@ -6,10 +6,7 @@ import com.meqlause.fintrack.core.model.ValuationEntry
 
 /** BR-051: values one investment wallet from its opening balance, its transfers and its manual valuations. */
 public object InvestmentCalculator {
-    /**
-     * BR-051: modal counts every transfer; current value starts from the latest valuation and adds the
-     * transfers after it.
-     */
+    /** BR-051: modal counts every transfer; current value starts from the latest valuation and adds the */
     public fun valuate(
         initialBalance: Money,
         flows: List<InvestmentFlow>,
@@ -22,7 +19,6 @@ public object InvestmentCalculator {
         return InvestmentValuation(modal = modal, currentValue = current, lastValuedAt = latest.valuedAt)
     }
 
-    // BR-051: money put in adds its amount, money taken out subtracts it
     private fun applied(
         balance: Money,
         flow: InvestmentFlow,

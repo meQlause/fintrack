@@ -5,11 +5,9 @@ import com.meqlause.fintrack.core.model.Money
 import java.time.LocalDate
 import java.time.YearMonth
 
-/** DOC-18 section 2: the worked example used by the statement tests. */
 internal object CreditFixtures {
     private const val LIMIT_RUPIAH = 10_000_000L
 
-    /** DOC-18: limit Rp10.000.000, statement day 25, due day 10, phone bought on a 6x plan on 22 Nov. */
     fun workedExample(): CreditAccount =
         CreditAccount(
             terms = CreditTerms(creditLimit = Money(10_000_000L), statementDay = 25, dueDay = 10),
@@ -27,7 +25,6 @@ internal object CreditFixtures {
                 ),
         )
 
-    /** BR-031: an account with the given terms, opening balance, entries and instalments. */
     fun account(
         createdOn: LocalDate = LocalDate.of(2026, 1, 1),
         entries: List<CreditEntry> = emptyList(),
@@ -41,19 +38,16 @@ internal object CreditFixtures {
             instalments = instalments,
         )
 
-    /** BR-031: a purchase on the card; delta is negative because it increases the debt. */
     fun expense(
         date: LocalDate,
         rupiah: Long,
     ): CreditEntry = CreditEntry(date, Money(-rupiah), isTransferIn = false)
 
-    /** BR-033: a transfer into the card, which reduces the debt. */
     fun transferIn(
         date: LocalDate,
         rupiah: Long,
     ): CreditEntry = CreditEntry(date, Money(rupiah), isTransferIn = true)
 
-    /** BR-035, BR-036: an instalment plan split into tenor portions starting on the first statement. */
     fun plan(
         purchaseDate: LocalDate,
         rupiah: Long,

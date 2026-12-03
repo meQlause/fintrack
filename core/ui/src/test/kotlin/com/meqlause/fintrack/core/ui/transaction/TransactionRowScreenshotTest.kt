@@ -17,7 +17,6 @@ class TransactionRowScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08: a transaction row shows icon, title, wallet and time, and the coloured amount
     @Test
     fun `given light theme when rendered then the transaction row matches the reference (DOC-08)`() {
         composeRule.setContent { TransactionRowLightPreview() }

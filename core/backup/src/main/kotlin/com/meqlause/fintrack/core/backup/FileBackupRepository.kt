@@ -68,7 +68,6 @@ public class FileBackupRepository(
         )
     }
 
-    // DOC-11: the file is only reported as saved once it decrypts and matches the snapshot it was made from
     private suspend fun writeChecked(
         fileUri: String,
         bytes: ByteArray,

@@ -1,4 +1,3 @@
-// DOC-03: core:backup, encrypted backup, restore validation (11)
 plugins {
     id("fintrack.android.library")
     alias(libs.plugins.kotlin.serialization)

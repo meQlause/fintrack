@@ -45,13 +45,11 @@ public class ContentBackupFiles(
         }
     }
 
-    // DOC-11: best effort; a partial file the provider refuses to delete is left for the user to remove
     override suspend fun delete(fileUri: String) {
         runCatching { DocumentsContract.deleteDocument(context.contentResolver, Uri.parse(fileUri)) }
     }
 }
 
-// DOC-11: reads at most [limit] bytes; InputStream.readNBytes(Int) needs API 33 and the minimum is 26
 private fun InputStream.readUpTo(limit: Int): ByteArray {
     val sink = ByteArrayOutputStream()
     val buffer = ByteArray(READ_CHUNK_BYTES)

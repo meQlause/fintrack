@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype .chip, a 32 px pill with a hairline, 12.5 px bold label and an optional 8 px colour dot
 @Composable
 fun ScreenPill(
     label: String,

@@ -25,8 +25,6 @@ import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: modal sheet with a drag handle and the large top radius; under a SheetPortal it is drawn over the whole
-// screen with a scrim and tapping the scrim calls onDismiss, otherwise it stays where it is declared
 @Composable
 fun FintrackBottomSheet(
     modifier: Modifier = Modifier,
@@ -36,7 +34,6 @@ fun FintrackBottomSheet(
     ReportSheetOpen()
     val portal = LocalSheetPortal.current
     if (portal == null) {
-        // DOC-08: a drawer opened inside another sheet replaces its body; a second panel would add a second handle
         if (LocalInsideSheet.current) Column(modifier = modifier, content = content) else SheetPanel(modifier, content)
         return
     }
@@ -55,7 +52,6 @@ fun FintrackBottomSheet(
 internal const val SHEET_PANEL_TAG = "sheet_panel"
 internal const val SHEET_HANDLE_TAG = "sheet_drag_handle"
 
-// DOC-08: the panel itself, the drag handle over the body, on the background colour
 @Composable
 internal fun SheetPanel(
     modifier: Modifier,
@@ -80,7 +76,6 @@ internal fun SheetPanel(
     }
 }
 
-// DOC-08: true inside a sheet panel, so a nested FintrackBottomSheet draws only its content
 private val LocalInsideSheet = staticCompositionLocalOf { false }
 
 @Composable

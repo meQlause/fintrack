@@ -20,27 +20,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-030: the contract of TransactionRepository, run against the fake and the Local implementation. */
 abstract class TransactionRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no transactions. */
     @Test
     fun givenNoTransactionsWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.transactions.observeAll().first()).isEmpty()
         }
 
-    /** BR-001, BR-002: an expense created from an inbox item keeps every field. */
     @Test
     fun givenExpenseFromInboxWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -59,7 +54,6 @@ abstract class TransactionRepositoryContractTest {
             ).isEqualTo(listOf(expense.copy(transactionId = transactionId)))
         }
 
-    /** BR-003, BR-004: a transfer keeps its target wallet and its fee. */
     @Test
     fun givenTransferWhenObservedThenTargetWalletAndFeeAreKept() =
         runTest {
@@ -80,7 +74,6 @@ abstract class TransactionRepositoryContractTest {
             ).isEqualTo(listOf(transfer.copy(transactionId = transactionId)))
         }
 
-    /** BR-041: a loan repayment keeps the loan it belongs to. */
     @Test
     fun givenLoanRepaymentWhenObservedThenItsLoanIsKept() =
         runTest {
@@ -101,7 +94,6 @@ abstract class TransactionRepositoryContractTest {
             ).isEqualTo(listOf(repayment.copy(transactionId = transactionId)))
         }
 
-    /** DOC-02: transactions come back in the order they happened, whatever the insert order. */
     @Test
     fun givenTransactionsInsertedOutOfOrderWhenObservedThenOccurredAtDecides() =
         runTest {

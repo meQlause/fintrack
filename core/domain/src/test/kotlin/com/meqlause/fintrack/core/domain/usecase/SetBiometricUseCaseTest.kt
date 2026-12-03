@@ -10,8 +10,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-// FR-101: biometric unlock is stored only while a PIN exists
-
 /** Set biometric use case tests. */
 class SetBiometricUseCaseTest {
     private lateinit var settings: InMemoryPinSettings

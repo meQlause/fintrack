@@ -9,14 +9,12 @@ import com.meqlause.fintrack.core.model.WalletId
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-// FR-113, DOC-11: turns one transaction into the cells of the CSV columns, in column order
 internal class CsvRowMapper(
     private val walletNames: Map<WalletId, String>,
     private val categoryNames: Map<CategoryId, String>,
     private val personNames: Map<LoanId, String>,
     private val zone: ZoneId,
 ) {
-    /** DOC-11: tanggal, waktu, jenis, jumlah, kategori, dompet, dompet_tujuan, biaya, catatan, merchant, sumber. */
     fun cells(transaction: Transaction): List<String> {
         val movement = transaction.movement
         val routing = transaction.routing
@@ -36,7 +34,6 @@ internal class CsvRowMapper(
         )
     }
 
-    // DOC-11: for loan rows the kategori cell holds the person's name
     private fun categoryCell(transaction: Transaction): String {
         val loanId = transaction.routing.loanId
         if (loanId != null) return personNames[loanId].orEmpty()
@@ -51,7 +48,6 @@ internal class CsvRowMapper(
     }
 }
 
-// DOC-11: the jenis values written to the CSV, in Indonesian
 private fun typeLabel(type: TransactionType): String =
     when (type) {
         TransactionType.EXPENSE -> "Pengeluaran"
@@ -63,7 +59,6 @@ private fun typeLabel(type: TransactionType): String =
         TransactionType.REPAY -> "Bayar pinjaman"
     }
 
-// DOC-11: the sumber values written to the CSV
 private fun sourceLabel(source: TransactionSource): String =
     when (source) {
         TransactionSource.MANUAL -> "Manual"

@@ -14,7 +14,6 @@ import java.time.Instant
 
 internal val INBOX_NOW: Instant = Instant.parse("2026-11-23T07:05:00Z")
 
-/** FR-087, FR-091: a pending or resolved inbox item for the inbox use case tests; the fake assigns its id. */
 internal fun inboxItemOf(
     fingerprint: String,
     direction: MoneyDirection = MoneyDirection.DEBIT,

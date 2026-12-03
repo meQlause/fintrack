@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype status pill, 11 px bold text on a tinted background, 7 px radius
 @Composable
 fun ScreenChip(
     text: String,

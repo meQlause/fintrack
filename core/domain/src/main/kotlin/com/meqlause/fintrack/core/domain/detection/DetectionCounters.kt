@@ -14,7 +14,6 @@ public class DetectionCounters
     constructor() {
         private val current = MutableStateFlow(DetectionCounts())
 
-        /** FR-090: the counts since the process started. */
         public val counts: StateFlow<DetectionCounts> = current.asStateFlow()
 
         /** FR-085: a notification that matched an ignore rule. */

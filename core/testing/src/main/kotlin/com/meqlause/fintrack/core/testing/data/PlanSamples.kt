@@ -34,7 +34,6 @@ import com.meqlause.fintrack.core.model.WalletId
 import java.time.Instant
 import java.time.YearMonth
 
-/** DOC-02, FR-088: a sample merchant rule for a normalized merchant key. */
 internal fun aMerchantRule(
     merchantKey: String,
     categoryId: CategoryId,
@@ -49,7 +48,6 @@ internal fun aMerchantRule(
         audit = anAudit(),
     )
 
-/** DOC-02, FR-090: a sample inbox item with a fingerprint and a posting time. */
 internal fun anInboxItem(
     fingerprint: String,
     postedAt: Instant = anInstant(),
@@ -76,7 +74,6 @@ internal fun anInboxItem(
         audit = anAudit(),
     )
 
-/** DOC-02, FR-088: a sample monitored app keyed by its package name. */
 internal fun aMonitoredApp(
     packageName: String,
     defaultWalletId: WalletId? = null,
@@ -89,7 +86,6 @@ internal fun aMonitoredApp(
         lastNotificationAt = null,
     )
 
-/** DOC-02, FR-140: a sample instalment plan on a credit wallet, split over [tenorMonths] statements. */
 internal fun anInstallmentPlan(
     transactionId: TransactionId,
     walletId: WalletId,
@@ -116,7 +112,6 @@ internal fun anInstallmentPlan(
         audit = anAudit(),
     )
 
-/** DOC-02, FR-150: a sample open loan agreed with a person. */
 internal fun aLoan(
     personName: String = "Budi",
     direction: LoanDirection = LoanDirection.LENT,
@@ -137,7 +132,6 @@ internal fun aLoan(
         audit = anAudit(),
     )
 
-/** DOC-02, FR-172: a sample manual valuation of an investment wallet. */
 internal fun aValuation(
     walletId: WalletId,
     valuedAt: Instant = anInstant(),
@@ -150,7 +144,6 @@ internal fun aValuation(
         createdAt = anInstant(OFFSET_VALUATION_CREATED_MILLIS),
     )
 
-/** DOC-02, FR-039: a sample quick entry that pre-fills an expense. */
 internal fun aQuickEntry(
     categoryId: CategoryId,
     walletId: WalletId,

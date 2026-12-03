@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.BudgetAlertLog
 import com.meqlause.fintrack.core.model.BudgetId
 import kotlinx.serialization.Serializable
 
-// DOC-11: one sent budget alert in the backup, keyed by budget, period and threshold
 @Serializable
 internal data class BudgetAlertLogDto(
     val budgetId: Long,

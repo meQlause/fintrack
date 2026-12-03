@@ -13,7 +13,6 @@ import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.UiPreviewCanvas
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// S-18: wallet picker drawer with sections Tunai, Debit, Kartu kredit, Paylater, Investasi; a pick closes it
 @Composable
 fun WalletPickerDrawer(
     title: String,

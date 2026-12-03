@@ -11,27 +11,22 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
-/** DOC-03, FR-039: the contract of QuickEntryRepository, run against the fake and the Local implementation. */
 abstract class QuickEntryRepositoryContractTest {
     private val fixture: RepositoryFixture by lazy { createFixture() }
 
-    /** ADR-007: a fresh, empty store for one test. */
     protected abstract fun createFixture(): RepositoryFixture
 
-    /** ADR-007: releases the store after each test. */
     @After
     fun closeFixture() {
         fixture.close()
     }
 
-    /** DOC-02: a fresh store has no shortcuts. */
     @Test
     fun givenNoQuickEntriesWhenObservedThenTheListIsEmpty() =
         runTest {
             assertThat(fixture.quickEntries.observeAll().first()).isEmpty()
         }
 
-    /** FR-039, BR-047: a shortcut keeps its template, category and wallet. */
     @Test
     fun givenShortcutWhenObservedThenEveryFieldIsKept() =
         runTest {
@@ -46,7 +41,6 @@ abstract class QuickEntryRepositoryContractTest {
             ).isEqualTo(listOf(entry.copy(quickEntryId = quickEntryId)))
         }
 
-    /** FR-039: updating replaces the stored fields, including the note, and leaves the others alone. */
     @Test
     fun givenShortcutWhenUpdatedThenOnlyThatRowChanges() =
         runTest {
@@ -66,7 +60,6 @@ abstract class QuickEntryRepositoryContractTest {
             assertThat(stored.map { it.template.note }).isEqualTo(listOf("tanpa gula", "manis"))
         }
 
-    /** DOC-02: shortcuts come back in the user's chosen order. */
     @Test
     fun givenShortcutsInsertedOutOfOrderWhenObservedThenSortOrderDecides() =
         runTest {

@@ -7,7 +7,6 @@ import com.meqlause.fintrack.core.designsystem.component.FormRow
 import com.meqlause.fintrack.core.ui.R
 import java.time.LocalDate
 
-// FR-158, DOC-08: the loan due date on the standard calendar; a tap picks it, "Tidak ada" clears it (null)
 @Composable
 fun DueDateDrawer(
     spec: CalendarSpec,

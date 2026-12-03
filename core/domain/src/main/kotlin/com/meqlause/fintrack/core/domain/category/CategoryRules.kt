@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.CategoryProfile
 
 private const val MAX_NAME_LENGTH = 24
 
-// FR-021, DOC-02: a name is 1 to 24 trimmed characters, unique per kind among non-archived categories
 internal object CategoryRules {
     fun check(
         profile: CategoryProfile,

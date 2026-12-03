@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the standard choice row, an optional tinted tile, a name over a grey hint and a radio mark at the end
 @Composable
 internal fun OptionRow(
     option: PickerOption,
@@ -53,7 +52,6 @@ internal fun OptionRow(
     }
 }
 
-// DOC-08: the name of an option over its grey hint
 @Composable
 private fun OptionLabels(option: PickerOption) {
     Text(

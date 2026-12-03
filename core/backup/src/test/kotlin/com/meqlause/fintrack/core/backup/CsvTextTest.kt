@@ -5,8 +5,6 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.startsWith
 import org.junit.Test
 
-// FR-113, DOC-11: CSV quoting, record ends and byte order mark
-
 /** Csv text tests. */
 class CsvTextTest {
     /** Given plain cell when escaped then unchanged. */

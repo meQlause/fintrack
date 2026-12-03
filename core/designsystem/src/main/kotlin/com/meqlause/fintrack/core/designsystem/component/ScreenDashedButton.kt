@@ -27,7 +27,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
 private const val DASH_UNITS = 3f
 
-// DOC-08: prototype dashed add button, 50 px tall with a plus and a muted label
 @Composable
 fun ScreenDashedButton(
     text: String,

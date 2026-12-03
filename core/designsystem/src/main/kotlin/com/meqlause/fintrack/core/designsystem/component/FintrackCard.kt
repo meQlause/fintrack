@@ -16,7 +16,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: rounded surface card with a 1 dp outline hairline and no shadow; onClick adds the press action
 @Composable
 fun FintrackCard(
     modifier: Modifier = Modifier,

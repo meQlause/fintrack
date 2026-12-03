@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FR-081, FR-080: the listener service; no INTERNET permission anywhere in the app (NFR-001) -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -25,7 +24,6 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-        <!-- FR-089: handles the Konfirmasi and Abaikan actions of the heads-up prompt; app-private -->
         <receiver
             android:name="com.meqlause.fintrack.core.notification.InboxActionReceiver"
             android:exported="false" />

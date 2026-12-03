@@ -27,7 +27,6 @@ class DatabaseKeyProvider(
         return passphrase
     }
 
-    // NFR-003: a crash mid-write must not leave a truncated key, which would make the database unreadable
     private fun writeAtomically(
         keyFile: File,
         wrapped: ByteArray,

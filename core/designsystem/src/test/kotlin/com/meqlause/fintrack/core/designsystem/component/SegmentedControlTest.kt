@@ -21,7 +21,6 @@ class SegmentedControlTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08 principle 6: 2-4 mutually exclusive modes use a segmented control; the caller owns the selection
     @Test
     fun `given segmented control when a segment is clicked then the selection changes (DOC-08)`() {
         composeRule.setContent {

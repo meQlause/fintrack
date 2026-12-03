@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.backup
 
 import com.meqlause.fintrack.core.model.BackupAdjunct
 
-// DOC-11, BR-035, BR-046: side-table rules a crafted or damaged backup must not break
 internal object AdjunctRules {
     fun validate(
         adjunct: BackupAdjunct,

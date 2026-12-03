@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.model.Transaction
 import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.WalletId
 
-// DOC-02, BR-001, BR-002: maps a transaction row to the domain model; optional links stay null
 internal fun TransactionEntity.toTransaction(): Transaction =
     Transaction(
         transactionId = TransactionId(transactionId),
@@ -36,7 +35,6 @@ internal fun TransactionEntity.toTransaction(): Transaction =
         timing = Timing(occurredAt = details.occurredAt.toInstant(), audit = audit.toAudit()),
     )
 
-// DOC-02, BR-001, BR-002: maps a transaction to its row
 internal fun Transaction.toEntity(): TransactionEntity =
     TransactionEntity(
         transactionId = transactionId.value,

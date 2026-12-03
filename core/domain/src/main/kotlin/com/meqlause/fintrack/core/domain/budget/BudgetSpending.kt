@@ -9,10 +9,7 @@ import java.time.ZoneId
 
 /** BR-040, FR-070, FR-074: what a budget has spent in one period. */
 public object BudgetSpending {
-    /**
-     * BR-040, FR-074: sums EXPENSE transactions dated inside [period] (in [zone]) for the budget's category;
-     * a null categoryId counts every expense. Transfers and loan movements never count.
-     */
+    /** BR-040, FR-074: sums EXPENSE transactions dated inside [period] (in [zone]) for the budget's category; */
     public fun spentIn(
         budget: Budget,
         transactions: List<Transaction>,

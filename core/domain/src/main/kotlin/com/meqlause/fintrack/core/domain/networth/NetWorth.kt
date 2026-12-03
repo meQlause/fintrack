@@ -10,15 +10,12 @@ public data class NetWorth(
     public val utangKartu: Money,
     public val hutang: Money,
 ) {
-    /** BR-053: Aset = Saldo + Investasi + Piutang. */
     public val assets: Money
         get() = saldo + investasi + piutang
 
-    /** BR-043: Utang = Utang kartu + Hutang. */
     public val debts: Money
         get() = utangKartu + hutang
 
-    /** BR-053: Kekayaan bersih = Aset - Utang. */
     public val total: Money
         get() = assets - debts
 }

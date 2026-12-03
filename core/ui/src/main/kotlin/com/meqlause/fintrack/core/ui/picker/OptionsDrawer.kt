@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.designsystem.component.PickerDrawer
 import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.ui.UiPreviewCanvas
 
-// S-18, DOC-08: single-choice options drawer, one card of option rows; picking closes it via the caller
 @Composable
 fun OptionsDrawer(
     title: String,

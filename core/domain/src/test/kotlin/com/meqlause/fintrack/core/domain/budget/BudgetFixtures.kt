@@ -21,10 +21,8 @@ import java.time.ZoneId
 
 internal val TEST_ZONE: ZoneId = ZoneId.of("UTC")
 
-// a clock that always reads the given UTC instant
 internal fun clockAt(isoInstant: String): Clock = Clock.fixed(Instant.parse(isoInstant), TEST_ZONE)
 
-// a budget for [categoryId]; null is the overall budget (FR-074)
 internal fun aBudget(
     limit: Long = 1_000L,
     categoryId: Long? = CATEGORY_FOOD,
@@ -38,7 +36,6 @@ internal fun aBudget(
         updatedAt = Instant.EPOCH,
     )
 
-// one money movement dated at noon UTC on [date]; the category is optional
 internal fun aMovement(
     amount: Long,
     type: TransactionType = TransactionType.EXPENSE,

@@ -21,7 +21,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-18: picker drawer shell, a fixed header and a scrollable body, as tall as its content up to 75% of the screen
 @Composable
 fun PickerDrawer(
     title: String,

@@ -18,8 +18,6 @@ import org.junit.jupiter.api.Test
 import java.time.Clock
 import java.time.ZoneOffset
 
-// FR-087, FR-091, BR-011 … BR-013: the less common outcomes of confirming an inbox item
-
 /** FR-087, BR-011: confirm inbox item branch tests. */
 class ConfirmInboxBranchesTest {
     private val inbox = InMemoryInboxRepository()

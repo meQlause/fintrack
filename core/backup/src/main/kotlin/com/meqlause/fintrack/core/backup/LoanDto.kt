@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.LoanStatus
 import com.meqlause.fintrack.core.model.Money
 import kotlinx.serialization.Serializable
 
-// DOC-11: one loan row in the backup; the direction is kept as agreed at opening
 @Serializable
 internal data class LoanDto(
     val loanId: Long,

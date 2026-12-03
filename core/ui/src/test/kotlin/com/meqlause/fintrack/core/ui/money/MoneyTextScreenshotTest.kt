@@ -17,7 +17,6 @@ class MoneyTextScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // DOC-08: money is coloured by direction and shown with its sign, in light and dark themes
     @Test
     fun `given light theme when rendered then the money text matches the reference (DOC-08)`() {
         composeRule.setContent { MoneyTextLightPreview() }

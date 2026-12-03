@@ -11,11 +11,9 @@ import com.meqlause.fintrack.core.model.WalletType
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
-/** BR-001..BR-004, BR-006, BR-009, BR-039: the checks a draft passes before anything is stored. */
 internal object TransactionRules {
     private const val MAX_FUTURE_DAYS = 1L
 
-    /** Every broken rule; an empty set means the draft may be stored. */
     fun check(
         draft: TransactionDraft,
         wallets: Map<WalletId, Wallet>,
@@ -31,7 +29,6 @@ internal object TransactionRules {
             }
         }
 
-    // BR-001: 1 ≤ amount ≤ 999,999,999,999
     private fun amountErrors(amount: Money): Set<TransactionError> =
         when {
             amount.isTransactionAmount() -> emptySet()
@@ -39,7 +36,6 @@ internal object TransactionRules {
             else -> setOf(TransactionError.AMOUNT_TOO_LARGE)
         }
 
-    // BR-004: the fee is only used by TRANSFER and is deducted from the source
     private fun feeErrors(draft: TransactionDraft): Set<TransactionError> {
         val feeAmount = draft.movement.feeAmount.rupiah
         val isTransfer = draft.movement.type == TransactionType.TRANSFER
@@ -59,7 +55,6 @@ internal object TransactionRules {
             else -> emptySet()
         }
 
-    // BR-003, BR-039: a transfer needs two different wallets and a non-credit source
     private fun transferErrors(
         routing: DraftRouting,
         wallets: Map<WalletId, Wallet>,
@@ -74,7 +69,6 @@ internal object TransactionRules {
             if (source != null && source.kind.type.isCredit()) add(TransactionError.CREDIT_SOURCE_NOT_ALLOWED)
         }
 
-    // BR-002, BR-006: an expense or income needs a wallet and a category of its own kind
     private fun ledgerErrors(
         kind: CategoryKind,
         routing: DraftRouting,
@@ -90,6 +84,5 @@ internal object TransactionRules {
             }
         }
 
-    // BR-031: the credit wallets are CREDIT_CARD and PAYLATER
     private fun WalletType.isCredit(): Boolean = this == WalletType.CREDIT_CARD || this == WalletType.PAYLATER
 }

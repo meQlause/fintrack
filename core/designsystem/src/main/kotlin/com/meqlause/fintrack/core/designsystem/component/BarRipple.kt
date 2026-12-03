@@ -25,7 +25,6 @@ private const val RING_START_SCALE = 0.9f
 private const val RING_GROWTH = 0.85f
 private const val RING_ALPHA = 0.5f
 
-// DOC-09: on a tab change a ring spreads from the bubble and a droplet rises from the capsule edge
 @Composable
 internal fun BarRipple(
     selectedIndex: Int,

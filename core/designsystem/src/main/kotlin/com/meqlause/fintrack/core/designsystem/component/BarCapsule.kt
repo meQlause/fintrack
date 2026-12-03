@@ -13,7 +13,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import android.graphics.Path as AndroidPath
 
-// DOC-09: the pill of the bottom bar; a notch is cut out of its topEdge edge under the selected tab's bubble
 @Composable
 internal fun BarCapsule(
     centreX: () -> Float,
@@ -28,7 +27,6 @@ internal fun BarCapsule(
     }
 }
 
-// DOC-09: capsule minus a circle centred on its topEdge edge, so the notch follows the bubble
 private fun DrawScope.barCapsulePath(
     width: Float,
     height: Float,

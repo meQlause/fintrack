@@ -13,7 +13,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-09: shared tab header: a 32 dp leading mark (logo on Beranda, tinted tile elsewhere) and a 20 sp title
 @Composable
 fun FintrackTabHeader(
     title: String,
@@ -27,7 +26,6 @@ fun FintrackTabHeader(
         horizontalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.small + FintrackTheme.spacing.xxSmall),
     ) {
         leading()
-        // NFR-010: the title is a heading for screen-reader navigation; the row grows at font scale 2.0
         Text(
             text = title,
             modifier = Modifier.semantics { heading() },

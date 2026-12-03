@@ -15,8 +15,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-170: an investment wallet is created with its kind, the amount already put in, and the default look
-
 /** Create investment use case tests. */
 class CreateInvestmentUseCaseTest {
     private val current = Instant.parse("2026-11-23T02:00:00Z")

@@ -2,7 +2,6 @@ package com.meqlause.fintrack.core.backup
 
 import com.meqlause.fintrack.core.model.BackupSnapshot
 
-// DOC-11: the ids each table holds, so every foreign reference in a backup can be checked before a restore
 internal class BackupIds(
     snapshot: BackupSnapshot,
 ) {

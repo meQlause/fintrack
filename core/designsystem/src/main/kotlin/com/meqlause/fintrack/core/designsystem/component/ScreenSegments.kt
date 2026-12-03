@@ -19,7 +19,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype two-way switch, a 40 px grey track with a white pill under the selected label
 @Composable
 fun ScreenSegments(
     labels: List<String>,

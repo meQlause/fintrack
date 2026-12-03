@@ -57,7 +57,6 @@ public class LocalBackupStore(
         )
     }
 
-    // DOC-11: children first, so no foreign key points at a row that is already gone
     private suspend fun clearAll() {
         database.quickEntryDao().deleteAll()
         database.valuationEntryDao().deleteAll()

@@ -27,11 +27,7 @@ interface WalletDao {
     @Query("SELECT * FROM wallet ORDER BY sortOrder")
     fun observeAll(): Flow<List<WalletEntity>>
 
-    /**
-     * DOC-02, BR-004, BR-040: the balance of every wallet, archived ones included, in manual order.
-     * One statement applies the formula in 02: opening balance, plus incoming INCOME, TRANSFER targets,
-     * BORROW and COLLECT, minus outgoing EXPENSE, TRANSFER sources (amount and fee), LEND and REPAY.
-     */
+    /** DOC-02, BR-004, BR-040: the balance of every wallet, archived ones included, in manual order. */
     @Query(WALLET_BALANCE_SQL)
     fun observeBalances(): Flow<List<WalletBalance>>
 
@@ -40,7 +36,6 @@ interface WalletDao {
     suspend fun deleteAll()
 }
 
-// DOC-02, BR-004, BR-040: each sum is a correlated subquery over the transaction table
 private const val WALLET_BALANCE_SQL =
     "SELECT w.walletId AS walletId, " +
         "w.initialBalance " +

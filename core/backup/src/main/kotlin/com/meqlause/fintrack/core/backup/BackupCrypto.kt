@@ -10,7 +10,6 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-// DOC-11: PBKDF2-HMAC-SHA256 key derivation and AES-256-GCM sealing with the header as AAD
 internal object BackupCrypto {
     private val random = SecureRandom()
 
@@ -24,7 +23,6 @@ internal object BackupCrypto {
         header: BackupHeader,
     ): ByteArray = cipher(Cipher.ENCRYPT_MODE, password, header).doFinal(plain)
 
-    // DOC-11: a wrong password, a changed header or a changed ciphertext all fail GCM authentication
     fun open(
         sealed: ByteArray,
         password: String,

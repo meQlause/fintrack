@@ -6,7 +6,6 @@ import com.meqlause.fintrack.core.model.WalletType
 import com.meqlause.fintrack.core.ui.R
 import com.meqlause.fintrack.core.designsystem.R as DesignR
 
-// S-18: the wallet sections in drawer order, each with its icon header and the wallet types it holds
 internal enum class WalletPickerGroup(
     @param:StringRes val titleRes: Int,
     @param:DrawableRes val iconRes: Int,
@@ -19,7 +18,6 @@ internal enum class WalletPickerGroup(
     INVESTMENT(R.string.picker_group_invest, DesignR.drawable.ic_trend, listOf(WalletType.INVESTMENT)),
     ;
 
-    // S-18: credit sections are hidden where credit is not allowed; investments only in transfers
     fun isAllowed(
         allowCredit: Boolean,
         allowInvestment: Boolean,

@@ -35,7 +35,6 @@ class NotificationAccessGateTest {
         }
     }
 
-    // DOC-10: the disclosure appears first and nothing opens until the user answers
     @Test
     fun `given access requested when clicked then the disclosure shows and settings stay closed (DOC-10)`() {
         showGate()
@@ -46,7 +45,6 @@ class NotificationAccessGateTest {
         assertThat(startedIntentAction()).isNull()
     }
 
-    // DOC-10: only "Setuju" opens the system notification-listener settings
     @Test
     fun `given the disclosure when agreed then the listener settings open (DOC-10)`() {
         showGate()
@@ -56,7 +54,6 @@ class NotificationAccessGateTest {
         composeRule.onNodeWithText("Setuju").assertDoesNotExist()
     }
 
-    // DOC-10: "Tidak sekarang" closes the disclosure and opens nothing
     @Test
     fun `given the disclosure when declined then nothing opens and the dialog closes (DOC-10)`() {
         showGate()

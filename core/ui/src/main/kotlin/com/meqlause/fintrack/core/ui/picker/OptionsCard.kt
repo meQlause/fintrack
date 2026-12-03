@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.meqlause.fintrack.core.designsystem.component.ScreenCard
 
-// DOC-08: the card of option rows with dividers, for a drawer that adds its own content around it
 @Composable
 fun OptionsCard(
     choices: OptionChoices,

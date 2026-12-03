@@ -13,8 +13,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-100, FR-103: PIN checks, the failure count and the lockout
-
 /** Verify pin use case tests. */
 class VerifyPinUseCaseTest {
     private lateinit var settings: InMemoryPinSettings

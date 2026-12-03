@@ -24,7 +24,6 @@ import com.meqlause.fintrack.core.designsystem.R as DesignR
 
 private const val HALF_TURN = 180f
 
-// DOC-08: a year or a month between two chevrons; each tap shifts by one step, forward may be disabled
 @Composable
 fun PickerStepper(
     labels: StepLabels,

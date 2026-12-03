@@ -14,10 +14,6 @@ import com.meqlause.fintrack.core.domain.repository.ValuationRepository
 import com.meqlause.fintrack.core.domain.repository.WalletRepository
 import com.meqlause.fintrack.core.testing.contract.RepositoryFixture
 
-/**
- * ADR-007, DOC-06: a complete set of in-memory fakes. The wallet fake reads the transaction fake's rows,
- * so balances are computed from the same transactions the test inserted.
- */
 public class FakeRepositoryFixture : RepositoryFixture {
     private val transactionStore = FakeTransactionRepository()
 

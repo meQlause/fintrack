@@ -1,4 +1,3 @@
-// DOC-03: core:testing, fakes and test builders; the test framework types are part of its API
 plugins {
     id("fintrack.android.library")
 }

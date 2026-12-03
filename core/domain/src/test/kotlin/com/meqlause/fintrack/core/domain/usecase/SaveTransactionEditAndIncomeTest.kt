@@ -39,8 +39,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-// FR-030 … FR-034, BR-003: income is stored as income, a transfer keeps no category, and an edit keeps its origin
-
 /** FR-030, FR-034: save transaction use case tests for income, transfers and edits. */
 class SaveTransactionEditAndIncomeTest {
     private val currentTime = Instant.parse("2026-11-23T10:00:00Z")

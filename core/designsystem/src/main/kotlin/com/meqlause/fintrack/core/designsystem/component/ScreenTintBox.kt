@@ -12,7 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the neutral 38 px square (surface2 background, 12 px radius, 18 px glyph) that leads cycle and detail rows
 @Composable
 fun ScreenTintBox(
     iconRes: Int,

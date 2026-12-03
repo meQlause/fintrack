@@ -29,7 +29,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// S-04 and 09: undo bar shown for the undo window after a delete; a line under it shrinks to show the time left
 @Composable
 fun UndoSnackbar(
     message: String,
@@ -44,7 +43,6 @@ fun UndoSnackbar(
     }
 }
 
-// S-04 and 09: the line runs out over the undo window; a new delete passes a new key and starts it again
 @Composable
 private fun UndoCountdown(restartKey: Any?) {
     val left = remember { Animatable(initialValue = 1f) }

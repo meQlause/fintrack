@@ -15,7 +15,6 @@ import com.meqlause.fintrack.core.designsystem.component.ComponentCanvas
 import com.meqlause.fintrack.core.designsystem.theme.CategoryPalette
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08, DOC-09: category icon in a 38 px rounded box tinted with its colour, as the prototype .row; decorative
 @Composable
 fun IconCircle(
     look: IconLook,
@@ -48,7 +47,6 @@ fun IconCircle(
     }
 }
 
-// DOC-08: the 38 px category tile of the list rows
 @Composable
 private fun categoryTile(): IconBox =
     IconBox(

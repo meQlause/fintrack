@@ -19,7 +19,6 @@ private const val SQUISH_SETTLE_STEP = 0.76f
 private const val FULL_TURN = 360f
 private const val BURST_DONE = 1f
 
-// DOC-09: animated state of the centre add button: squish on press, plus spins, a burst of dots
 @Stable
 internal class FabFeel {
     val squish = Animatable(initialValue = 1f)

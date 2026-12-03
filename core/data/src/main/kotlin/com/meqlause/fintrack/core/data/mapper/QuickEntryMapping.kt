@@ -8,7 +8,6 @@ import com.meqlause.fintrack.core.model.QuickEntryId
 import com.meqlause.fintrack.core.model.QuickTemplate
 import com.meqlause.fintrack.core.model.WalletId
 
-// DOC-02, FR-039: maps a quick entry row to the domain model
 internal fun QuickEntryEntity.toQuickEntry(): QuickEntry =
     QuickEntry(
         quickEntryId = QuickEntryId(quickEntryId),
@@ -19,7 +18,6 @@ internal fun QuickEntryEntity.toQuickEntry(): QuickEntry =
         audit = audit.toAudit(),
     )
 
-// DOC-02, FR-039: maps a quick entry to its row
 internal fun QuickEntry.toEntity(): QuickEntryEntity =
     QuickEntryEntity(
         quickEntryId = quickEntryId.value,

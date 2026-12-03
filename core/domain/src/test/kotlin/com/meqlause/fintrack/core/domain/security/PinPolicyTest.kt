@@ -6,8 +6,6 @@ import assertk.assertions.isFalse
 import assertk.assertions.isTrue
 import org.junit.jupiter.api.Test
 
-// FR-100, FR-103: PIN format and lockout schedule
-
 /** Pin policy tests. */
 class PinPolicyTest {
     /** Accepts exactly six digits. */

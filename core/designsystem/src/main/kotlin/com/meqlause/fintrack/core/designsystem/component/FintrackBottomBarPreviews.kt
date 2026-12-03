@@ -9,7 +9,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 
-// DOC-09: the bar pinned to the bottom of a themed canvas, with the given tab selected
 @Composable
 internal fun BottomBarSample(
     selectedIndex: Int,

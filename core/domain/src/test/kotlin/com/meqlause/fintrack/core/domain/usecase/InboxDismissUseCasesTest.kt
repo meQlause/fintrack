@@ -12,8 +12,6 @@ import org.junit.jupiter.api.Test
 import java.time.Clock
 import java.time.ZoneOffset
 
-// FR-087, FR-092, S-07: dismissing, dismissing all and restoring inbox items never create transactions
-
 /** FR-087, S-07: inbox dismiss, dismiss all and restore use case tests. */
 class InboxDismissUseCasesTest {
     private val clock = Clock.fixed(INBOX_NOW, ZoneOffset.UTC)

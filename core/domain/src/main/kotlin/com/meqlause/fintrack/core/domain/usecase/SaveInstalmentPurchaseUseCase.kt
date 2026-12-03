@@ -72,7 +72,6 @@ public class SaveInstalmentPurchaseUseCase
                 is SaveTransactionResult.Rejected -> throw RollbackSignal(result)
             }
 
-        // BR-038: the admin fee is an EXPENSE on the same credit wallet, dated with the purchase
         private suspend fun feeDraft(
             draft: TransactionDraft,
             adminFee: Money,
@@ -90,7 +89,6 @@ public class SaveInstalmentPurchaseUseCase
                 occurredAt = draft.occurredAt,
             )
 
-        // BR-038: the seeded "Biaya & Admin" expense category, found by its icon and default flag
         private suspend fun feeCategoryId(): CategoryId? =
             categories
                 .observeAll()
@@ -133,7 +131,6 @@ public class SaveInstalmentPurchaseUseCase
             )
         }
 
-        // BR-036: portion 1 is billed on the first statement whose cut-off is on or after the purchase date
         private suspend fun firstStatementMonth(
             draft: TransactionDraft,
             walletId: WalletId,

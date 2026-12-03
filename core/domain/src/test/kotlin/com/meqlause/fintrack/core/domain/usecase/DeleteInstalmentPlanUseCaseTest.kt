@@ -28,8 +28,6 @@ import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.YearMonth
 
-// FR-145, BR-011: deleting an instalment plan removes its purchase and admin fee together with the plan
-
 /** FR-145: delete instalment plan use case tests. */
 class DeleteInstalmentPlanUseCaseTest {
     private val transactions = InMemoryTransactionRepository()

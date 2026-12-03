@@ -23,8 +23,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-// FR-060..062: statistics math over the November period, which starts on day 1
-
 /** Build period statistics use case tests. */
 class BuildPeriodStatisticsUseCaseTest {
     private val zone: ZoneId = ZoneId.of("Asia/Jakarta")

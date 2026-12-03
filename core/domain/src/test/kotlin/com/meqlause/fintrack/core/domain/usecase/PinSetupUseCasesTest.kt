@@ -17,8 +17,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-100, DOC-10: setting, changing and removing the PIN; only salt and hash are stored
-
 /** Pin setup use cases tests. */
 class PinSetupUseCasesTest {
     private lateinit var settings: InMemoryPinSettings

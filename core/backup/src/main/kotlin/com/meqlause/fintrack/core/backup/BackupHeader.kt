@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.domain.backup.BackupException
 import com.meqlause.fintrack.core.domain.backup.BackupFailure
 import java.nio.ByteBuffer
 
-// DOC-11: the 42-byte plain header; it is passed to AES-GCM as AAD, so any change to it fails authentication
 internal class BackupHeader(
     val salt: ByteArray,
     val cipherIv: ByteArray,
@@ -21,7 +20,6 @@ internal class BackupHeader(
     }
 
     companion object {
-        // DOC-11: rejects files that are not backups or use another container version before any decryption
         fun parse(bytes: ByteArray): BackupHeader {
             if (bytes.size < BackupFormat.HEADER_BYTES) reject(BackupFailure.CORRUPT)
             val buffer = ByteBuffer.wrap(bytes, 0, BackupFormat.HEADER_BYTES)

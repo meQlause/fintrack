@@ -17,14 +17,12 @@ class DayGridDrawerScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // S-18: 1-28 day grid in light theme, selected day highlighted
     @Test
     fun `given light theme when rendered then the day grid matches the reference (S-18)`() {
         composeRule.setContent { DayGridDrawerLightPreview() }
         composeRule.onRoot().captureRoboImage("src/test/screenshots/DayGridDrawer_light.png")
     }
 
-    // S-18: 1-28 day grid in dark theme
     @Test
     fun `given dark theme when rendered then the day grid matches the reference (S-18)`() {
         composeRule.setContent { DayGridDrawerDarkPreview() }

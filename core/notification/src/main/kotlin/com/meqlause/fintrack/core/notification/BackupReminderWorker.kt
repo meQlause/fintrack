@@ -9,8 +9,6 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.time.Instant
 
-// FR-112: daily job that posts the backup reminder when a backup is due
-
 /** FR-112: daily job that posts the backup reminder when a backup is due. */
 @HiltWorker
 public class BackupReminderWorker
@@ -21,7 +19,6 @@ public class BackupReminderWorker
         private val backupReminder: BackupReminderUseCase,
         private val notifier: BackupReminderNotifier,
     ) : CoroutineWorker(context, params) {
-        /** FR-112: at most one notification per run; its fixed id makes a repeat replace the earlier one. */
         override suspend fun doWork(): Result {
             backupReminder(Instant.now())?.let(notifier::show)
             return Result.success()

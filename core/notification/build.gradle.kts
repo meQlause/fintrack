@@ -1,4 +1,3 @@
-// DOC-03: core:notification, notification listener and access check (FR-080 … FR-083, FR-090)
 plugins {
     id("fintrack.android.library")
     id("fintrack.android.hilt")

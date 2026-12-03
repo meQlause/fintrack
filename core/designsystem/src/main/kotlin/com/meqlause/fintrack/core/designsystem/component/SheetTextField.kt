@@ -14,7 +14,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenText
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: the prototype .field, a 42 px tall rounded input with a hairline border and a faint placeholder
 @Composable
 fun SheetTextField(
     value: String,
@@ -26,7 +25,6 @@ fun SheetTextField(
     SheetInput(value = value, onValueChange = onValueChange, look = InputLook(placeholder, style), modifier = modifier)
 }
 
-// DOC-08: the shared body of the sheet inputs; the look carries the placeholder, the text style and the keyboard
 @Composable
 internal fun SheetInput(
     value: String,

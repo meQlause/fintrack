@@ -4,7 +4,6 @@ import com.meqlause.fintrack.core.model.Preferences
 import com.meqlause.fintrack.core.model.ThemeMode
 import kotlinx.serialization.Serializable
 
-// DOC-11: non-secret settings only; the PIN, lock state and lastBackupAt never leave the device
 @Serializable
 internal data class SettingsDto(
     val themeMode: String,

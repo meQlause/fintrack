@@ -5,7 +5,6 @@ import com.meqlause.fintrack.core.model.InstallmentStatus
 import com.meqlause.fintrack.core.model.LoanDirection
 import com.meqlause.fintrack.core.model.LoanStatus
 
-// DOC-02: installment and loan enums are stored in the database as their name, never as their ordinal
 internal class PlanEnumConverters {
     @TypeConverter
     fun installmentStatusToName(value: InstallmentStatus): String = value.name

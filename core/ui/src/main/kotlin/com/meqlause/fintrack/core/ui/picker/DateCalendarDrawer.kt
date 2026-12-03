@@ -17,7 +17,6 @@ import java.util.Locale
 
 private val MONTH_TITLE: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.forLanguageTag("id"))
 
-// DOC-08: the standard date picker, a month with chevrons, Sen to Min, the day grid and a ring on today
 @Composable
 fun DateCalendarDrawer(
     spec: CalendarSpec,

@@ -8,7 +8,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.R
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-09: the logo header of Beranda above a tile header of another tab
 @Composable
 internal fun TabHeaderSample() {
     Column(verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.large)) {

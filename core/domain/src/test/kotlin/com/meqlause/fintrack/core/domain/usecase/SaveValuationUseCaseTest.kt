@@ -16,8 +16,6 @@ import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.ZoneId
 
-// FR-172, BR-054: a manual value of an investment; a value dated today replaces the earlier one of that day
-
 /** FR-172, BR-054: save valuation use case tests. */
 class SaveValuationUseCaseTest {
     private val zone = ZoneId.of("Asia/Jakarta")

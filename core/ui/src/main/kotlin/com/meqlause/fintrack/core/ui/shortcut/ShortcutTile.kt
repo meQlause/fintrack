@@ -17,7 +17,6 @@ import com.meqlause.fintrack.core.designsystem.icon.IconLook
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.ui.format.MoneyFormatter
 
-// FR-039, S-03, S-04, DOC-08: one shortcut as the mockup .ptile (icon box, title, compact amount); a tap saves nothing
 @Composable
 fun ShortcutTile(
     params: ShortcutTileParams,

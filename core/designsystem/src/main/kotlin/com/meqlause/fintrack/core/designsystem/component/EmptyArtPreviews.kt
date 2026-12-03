@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: every empty-state centrepiece side by side, three to a row
 @Composable
 internal fun EmptyArtGallerySample() {
     Column(verticalArrangement = Arrangement.spacedBy(FintrackTheme.spacing.large)) {

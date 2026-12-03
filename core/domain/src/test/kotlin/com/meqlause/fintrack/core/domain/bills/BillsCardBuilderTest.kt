@@ -38,15 +38,11 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneOffset
 
-// FR-137, FR-146: the Tagihan card lists the next statement per credit wallet and the instalments due this period
-
 /** Bills card builder tests. */
 class BillsCardBuilderTest {
     private val card = WalletId(1L)
     private val today = LocalDate.of(2026, 11, 5)
     private val december = Period(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31))
-
-    // FR-137: the October statement is due on 10 Nov; FR-146: the November portion of 300.000 over 3 is due 10 Dec
 
     /** Given statement due and portion due in period when built then both are reported. */
     @Test
@@ -63,8 +59,6 @@ class BillsCardBuilderTest {
         assertThat(result.instalmentsDue).isEqualTo(Money(100_000L))
     }
 
-    // FR-146: a period with no statement falling due holds no instalment amount
-
     /** Given period without due portion when built then instalments are zero. */
     @Test
     fun givenPeriodWithoutDuePortionWhenBuiltThenInstalmentsAreZero() {
@@ -73,8 +67,6 @@ class BillsCardBuilderTest {
 
         assertThat(result.instalmentsDue).isEqualTo(Money(0L))
     }
-
-    // FR-137: wallets without credit terms are not bills
 
     /** Given plain wallet when built then it is not listed. */
     @Test
@@ -109,7 +101,6 @@ class BillsCardBuilderTest {
 
     private fun snapshot(): CreditSnapshot = CreditSnapshot(wallets(), transactions(), plans())
 
-    // an expense of 1.000.000 on 10 Oct and a 300.000 purchase on 10 Oct that is split into three portions
     private fun transactions(): List<Transaction> =
         listOf(
             rowOf(1L, TransactionType.EXPENSE, 1_000_000L, "2026-10-10T10:00:00Z"),

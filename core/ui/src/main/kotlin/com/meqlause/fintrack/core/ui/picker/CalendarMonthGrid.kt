@@ -19,7 +19,6 @@ import java.time.YearMonth
 
 private const val DAYS_PER_WEEK = 7
 
-// DOC-08: the Sen to Min header and the days of [month] in week rows; [cell] draws one day in its slot
 @Composable
 fun CalendarMonthGrid(
     month: YearMonth,
@@ -42,7 +41,6 @@ fun CalendarMonthGrid(
     }
 }
 
-// DOC-08: the Sen to Min row above a day grid
 @Composable
 private fun WeekdayHeader() {
     Row(modifier = Modifier.fillMaxWidth()) {

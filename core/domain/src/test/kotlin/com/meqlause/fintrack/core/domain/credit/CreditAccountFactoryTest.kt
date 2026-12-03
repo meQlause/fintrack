@@ -37,8 +37,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneOffset
 
-// BR-031, BR-033, BR-035: the factory maps stored rows to the statement input with the same signs as the balance query
-
 /** Credit account factory tests. */
 class CreditAccountFactoryTest {
     private val card = WalletId(1L)

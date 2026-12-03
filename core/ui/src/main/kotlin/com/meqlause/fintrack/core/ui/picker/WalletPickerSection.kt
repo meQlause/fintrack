@@ -20,7 +20,6 @@ import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.ui.R
 
-// S-18, DOC-08: one section of the wallet picker, a small icon and grey label over one card of option rows
 @Composable
 internal fun WalletPickerSection(
     group: WalletPickerGroup,
@@ -42,7 +41,6 @@ internal fun WalletPickerSection(
     }
 }
 
-// S-18: a wallet row wears the wallet's own icon and colour; a blocked one says why and fades
 @Composable
 private fun WalletPickerRow.toOption(): PickerOption =
     PickerOption(
@@ -53,7 +51,6 @@ private fun WalletPickerRow.toOption(): PickerOption =
         isEnabled = !mark.isBlocked,
     )
 
-// DOC-08: the small icon and grey label above a section card
 @Composable
 private fun SectionHeader(group: WalletPickerGroup) {
     Row(

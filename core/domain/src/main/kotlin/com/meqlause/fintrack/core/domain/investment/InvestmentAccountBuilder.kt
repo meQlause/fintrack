@@ -8,13 +8,10 @@ import com.meqlause.fintrack.core.model.Wallet
 import com.meqlause.fintrack.core.model.WalletId
 import com.meqlause.fintrack.core.model.WalletType
 
-// BR-050, BR-051: builds investment accounts from wallets, transfers and valuations
 internal object InvestmentAccountBuilder {
-    // FR-173: archived wallets and wallets of other types never appear in the portfolio
     fun isActiveInvestment(wallet: Wallet): Boolean =
         wallet.kind.type == WalletType.INVESTMENT && !wallet.status.isArchived
 
-    // BR-051: the account of one wallet, valued from its own transfers and valuations only
     fun accountOf(
         wallet: Wallet,
         transactions: List<Transaction>,
@@ -35,7 +32,6 @@ internal object InvestmentAccountBuilder {
     ): List<InvestmentAccount> =
         wallets.filter { isActiveInvestment(it) }.map { accountOf(it, transactions, valuations) }
 
-    // BR-050: only TRANSFERs reach an investment; it is the target for money put in and the source for money taken out
     fun flowOf(
         transaction: Transaction,
         walletId: WalletId,

@@ -52,7 +52,6 @@ public class ConfirmInboxItemUseCase
             }
         }
 
-        // BR-013: a DEBIT item is an expense and a CREDIT item an income; BR-012: the merchant is remembered
         private suspend fun confirmSingle(
             choice: InboxChoice,
             item: InboxItem,
@@ -78,7 +77,6 @@ public class ConfirmInboxItemUseCase
             }
         }
 
-        // FR-091, BR-013: one TRANSFER; both items point at the same transaction and are CONFIRMED together
         private suspend fun confirmTransfer(
             choice: InboxChoice,
             item: InboxItem,
@@ -97,7 +95,6 @@ public class ConfirmInboxItemUseCase
             }
         }
 
-        // BR-012: one rule per normalized merchant; a confirmed merchant replaces the old category and wallet
         private suspend fun rememberMerchant(
             item: InboxItem,
             walletId: WalletId,

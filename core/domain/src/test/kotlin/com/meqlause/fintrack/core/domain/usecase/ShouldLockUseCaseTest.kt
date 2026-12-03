@@ -8,8 +8,6 @@ import com.meqlause.fintrack.core.model.Security
 import org.junit.jupiter.api.Test
 import java.time.Instant
 
-// FR-102: the lock shows after the background timeout, and at every cold start while a PIN exists
-
 /** Should lock use case tests. */
 class ShouldLockUseCaseTest {
     private val useCase = ShouldLockUseCase()

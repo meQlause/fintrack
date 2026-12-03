@@ -9,7 +9,6 @@ object FintrackDatabaseFactory {
     private const val DATABASE_NAME = "fintrack.db"
     private const val SQLCIPHER_LIBRARY = "sqlcipher"
 
-    // ADR-009: sqlcipher-android does not load its native library itself; it must be loaded before the first open
     private fun loadSqlcipher() = System.loadLibrary(SQLCIPHER_LIBRARY)
 
     /** NFR-003: opens the encrypted database; no destructive migration fallback exists (NFR-009). */

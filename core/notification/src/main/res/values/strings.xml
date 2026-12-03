@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FR-089, FR-073: texts of our own notifications, in Indonesian -->
 <resources>
     <string name="inbox_channel_name">Kotak masuk</string>
     <string name="inbox_prompt_title">%1$s di %2$s — Konfirmasi?</string>

@@ -52,7 +52,6 @@ public class SaveLoanUseCase
             return SaveTransactionResult.Saved(transactions.insert(movement))
         }
 
-        // FR-150: the loan starts OPEN; a due date is stored as the start of that day in the clock's zone
         private fun loanOf(
             draft: LoanDraft,
             currentTime: Instant,

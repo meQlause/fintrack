@@ -10,7 +10,6 @@ import com.meqlause.fintrack.core.model.TransactionId
 import com.meqlause.fintrack.core.model.WalletId
 import java.time.YearMonth
 
-// DOC-02, FR-140: maps an instalment plan row to the domain model; statement months are YYYY-MM strings
 internal fun InstallmentPlanEntity.toInstallmentPlan(): InstallmentPlan =
     InstallmentPlan(
         installmentPlanId = InstallmentPlanId(installmentPlanId),
@@ -32,7 +31,6 @@ internal fun InstallmentPlanEntity.toInstallmentPlan(): InstallmentPlan =
         audit = audit.toAudit(),
     )
 
-// DOC-02, FR-140: maps an instalment plan to its row
 internal fun InstallmentPlan.toEntity(): InstallmentPlanEntity =
     InstallmentPlanEntity(
         installmentPlanId = installmentPlanId.value,

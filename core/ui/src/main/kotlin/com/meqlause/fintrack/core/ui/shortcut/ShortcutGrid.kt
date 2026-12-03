@@ -12,7 +12,6 @@ import com.meqlause.fintrack.core.model.QuickEntryId
 
 private const val COLUMNS = 3
 
-// FR-039, S-04: the shortcut drawer's 3-column grid; picking a tile fills the sheet and closes the drawer
 @Composable
 fun ShortcutGrid(
     items: List<ShortcutTileParams>,

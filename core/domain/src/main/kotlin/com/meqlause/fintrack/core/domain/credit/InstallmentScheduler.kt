@@ -47,7 +47,6 @@ public object InstallmentScheduler {
         return if (plan.purchaseDate.isAfter(cutOff)) Money(0L) else remainingPrincipal(plan, month)
     }
 
-    /** BR-036, BR-037: portion k bills on firstStatementMonth + (k - 1), but never later than the payoff month. */
     private fun billingMonth(
         plan: CreditInstalment,
         number: Int,
@@ -56,6 +55,5 @@ public object InstallmentScheduler {
         return plan.earlyPayoffMonth?.let { minOf(scheduled, it) } ?: scheduled
     }
 
-    /** BR-035: the floor of principal divided by tenor, shared by every portion except the last. */
     private fun baseAmount(plan: CreditInstalment): Long = plan.principal.rupiah / plan.tenorMonths
 }

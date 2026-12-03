@@ -11,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import com.meqlause.fintrack.core.designsystem.theme.FintrackScreenSizes
 import com.meqlause.fintrack.core.designsystem.theme.FintrackTheme
 
-// DOC-08: prototype .card, an 18 px rounded surface with a hairline; rows inside clip to it and carry no padding
 @Composable
 fun ScreenCard(
     modifier: Modifier = Modifier,

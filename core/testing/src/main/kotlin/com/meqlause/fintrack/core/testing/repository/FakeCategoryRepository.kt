@@ -26,7 +26,6 @@ public class FakeCategoryRepository : CategoryRepository {
 
     override suspend fun isInUse(categoryId: CategoryId): Boolean = categoryId.value in inUse
 
-    /** BR-008: lets a test mark a category as referenced by a transaction or budget. */
     fun markInUse(categoryId: CategoryId) {
         inUse += categoryId.value
     }

@@ -11,7 +11,6 @@ public data class PeriodStatistics(
     public val categories: List<CategoryChange>,
     public val dailyTotals: List<Money>,
 ) {
-    /** FR-062: change of the total against the previous period in whole percent; null without a previous total. */
     public val totalPercentChange: Long?
         get() = percentChangeOf(total, previousTotal)
 
