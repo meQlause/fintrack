@@ -12,16 +12,9 @@
         <ignore path="**/app/src/main/AndroidManifest.xml" />
     </issue>
 
-    <!-- ADR-019: Kotlin stays on 2.3.21 until KSP supports 2.4; Room and Hilt need KSP -->
-    <issue id="NewerVersionAvailable">
-        <ignore regexp="org.jetbrains.kotlin.* than 2.3.21 is available" />
-    </issue>
-    <issue id="GradleDependency">
-        <ignore regexp="org.jetbrains.kotlin:.* than 2.3.21 is available" />
-    </issue>
-
-    <!-- ADR-021: AGP stays on 9.4.1 (application, library and test plugins) until a Qodana image supports AGP 9.5 -->
-    <issue id="AndroidGradlePluginVersion">
-        <ignore regexp="com\.android\.(application|library|test|tools\.build:gradle) than 9\.4\.1 is available" />
-    </issue>
+    <!-- ADR-026: "a newer version exists" depends on the day the build runs, not on the code, so it does not gate
+         the build; Dependabot (.github/dependabot.yml) proposes upgrades and keeps the ADR-019/021 pins -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
 </lint>

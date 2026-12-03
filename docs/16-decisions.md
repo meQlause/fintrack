@@ -219,3 +219,16 @@ Changing a decision = add a new ADR that supersedes the old one (owner approval 
 - **Context:** The dashed "Baru" tile opened the add sheet and a shortcut's title was also copied into the transaction note.
 - **Decision:** The "Baru" tile and the "Atur" drawer open a dedicated "Pintasan baru" form that only saves a shortcut. A shortcut has its own name (1-24 chars, the tile label) and an optional note (0-120 chars) that alone fills the draft note when applied. "Simpan sebagai pintasan" stays in the add sheet and asks for the name. Room version 2 adds `quick_entry.note` (default empty) with a tested migration; older backups without the field restore with an empty note.
 - **Consequences:** `SaveQuickEntryUseCase` also edits (keeps position and creation time) and enforces BR-006 and the no-credit-wallet rule for income. `core:database` tests use `room-testing` (verification metadata extended).
+
+### ADR-026 — Library version currency does not gate the build; Dependabot proposes upgrades
+- **Status:** Accepted (2026-12-03), approved by the owner.
+- **Context:** Lint's NewerVersionAvailable, GradleDependency and AndroidGradlePluginVersion checks ran as errors
+  (`warningsAsErrors`). They ask Maven which versions exist on the day of the build, so the build turned red without
+  any code change whenever a library released (19 releases in one week blocked a push).
+- **Decision:** The three checks are `ignore` in `config/lint/lint.xml`. `.github/dependabot.yml` opens weekly upgrade
+  pull requests for Gradle dependencies and GitHub Actions; CI checks each one. Dependabot ignores minor and major
+  Kotlin/KSP (ADR-019) and AGP (ADR-021) updates, so the pins stay.
+- **Consequences:** The build is reproducible. An upgrade pull request whose new artifacts are missing from
+  `gradle/verification-metadata.xml` fails dependency verification until the checksums are added
+  (`./gradlew --write-verification-metadata sha256 help`) on that branch.
+

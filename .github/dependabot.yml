@@ -1,0 +1,23 @@
+# ADR-026: weekly upgrade pull requests; CI checks each one before it is merged
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # ADR-019: Kotlin and KSP stay on 2.3.x until KSP supports Kotlin 2.4
+      - dependency-name: "org.jetbrains.kotlin*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "com.google.devtools.ksp*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      # ADR-021: AGP stays on 9.4.x until a Qodana image supports AGP 9.5
+      - dependency-name: "com.android.tools.build:gradle"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "com.android.*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
