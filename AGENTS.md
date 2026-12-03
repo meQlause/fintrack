@@ -14,6 +14,6 @@ Instructions for any AI coding agent working in this repository.
 7. Test first. Fakes, not mocks.
 8. Commits: Conventional Commits ending with doc IDs, e.g. `feat(parser): add BCA QRIS template [FR-083]`.
    Author `meQlause <ardialbrian@gmail.com>`, **no `Co-Authored-By`, no AI attribution**. Commit only when the owner asks.
-   Comments/KDoc start with the doc ID they implement, one line: `// BR-004: fee is deducted from source only`.
+   No code comments. Exceptions: KDoc that detekt requires on public `core:*` API, one doc-ID comment in files that DocReferenceTest checks, and comments in config files (ADR-027).
 9. Code, docs and commits in English; all user-facing strings in Indonesian.
 10. Report back to the owner in English.

@@ -93,7 +93,7 @@ Changing a decision = add a new ADR that supersedes the old one (owner approval 
 ### ADR-014 — Doc IDs in commits, comments and tests
 - **Status:** Accepted (2026-11-22)
 - **Context:** The owner wants to go straight from a commit or a comment to the spec that explains it.
-- **Decision:** Commit headers end with `[IDs]` (12), behavioural comments/KDoc start with an ID (05 §8),
+- **Decision:** Commit headers end with `[IDs]` (12), behavioural comments/KDoc start with an ID (05 §8, comment part superseded by ADR-027),
   test names end with `(ID)` (06). Enforced by the `commit-msg` hook and Konsist `DocReferenceTest`.
 - **Consequences:** Every change must be traceable to the docs; unspecified behaviour surfaces early as a question.
 
@@ -232,3 +232,13 @@ Changing a decision = add a new ADR that supersedes the old one (owner approval 
   `gradle/verification-metadata.xml` fails dependency verification until the checksums are added
   (`./gradlew --write-verification-metadata sha256 help`) on that branch.
 
+
+### ADR-027 — No code comments except where a linter or test requires them
+- **Status:** Accepted (2026-12-03), approved by the owner.
+- **Context:** Code comments duplicated the docs, and agents added placeholder comments to satisfy ADR-014.
+- **Decision:** Code carries no comments. Kept: one-line KDoc that detekt requires on public `core:*` declarations
+  (`UndocumentedPublicClass`, `UndocumentedPublicFunction`), one doc-ID comment in each file that `DocReferenceTest`
+  checks, and comments in config files. It supersedes the comment requirement of ADR-014; traceability stays in commit
+  headers with doc IDs, in `docs/`, and in the `DocReferenceTest` minimum.
+- **Consequences:** Less noise and no stale comments; explanations live in the docs and commit history. Agents must not
+  add comments beyond the keep-list.

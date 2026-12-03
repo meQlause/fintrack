@@ -9,7 +9,7 @@ If code and docs disagree, the docs win — or the docs must be updated first (w
 
 ## Language convention
 
-- All documentation, code, identifiers, comments and commit messages are in **English**.
+- All documentation, code, identifiers and commit messages are in **English**.
 - All **user-facing text** (UI strings) is in **Indonesian** (Bahasa Indonesia).
 - `15-glossary.md` maps Indonesian UI terms to English code terms.
 
@@ -54,7 +54,6 @@ If code and docs disagree, the docs win — or the docs must be updated first (w
 
 **These IDs are mandatory references** (owner requirement, ADR-014):
 - every commit header ends with the IDs it relates to: `feat(parser): add BCA QRIS template [FR-083]` (12-git-workflow.md),
-- code comments and KDoc that explain behaviour start with the ID: `// BR-004: fee is deducted from source only` (05 §8),
 - test names end with the ID: `given transfer when saved then both balances change (BR-004)`.
 
 Search the codebase or history by ID: `git log --grep "FR-083"`, `grep -rn "BR-004" .`

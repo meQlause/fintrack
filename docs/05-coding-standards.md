@@ -170,7 +170,7 @@ Code written "for later" is dead code. Do not add it.
 - Data classes for state; sealed interfaces for alternatives.
 - No extension functions on `Any`, `String` or other broad types in public API — put them in `internal` scope.
 - KDoc on every public declaration in `core:*` modules (detekt `UndocumentedPublicClass`, `UndocumentedPublicFunction` active for `core`).
-- Comments explain **why**, not what.
+- No code comments except those listed in section 8.
 
 ## 7. Compose rules
 
@@ -185,31 +185,19 @@ Code written "for later" is dead code. Do not add it.
 - Colors, spacing, shapes, typography come from `FintrackTheme` tokens only (`08-design-system.md`).
 - Compose Rules for detekt are all enabled at their defaults.
 
-## 8. Comments & documentation — doc IDs required (ADR-014)
+## 8. Comments & documentation — none, except what a rule requires (ADR-027)
 
-Comments are short and **start with the doc ID** they come from, so the owner can look it up directly.
+Code carries no comments; the docs, the commit headers (with doc IDs) and the tests hold the explanations.
 
-```kotlin
-/** BR-010: start of the period containing [date]. */
-fun periodStartOf(date: LocalDate, startDay: Int): LocalDate
+Exceptions (everything else is deleted):
+- KDoc, one line, on public declarations in `core:*` modules where detekt `UndocumentedPublicClass` /
+  `UndocumentedPublicFunction` demand it (not `core:designsystem`, `core:ui`, `core:testing`).
+- One short comment or KDoc with a doc ID (`(FR|NFR|BR|ADR|DOC)-\d{2,3}|S-\d{2}`) in each file that declares a class named
+  `*UseCase`, `*Repository`, `*Parser`, `*ViewModel` or `*Screen`. Enforced by Konsist `DocReferenceTest`.
+- Comments in config files (`config/**`, workflows, hooks, `libs.versions.toml`, `.editorconfig`, build-logic).
+- An empty block that detekt `EmptyFunctionBlock` flags may hold one comment saying why it is empty.
 
-// BR-004: fee is deducted from the source wallet only.
-val sourceDelta = amount + feeAmount
-
-/** S-04: add/edit transaction sheet. FR-030, FR-031, FR-032. */
-@Composable
-internal fun EditTransactionScreen(...)
-```
-
-Rules:
-- **KDoc with an ID is required** on: every use case, validator, repository interface, DAO query with business
-  logic, parser, ViewModel, `Screen` composable, Worker and Service. Enforced by Konsist `DocReferenceTest`
-  (KDoc must match `(FR|NFR|BR|ADR)-\d{3}|S-\d{2}`).
-- Inline comments only where a rule is applied in a non-obvious way; format `// <ID>: <one line>`.
-- One line is the norm. Explain **why**, not what. No paragraphs — the doc holds the details.
-- Public API of `core:*`: KDoc required (with ID when behaviour comes from a rule).
-- Never invent an ID. If no ID fits, the behaviour is probably unspecified → ask the owner.
-- No commented-out code. No author tags, no dates in comments (git has that).
+Never invent an ID. No commented-out code, no author tags, no dates (git has that).
 
 ## 9. Protected files (AI must not modify without owner approval)
 
