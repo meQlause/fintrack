@@ -50,7 +50,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Qodana (unused symbols)
-        uses: JetBrains/qodana-action@v2026.3.1
+        uses: JetBrains/qodana-action@v2026.3.2
         with:
           pr-mode: ${{ github.event_name == 'pull_request' }}
           # DOC-12: restored IDE/Gradle caches from earlier commits left new modules unresolved (Kotlin sanity
